@@ -9,22 +9,25 @@ An overlay is a browser page that runs inside OBS as a Browser Source. Each over
 
 ## Creating an overlay
 
-Go to **Overlays** in the sidebar and click **+ New Overlay**. The New Overlay picker opens with seven tabs:
+Go to **Overlays** in the sidebar and click **+ New Overlay**. The New Overlay picker opens with eight tabs:
 
 ![Template browser](images/overlays-template-browser.png)
-<!-- shot: overlays-template-browser.png | /overlays | click + New Overlay; show the seven tabs including Avatar, the Tour button in the header, Starter selected -->
+<!-- shot: overlays-template-browser.png | /overlays | click + New Overlay; show the eight tabs including Charity and Avatar, the search box and the template pictures, the Tour button in the header, Starter selected -->
 
-- **Starter**: ready-made drop-ins. Stream Alerts is a full alert set (follow, sub, resub, gift sub, gift bomb, bits, raid); Charity Goal tracks a live Twitch charity campaign.
+- **Starter**: ready-made drop-ins. Stream Alerts is a full alert set (follow, sub, resub, gift sub, gift bomb, bits, raid).
 - **Basic**: event-driven alerts built in the drag-and-drop visual editor.
 - **Static**: an always-on canvas for persistent graphics.
-- **Widget**: always-on goals and live counters: follower, sub, and bits goals plus a multi-goal stack, all working with no other software. See [Widgets](widgets.md).
+- **Widget**: always-on goals and live counters: follower, sub, and bits goals, a bar for the goal you run on Twitch, plus a multi-goal stack, all working with no other software. See [Widgets](widgets.md).
+- **Charity**: three overlays for a campaign run with Twitch's own Charity tool: Charity Alerts, Charity Bar, and Charity Goal. See [Goals and Charity](goals-and-charity.md).
 - **Reactive**: a character that reacts to events. An idle animation loops, and each event you add gets its own animation. See [Reactive Overlays](reactive-overlays.md).
 - **Avatar**: a character that talks when you talk. Its mouth follows your voice, and it hops and blinks. See [Avatar Overlays](avatar-overlays.md).
-- **Advanced**: the HTML/CSS/JS code sandbox, with templates like Spotify Now Playing, Twitch Polls, Twitch Predictions, Pipes, Weather, Sound Alerts, Subathon Timer, Thon Goals (Milestones), Up Next (Queue), a Custom WebSocket Feed, and Maze (WIP).
+- **Advanced**: the HTML/CSS/JS code sandbox, with templates like Spotify Now Playing, Twitch Polls, Twitch Predictions, Pipes, Weather, Sound Alerts, Subathon Timer, Thon Goals (Milestones), Up Next (Queue), Stream Credits, a Custom WebSocket Feed, and Maze (WIP). Stream Credits has its own page: [Stream Credits](stream-credits.md).
+
+Every ready-made template has a picture of what it looks like, with example content. The search box at the top finds a template under any tab: type a word such as goal, poll, or timer.
 
 Pick a template, give the overlay a name, and click **Create**.
 
-The captions overlay is not in the picker. It is made and styled on the Captions page, in its Overlay tab. See [Closed Captions](stream-tools.md#closed-captions).
+Two overlays are not in the picker, because each is made on its own page. The captions overlay is made and styled on the Captions page, in its Overlay tab. See [Closed Captions](stream-tools.md#closed-captions). The giveaway and raffle overlay is made on the Giveaways and Raffles page. See [Giveaways and Raffles](giveaways-and-raffles.md).
 
 ### The New Overlay guide
 
@@ -72,18 +75,38 @@ See [Advanced Editor](advanced-editor.md) for details.
 
 ## Managing overlays
 
-The filter chips (All, Basic, Static, Widget, Advanced) narrow the list by type. Reactive and avatar overlays appear under All. Use the name filter, the sort (Recently updated or Name A-Z), and **Hide disabled** to tidy a long list. These choices are remembered.
+The filter chips (All, Basic, Static, Widget, Reactive, Avatar, Advanced) narrow the list by type, and each shows how many overlays it holds. Use the name filter, the sort (Recently updated or Name A-Z), and **Hide disabled** to tidy a long list. These choices are remembered.
 
-Each overlay card shows the name, a type badge, the canvas size, and the overlay URL. Under them, a short summary reads like the rest of the app: **When** lists the events the overlay's alerts react to, and **Shows** counts its alerts and variants. Double-click the name to rename it inline. From the card you can:
+Each overlay card shows the name, a type badge, the canvas size, and the overlay URL. A **Connected** badge shows while a page of that overlay is open, either its browser source in OBS or a Preview tab, so you can tell that alerts and tests will reach it. Under them, a short summary reads like the rest of the app: **When** lists the events the overlay's alerts react to, and **Shows** counts its alerts and variants. Double-click the name to rename it inline. From the card you can:
 
 - **Enable or disable** the overlay with the toggle. Disabled overlays serve a blank page and never play alerts.
-- **Assign a queue** using the queue dropdown (basic and advanced overlays only). See [Alert Queues](queues.md).
+- **Assign a queue** using the queue dropdown (basic and advanced overlays only). Pick **No queue** to take the overlay out of its queue. See [Alert Queues](queues.md).
+- **Put it in a group** with the folder button. See [Groups](#groups).
 - **Copy URL** for OBS, or **Preview** the overlay in a new browser tab.
 - **Share with a link** with the share icon. See [Sharing with a link](#sharing-with-a-link).
 - **Export** the overlay with the download icon.
-- **Delete** the overlay with the trash icon. A pop-up names the overlay and asks "Are you sure you want to delete it?". It also warns that the overlay's alerts and settings go with it and that any OBS source using its link stops working. There is no undo for an overlay.
+- **Duplicate** the overlay with the copy icon. You get a second overlay with the same alerts and settings and its own URL for OBS, in the same group as the first.
+- **Delete** the overlay with the trash icon. A pop-up names the overlay and asks "Are you sure you want to delete it?". It also warns that the overlay's alerts and settings go with it and that any OBS source using its link stops working. After you confirm, **Undo** in the notification brings the overlay back for about eight seconds.
 
 Click a card to open the overlay's page with its alert list. See [Alerts and Variants](alerts-and-variants.md).
+
+### Groups
+
+Groups sort a long list of overlays into sections, such as one per game or one per scene. A group is only a label on the overlay: it changes nothing about how the overlay works, and filing an overlay never reloads its page in OBS.
+
+<!-- shot: the Overlays page with two groups and "Not in a group", one group folded, the folder menu open on a card -->
+
+- **Put an overlay in a group**: click the folder button on its card. The **Put in a group** menu lists your groups. To start a new one, type a name in **New group name** and click **Add**. You can also drag a card onto a group's heading.
+- **Take it out**: open the same menu and choose **Take out of** with the group's name, or drag the card onto **Not in a group**.
+
+Once any group is in use, the page shows one section per group, A to Z, with **Not in a group** last. Each heading shows how many overlays it holds and how many are on, and has:
+
+- An arrow that folds the section away or opens it again. Clicking the group's name does the same. **Hide all groups** and **Show all groups** above the list fold or open every section at once. Folded sections are remembered on this PC.
+- A switch that turns every overlay in the group on or off at once. If only some are on, the switch turns them all off.
+- **Rename**, to give the group a new name.
+- **Ungroup**, which takes every overlay out of the group. Press it a second time to confirm. The overlays themselves are not touched.
+
+A group exists for as long as an overlay carries its name, so a group with nothing left in it disappears. Exports and share links do not carry the group.
 
 ---
 
@@ -96,7 +119,7 @@ Click a card to open the overlay's page with its alert list. See [Alerts and Var
 1. **Connect**: paste your StreamElements JWT (streamelements.com > Dashboard > Account > Channels, click Show secrets, copy the JWT Token). It stays on this computer and is only used to read your overlays. If you saved it under Settings > Connections > StreamElements, this step is skipped.
 2. **Pick**: choose an overlay from your list, or paste an overlay URL or ID. The main AlertBox is not listed; open it in the StreamElements editor and paste its URL.
 3. **Preview**: LuckyBot shows what it will create. Alert overlays become basic alerts with variants; custom widgets run under a StreamElements compatibility layer; image, video, and text layers compose into one overlay; label widgets bind to LuckyBot's live stats; goal widgets become native goal widgets you can restyle. Warnings list anything that cannot be carried over, such as custom code inside a basic alert (its media, text, and sound still import).
-4. **Import**: media downloads into your library, overlays and alerts are created disabled. Review each one in the editor, then add its URL to OBS.
+4. **Import**: media downloads into your library, overlays and alerts are created disabled. Review each one in the editor, then add its URL to OBS. Imported overlays join your default queue, so Pause, Skip, and Clear work on them.
 
 Chat bot commands and timers import separately, from the Chatbot page. See [Chatbot](chat-bot.md#import-from-another-bot).
 
@@ -148,7 +171,9 @@ Click **Import** and pick a `.beacon` file, or drag and drop one anywhere on the
 
 A confirmation shows the overlay name, type, and alert count before anything is created, and who shared it when it came from a share link. Advanced overlays show a security warning, since the file contains JavaScript that will run in your browser source. Only import files from sources you trust.
 
-Bundles upload their media automatically, including files with less common extensions such as `.jfif` and `.oga`. Anything in a bundle that is not an image, sound, or video is left out. Plain files that reference media open a dialog after import so you can assign replacements from your media library. All imported alerts start disabled.
+Bundles upload their media automatically, including files with less common extensions such as `.jfif` and `.oga`. Anything in a bundle that is not an image, sound, or video is left out. Plain files that reference media open a dialog after import so you can assign replacements from your media library.
+
+Imported alerts arrive switched off, so nothing plays on stream before you have looked at them. Turn on the ones you want on the overlay's page. A static, widget, reactive, or avatar overlay has no alerts to wait for: it arrives switched on and shows as soon as its URL is in OBS.
 
 ---
 
@@ -168,7 +193,9 @@ Canvas size can be changed from the editor top bar.
 
 ## Missing media check
 
-The first time you open the Overlays page after starting LuckyBot, it checks your overlays for broken media references (files that were moved or deleted). If any are found, a dialog lets you reassign them from the media library.
+The first time you open the Overlays page after starting LuckyBot, it checks your overlays for broken media references (files that were moved or deleted). If any are found, the Missing Media window lets you reassign them from the media library.
+
+A file you add in the LuckyBot app is used from where it sits on your PC, so moving or renaming its folder loses it in every layer at once. When that is the cause, the window offers **Find them in a folder**: choose the folder the files are in now and each one is found again by name. See [Media Library](media-library.md#files-that-were-moved).
 
 ---
 

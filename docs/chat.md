@@ -16,11 +16,39 @@ Names in another script (Chinese, Korean, Japanese, Cyrillic, and so on) show th
 
 Power-Up message effects and gigantified emotes render like native Twitch. Deleted and banned messages are struck through or removed, based on your setting.
 
-Hover a message for quick actions: copy, reply, pin, shoutout, and moderation actions. Hover a username for the mod menu: **Delete message**, **Timeout** (with **Purge (1s)** and set lengths), **Warn**, and **Ban**. Ban asks for a second click ("Click again to ban ...") before it goes through. Click a username for the viewer card, which shows their history in your chat and their watch time.
+Hover a message for quick actions: copy, reply, pin, shoutout, and moderation actions. Hover a username for the mod menu: **Delete message**, **Timeout** (with **Purge (1s)** and set lengths), **Warn**, and **Ban**. Ban asks for a second click ("Click again to ban ...") before it goes through. Click a username for the viewer card, which shows their history in your chat and their watch time. In the desktop app, once you have signed in to Twitch inside LuckyBot, a name click opens Twitch's own viewer card instead (see [Twitch's own viewer card](#twitchs-own-viewer-card)).
 
 During a shared chat session, a banner at the top shows the participating channels, and messages from other channels are tagged and shown with the source streamer's picture. With TikTok LIVE connected, TikTok chat appears in the same view tagged TT.
 
-Event cards for subs, gifts, bits, raids, follows, channel points, watch streaks, and mod anniversaries appear inline. A mod anniversary card shows the moderator's message with its emotes when they share one. Repeated TikTok "shared the stream" cards collapse into one card with a count.
+Event cards for subs, gifts, bits, raids, follows, channel points, watch streaks, and mod anniversaries appear inline. A mod anniversary card shows the moderator's message with its emotes when they share one. Repeated TikTok "shared the stream" cards collapse into one card with a count. A single gifted sub shows as one gift sub card with the viewer who got it, not as a gift bomb of one.
+
+### Twitch's own viewer card
+
+Twitch's own viewer card has things LuckyBot's card cannot show, such as mod comments and the viewer's full history in the channel. In the desktop app you can sign in to Twitch inside LuckyBot once. After that, clicking a name in Chat opens Twitch's card in a window of the app, and LuckyBot's own card is skipped.
+
+Until you have signed in, LuckyBot's card opens as before, with a line that explains this and a **Connect to Twitch** link. The link shows Twitch's sign-in page in a window. When you are signed in, the window closes and that viewer's Twitch card opens. **Open on Twitch** on LuckyBot's card opens the same Twitch card.
+
+This is the same Twitch sign-in the Twitch tiles on Home and the Twitch dock use. See [Twitch Panels](twitch-panels.md).
+
+### Moderation lines
+
+When someone is banned or timed out on your channel, your chat window, pop-out, and dock show a line with who did it, to whom, for how long, and the reason if one was given. Other moderation shows the same way: unbans, deleted messages, warnings, cleared chat, chat modes (slow, followers, subs, emote, unique), new or removed mods and VIPs, raids, blocked terms, and unban requests.
+
+Two rows under **Chat settings > Events** switch them on and off and set their colors: **Bans and timeouts** and **Other moderation**. Both start switched on, and both can be set per channel. Channels you moderate file their moderation lines under the same two rows.
+
+These lines are for you only. They are never drawn on the chat overlay in OBS.
+
+Twitch needs two newer permissions for the full list. If you signed in to LuckyBot before this was added, you get bans and timeouts only, still with the reason. Sign out of LuckyBot and sign in with Twitch again to get the rest.
+
+### Mod chat cards
+
+If you have set up [Mod Chat](mod-chat.md), a message one of your mods writes in your private Discord channel can show as a card in your own chat windows, with its pictures and GIFs. Click the card, type in the box that opens, and press **Send**: your answer goes back to Discord as a reply to that message. The card then shows what you answered.
+
+The **Mod chat** row under **Chat settings > Events** sets the card's color and hides or shows it. Mod chat cards are never drawn on the chat overlay in OBS. Setup is covered in [Mod Chat](mod-chat.md).
+
+### Reminders only you see
+
+Some cards are private notes from LuckyBot to you: a reminder set for a time of day in the chatbot, or a notice that a command could not run. They show in your own chat windows and are never sent to Twitch. The chat overlay in OBS does not draw them.
 
 ### 7TV name paints
 
@@ -42,6 +70,20 @@ Above the chat: **Marker** (drop a stream marker), **Clip** (create a clip), **R
 A collapsible **Mod** strip toggles Slow, Followers-only, Subs-only, Emote-only, and Unique-chat modes, plus Shield mode.
 
 While a raid is outgoing, a bar shows the target, the live count of viewers ready, and a countdown, with a Cancel button. Live bars for hype trains, polls, predictions, and ads appear the same way.
+
+### The Piñata bar
+
+A Twitch Piñata gets a bar of its own at the top of a chat tab, in your own channel and in channels you moderate. It shows:
+
+- how battered the Piñata is, in Twitch's own word,
+- the last hit: who landed it and how big it was,
+- the emote chat gets if it breaks,
+- the time left,
+- when it is over, whether it was broken.
+
+There is no percent and no filling bar. A Piñata has no health bar on Twitch either: any contribution could be the one that breaks it.
+
+Twitch has not published Piñatas for developers yet, so the bar is built from what Twitch sends to its own chat page. It was built from one real Piñata that ran out of time. One that breaks has not been seen yet.
 
 ---
 
@@ -66,8 +108,23 @@ Each moderated tab is a full chat view with mod actions, pinned messages, channe
 ## Popouts and OBS
 
 - Any chat tab can pop out to its own window, and popouts can be set to open at startup per channel.
+- Chat and the Activity feed can share one pop-out window. See below.
 - **Chat settings > Popouts & Overlays** has an **OBS chat dock URL** you can add in OBS as a Custom Browser Dock, so chat lives inside OBS.
 - The same tab links to the **Chat Overlay** page for showing chat on stream. See below.
+
+### Activity and Chat in one pop-out
+
+In the desktop app, the Activity feed and your own chat can sit in one window as two tabs, **Activity** and **Chat**. Both stay loaded, so chat and the feed keep running behind the tab you are not looking at.
+
+There are three ways to get it:
+
+- **Chat settings > Popouts & Overlays**, the **Activity and Chat** button.
+- The second pop-out button in the Activity feed's header.
+- Drag one of the two pop-outs and let go with the pointer on the title area at the top of the other. They join where the other window stood. Windows that only overlap are left alone.
+
+The tab bar has **Keep on top**, which keeps the window above other windows, and **Split**, which goes back to two windows.
+
+LuckyBot remembers which way you left them. If the two were one window when you last used them, they open as one window again at startup, where it stood, in place of the Activity feed and own chat pop-outs your startup settings name. Split them, or open one by itself, and they go back to opening separately.
 
 ---
 
@@ -82,7 +139,7 @@ The Chat Overlay page (Chat settings > Popouts & Overlays > Chat overlay) styles
 - **Text**: size, font (a list of Google Fonts or any custom Google Font name), bold, all caps, message on its own line, hide usernames.
 - **Look**: outline and shadow strength, emote size, line spacing, which badges show, profile pictures, shared chat avatars, chat GIFs, 7TV name paints, timestamps, and dimming of shared chat and raid messages.
 - **Motion**: the new-message animation (slide, fade, pop), hide after N seconds, newest at the top or bottom, and a transparent, dimmed, or dark background.
-- **Filters**: hide known chat bots, hide `!commands`, and hide specific users. Event cards follow the Events tab of your chat settings.
+- **Filters**: hide known chat bots, hide `!commands`, and hide specific users. Event cards follow the Events tab of your chat settings, except the ones that are for your eyes only: Mod chat cards, moderation lines, and private reminders are never drawn on the overlay, whatever the settings say.
 
 The live preview is the real overlay running a demo chat. Click **Copy OBS browser source URL** and add it in OBS as a Browser Source; 480 x 800 is a good starting size.
 
@@ -97,7 +154,7 @@ Different scenes can use different fonts and looks. The **Editing overlay** bar 
 The settings menu has five tabs (Popouts & Overlays is in the desktop app only):
 
 - **Display**: emote extensions (BetterTTV, FrankerFaceZ, 7TV, and 7TV name paints), text size, badges, pronouns, timestamps, translation, first-time and mention highlights, trusted links. **Refresh emotes now** reloads 7TV, BetterTTV, and FrankerFaceZ emotes in every open chat window and the OBS chat overlay at once, which is handy right after you add an emote.
-- **Events**: which event cards appear in chat per channel (Subs / Gifts, Bits / Cheers, Raids, Follows, Announcements, Super Chats, Channel Points, Other) and their colors, plus an option to expand gift-sub recipients into individual lines.
-- **Moderation**: whether deleted messages are struck through or removed entirely.
-- **Sending**: send as your account or a bot account.
-- **Popouts & Overlays**: popout windows, startup auto-open per channel, the OBS dock URL, the Chat Overlay page, and a chat connection reset.
+- **Events**: which event cards appear in chat and their colors, for all channels or for one channel picked in the **Channel** list. The rows are Subs / Gifts, Bits / Cheers, Raids, Follows, Announcements, Super Chats, Channel Points, TikTok Gifts, TikTok Follows, TikTok Subs, TikTok Shares, Mod chat, Bans and timeouts, Other moderation, and Other. Under them, **Gift bomb recipients** sets what happens to the "gifted a sub to" lines under a gift bomb card: **Hidden**, **Collapsed behind a caret**, or **Expanded**. Clicking a caret in chat overrides the choice for that one bomb.
+- **Moderation**: whether deleted messages and the messages of banned or timed out users are struck through or removed entirely.
+- **Sending**: send as your account or a bot account. Sending as a bot account goes through Streamer.bot, which has to be connected.
+- **Popouts & Overlays**: popout windows, the **Activity and Chat** window, startup auto-open per channel, the OBS dock URL, the Chat Overlay page, and a chat connection reset.

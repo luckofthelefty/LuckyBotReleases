@@ -11,7 +11,7 @@ The Settings page has four tabs: **Connections**, **Audio**, **Appearance**, and
 
 Connections opens on a grid of cards, one per service: Twitch, LuckyBot Cloud, Streamer.bot, OBS Studio, Lumia Stream, Home Assistant, Spotify, TikTok LIVE, TreatStream, and StreamElements. Each card shows its status (for example Connected, Set up, Free account, or Not set up) and chips for what connecting it adds. Click a card to open that service's settings below the grid.
 
-Only Twitch is required. LuckyBot talks to Twitch on its own with your login. The same statuses show in the strip at the top of Home.
+Only Twitch is required. LuckyBot talks to Twitch on its own with your login. The connection strip above every page shows the same statuses for Twitch, OBS, Cloud, and Streamer.bot, plus Home Assistant once it is set up. Click a light on the strip to come to this page.
 
 ### Streamer.bot
 
@@ -21,19 +21,26 @@ Optional. Connecting a local Streamer.bot instance adds YouTube and Kick events 
 - **Password**: only needed to send chat messages when Streamer.bot's WebSocket authentication is enabled.
 - **Enable debug events**: shows Streamer.bot debug events in the activity feed. Off by default because they are noisy.
 
-Click **Save & Reconnect** after making changes. The sidebar's Streamer.bot pill turns green when the connection is live.
+Click **Save & Reconnect** after making changes. The Streamer.bot light on the connection strip above the page reads "Connected" when the connection is live, and "Off (optional)" when it is not.
 
 ### OBS Studio
 
 Connect to OBS WebSocket (v5) for the OBS page (scenes, sources, audio mixer, stream and record controls) and for automatic recovery of LuckyBot browser sources.
 
-1. In OBS, open **Tools > WebSocket Server Settings** and enable the server.
-2. Enter the **Address** (default `localhost:4455`) and the server **Password**.
-3. Click **Connect**.
+The three boxes are named the way OBS names them, so you can copy straight across.
+
+1. In OBS, open **Tools > WebSocket Server Settings** and tick **Enable WebSocket server**.
+2. Click **Show Connect Info** in the same OBS window.
+3. In LuckyBot, leave **Server IP** as `localhost` when OBS runs on this PC. For OBS on another PC, type that PC's address.
+4. Copy **Server Port** (4455 unless you changed it) and **Server Password** from OBS into the boxes of the same name.
+5. Click **Connect**. Once a connection is set up the button reads **Save & Reconnect**, and **Disconnect** turns the connection off.
 
 ![OBS Studio connection](images/settings-obs.png)
+<!-- shot: settings-obs.png | /settings | Connections, OBS Studio: the three boxes Server IP, Server Port, Server Password and the status line -->
 
-The status line shows Disconnected, Connecting, or Connected. A wrong password reads "Authentication failed. Check password." Once connected, LuckyBot also watches its own browser sources in OBS: if one stops talking to the app for 30 seconds, LuckyBot asks OBS to refresh it, which recovers a crashed overlay page without you touching OBS.
+A whole address pasted into Server IP is split into its two parts for you, and an empty box gets its default. A connection saved in an earlier version as a port number only works without touching it.
+
+The status line shows Disconnected, Connecting, or Connected. If OBS cannot be reached, the line names the address that was tried and asks whether OBS is open with Enable WebSocket server ticked. A wrong password reads "OBS refused the password. Copy Server Password again from Show Connect Info in OBS." Once connected, LuckyBot also watches its own browser sources in OBS: if one stops talking to the app for 30 seconds, LuckyBot asks OBS to refresh it, which recovers a crashed overlay page without you touching OBS.
 
 ### Lumia Stream
 
@@ -89,9 +96,11 @@ When configured, the status line shows Connected, Connecting, Reconnecting, or a
 
 ### StreamElements
 
-Used by the StreamElements importer to read your StreamElements overlays and AlertBox so they can be brought into LuckyBot (see [Overlays](overlays.md#importing-from-streamelements)).
+Used for two things: the StreamElements importer, which reads your StreamElements overlays and AlertBox so they can be brought into LuckyBot (see [Overlays](overlays.md#importing-from-streamelements)), and **Live events**.
 
 Get your JWT token at streamelements.com/dashboard/account/channels (click Show secrets, then copy the JWT Token), paste it into **JWT token**, and click **Connect**. The token is stored encrypted on this computer and only sent to StreamElements. The page then shows the channel it connected as.
+
+Once connected, a **Live events** checkbox appears. It is free and off by default. Switched on, tips, merch, and store redemptions from StreamElements come straight into the app, with no LuckyBot Cloud needed. They reach your alerts, the activity feed, chatbot triggers, thons, and tip goals. A status line under the checkbox says whether events are coming in. If StreamElements refuses the token, click **Disconnect** and paste a new JWT token. If the connection drops, LuckyBot tries again on its own, and **Reconnect** tries right away.
 
 ### TikTok LIVE
 
@@ -117,25 +126,60 @@ LuckyBot uses your Twitch login for events, chat, and channel actions. Tokens re
 
 This section shows the refresh token status and expiry. **Refresh Auth Token** forces a refresh and logs each step, which helps when diagnosing a login problem. If no refresh token is stored, sign out and back in.
 
+#### When Twitch needs you to sign in again
+
+What LuckyBot may do on Twitch is fixed at the moment you sign in. When a new version adds a feature that needs a permission your sign-in does not have, that feature waits until you sign in again. Most pages that need it say so: "Twitch needs you to sign in again before this works", with a button to Settings. A few features only stay empty or partial until you do; they are listed below.
+
+To sign in again, click **Sign out** at the bottom of the sidebar (next to your name), then **Sign in with Twitch**. Refresh Auth Token does not add a permission; only a new sign-in does. The new permissions take effect without restarting the app.
+
+Features that needed a new sign-in when they were added:
+
+- **Twitch creator goals** (follower, subscriber, and Bits goals on overlays): the goal values stay empty until you sign in again. See [Goals and Charity](goals-and-charity.md).
+- **Ad Manager**: starting an ad break needs a permission that older sign-ins lack. The Ad Manager page asks for the sign-in when Twitch refuses. See [Ad Manager](ad-manager.md).
+- **Moderation lines in Chat**: with an older sign-in you get bans and timeouts only. A new sign-in adds the rest. See [Chat](chat.md#moderation-lines).
+
+This Twitch login is separate from the Twitch sign-in inside the app that the Twitch tiles and the Twitch dock use. See [Twitch Panels](twitch-panels.md).
+
 ---
 
 ## Audio
 
-Text-to-speech for alerts and the chatbot's Speak step. All keys are stored encrypted.
+Text-to-speech for alerts and the chatbot's Speak step. The built-in voices are free and need no account. The other providers use your own key, stored encrypted.
 
 ![Audio settings](images/settings-audio.png)
 
 ### Provider
 
-Choose **ElevenLabs**, **Amazon Polly (AWS)**, or **TTS.Monster**.
+Choose **ElevenLabs**, **Amazon Polly (AWS)**, **TTS.Monster**, or **Built-in voices (free, on this PC)**.
 
 - **ElevenLabs**: API Key and Voice ID. **Browse voices** opens the ElevenLabs voice library.
 - **Amazon Polly**: AWS Access Key ID, Secret Access Key, Region, and a Voice picker grouped by language (the full Polly catalog; neural voices fall back to standard automatically where a region lacks them). **Full voice list** opens the AWS voice list.
 - **TTS.Monster**: API Key and Voice ID. **Get an API key** and **Browse voices** open the TTS.Monster console.
+- **Built-in voices**: no key and no account. See below.
+
+### Built-in voices
+
+The built-in voices make the speech on your own PC, so there is nothing to sign up for and nothing to pay.
+
+1. Pick **Built-in voices (free, on this PC)** as the provider.
+2. Click **Download the voices**. It is a one-time download of about 383 MB, kept on this PC. The voice files are not part of the installer. They come from Hugging Face, the site their maker publishes them on, and nothing about you or your stream is sent. You can keep using LuckyBot while it downloads. **Stop** pauses it, and **Carry on downloading** picks up where it left off.
+3. Pick a **Voice**. There are ten: Female 1 to Female 5 and Male 1 to Male 5.
+4. Click **Save**, then **Test** to hear it.
+
+<!-- shot: Settings, Audio with Built-in voices picked: the Voice list, the speed line, and the license note -->
+
+Things to know:
+
+- **The LuckyBot window has to be open.** The speech is made by the app's main window, so alerts and commands can only speak with these voices while LuckyBot is open during your stream.
+- **Speed depends on your PC.** With a graphics card LuckyBot can use, a line is ready in under a second. Without one, a line takes about as long to make as it takes to say, and a long message is cut at about 220 characters. The page says which applies to this PC.
+- **Remove the voice files** deletes the download from this PC. It asks for a second press.
+- **The voices have a license of their own.** They are Supertonic 3 by Supertone Inc. Using them means keeping to their license, which the page links. Among its rules: do not use the voices to harass or impersonate anyone, and do not pass the speech off as a real person talking.
+
+In a browser the built-in voices cannot run. Open LuckyBot itself.
 
 ### Output Device
 
-If you have more than one audio output, a dropdown lets you choose which device TTS plays through. This only affects playback inside the app. OBS browser sources route audio through the OBS mixer regardless of this setting.
+If you have more than one audio output, a dropdown lets you choose which device TTS plays through. This only affects playback inside the app (the editor's preview and Test). OBS browser sources route audio through the OBS mixer regardless of this setting.
 
 Click **Save** to apply changes, or **Test** to hear a short sample with the current settings.
 
@@ -157,10 +201,15 @@ Desktop app only.
 
 - **Run LuckyBot at Windows startup**
 - **Open Activity Feed window at startup**
+- **Open Twitch dock at startup**: off by default. Opens the Twitch dock by itself when LuckyBot starts, in the layout, size, and place you last left it. If you have not signed in to Twitch inside LuckyBot yet, the dock opens on Twitch's sign-in page. See [Twitch Panels](twitch-panels.md).
 - **Keep running in the background when the window closes**: closing the window hides LuckyBot to the tray and keeps counting subs, follows, and bits, and keeps the chatbot and overlays running. Quit fully from the tray icon. Pair it with "Run at Windows startup" so nothing is missed while your PC is on.
 - **Ask for confirmation before closing LuckyBot**: on by default.
 
 Chat windows can also open at startup per channel, under Chat > settings > Popouts & Overlays.
+
+If the Activity feed and your own chat were joined in one pop-out when you last used them, they open as that one window again at startup, where it stood. Split them, or open one by itself, and they go back to opening as two windows. See [Chat](chat.md#activity-and-chat-in-one-pop-out).
+
+Only one copy of LuckyBot runs at a time. Clicking the LuckyBot icon again, opening an overlay share link, double-clicking a `.beacon` file, or coming back from a Spotify login hands the link or file to the LuckyBot that is already running.
 
 ### App
 
@@ -169,6 +218,7 @@ Chat windows can also open at startup per channel, under Chat > settings > Popou
 - **Terms of Service** and **Privacy Policy**: links to both pages on luckybot.app. The Privacy section below links the policy too.
 - **Check for updates**: checks now. The app also checks on startup. If a check fails, a short message says why, and the banner at the top of the window has a **Download manually** link to the releases page. LuckyBot retries on its own a little later.
 - **Download updates automatically**: new versions download in the background and install the next time you close LuckyBot. A banner still offers to restart sooner.
+- **Restart Now** on the update banner: a small **Updating LuckyBot** window opens and shows three steps as they happen: saving this version in case you want to go back, backing up your data, and closing LuckyBot to install the update. The app's other windows are put away while it works. LuckyBot closes and starts again by itself. It can take a minute or two, so do not turn off your PC.
 - **Export all overlays**: saves every overlay as a separate `.beacon` file.
 
 ### Privacy
@@ -190,11 +240,21 @@ LuckyBot takes a database snapshot before each update and can take them on a sch
 
 Each backup lists the app version and time it was taken. **Restore** rolls back to that snapshot and restarts the app. If that version's installer is not in the backup folder, you can still choose **Restore database only**.
 
+### How LuckyBot looks after your data
+
+- The database is closed properly when the app quits or updates, and a backup is only ever taken from a closed database.
+- Changes are written to disk every five minutes while the app runs.
+- If the database will not open, LuckyBot tries again, then tries every backup, newest first, and only starts empty when none of them opens. Nothing is deleted on the way: the database and the backups that would not open are set aside in the data folder, and the message has a button that opens it.
+- Only one LuckyBot can have the database open. If another copy still has it, LuckyBot says it is already running and changes nothing.
+
+If LuckyBot ever starts empty, your data may still be on your PC. Ask in the LuckyBot Discord before reinstalling or deleting anything.
+
 ---
 
 ## Sidebar extras
 
 - **Workspace switcher**: appears under the logo when more than one workspace is available to you, for example one shared by another streamer. Switching reloads the dashboard for that workspace.
-- **Streamer.bot pill**: green when connected, red "Streamer.bot off" otherwise. Click it to open this page.
-- **Report a bug or request a feature**: opens a short form. Bug reports can include your recent logs (no passwords or tokens) and a screenshot, and go straight to the developer.
+- **Folding**: the double arrow next to the LuckyBot name folds the sidebar to a rail of icons, and the Create, Live, and Engage headings each fold their section. Both are remembered on this PC. See [Getting Started](getting-started.md#the-sidebar).
+- **Report a bug or idea**: opens a short form. Bug reports can include your recent logs (no passwords or tokens) and a screenshot, and go straight to the developer.
 - **Support on Ko-fi**: opens LuckyBot's Ko-fi page.
+- **Sign out**: the button next to your name and the app version at the bottom. Signing out and back in is how you give LuckyBot a new Twitch permission (see [Twitch](#twitch)).

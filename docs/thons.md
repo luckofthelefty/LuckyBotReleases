@@ -4,7 +4,7 @@ A thon is a countdown your viewers extend (a subathon), or a points goal they fi
 
 It all runs on the server, so OBS reloads and crashes never lose anything and pausing is exact. Two overlay templates put it on stream: **Subathon Timer** and **Thon Goals (Milestones)**, both under the Advanced tab of the New Overlay browser.
 
-Thons live under **Engagement > Thons**.
+Thons has its own page: click **Thons** in the sidebar, under Engage. (It used to be a tab of the Engagement page, which is now called Polls and Predictions.)
 
 ![A running subathon](images/engagement-thons.png)
 
@@ -32,29 +32,48 @@ One countdown timer and one points thon can run at the same time, each with its 
 
 ## Running it
 
-The active thon card is the remote control:
+A thon that is set up, running, or paused is drawn as a live board: everything you watch and press while it runs is on screen at once. Under the board are four tabs for what you arrange beforehand: **Rules**, **Goals**, **Test**, and **Settings**.
 
+<!-- shot: the Thons page with a running thon: the board (clock and controls, Goals with progress bars, Log) over the Rules, Goals, Test, Settings tabs -->
+
+### The live board
+
+The board has three parts.
+
+**The clock or score, with its controls:**
+
+- The time left, or in a points thon the score, with a bar toward the points target when there is one.
 - **Start**, **Pause**, and **Resume**. Pausing is exact; the clock stops to the second.
-- Quick adds: **+5m**, **+15m**, **+1h** (or +10, +50, +100 points), and a box to **Add** or **Remove** any amount.
-- The multiplier select (**1x**, 1.5x, 2x, 3x) applies to every rule grant while set: a manual happy hour. A green chip shows an active boost and when it ends.
-- **Events still count while paused**: on by default.
-- **At zero**: end the thon, or stay at 0:00 so late subs revive it.
-- **Max time**: a ceiling in minutes, 0 for none.
-- **Count every month of a multi-month sub or gift**: the same choice the wizard offers, changeable while the thon runs.
-- In a points thon, **Points target** (0 for open-ended) and **When the goal is reached**: keep counting toward stretch goals, or end the thon.
-- **End thon**: click it, then **Really end it?** to confirm.
+- Quick adds: **+5m**, **+15m**, **+1h** (or +10, +50, +100 points), and a box to **Add** or **Remove** any amount (minutes, or points in a points thon).
+- The multiplier select (**1x**, 1.5x, 2x, 3x) applies to every rule grant while set: a manual happy hour. A green chip shows an active boost and when it ends, with a button to end the boost now.
+- Totals chips show subs, gift subs, bits, tips, raid viewers, and follows.
 
-Totals chips show subs, gift subs, bits, tips, raid viewers, follows, and how much time viewers added in total.
+**Goals:** every goal with a progress bar of its own, so you can see how far along each one is. **Edit goals** jumps to the Goals tab, or **+ Add a goal** when there are none yet.
+
+**Log:** every grant, with the time, the event, the viewer, the amount, and what it added, plus how much viewers added in total. Each row has an undo button, so anything can be undone while the thon runs and the math is always checkable.
+
+### Settings
+
+The Settings tab holds the choices you rarely touch mid-stream:
+
+- **Events still count while paused**: on by default. Off, an event that comes in while the thon is paused is ignored.
+- **Count every month of a multi-month sub or gift**: the same choice the wizard offers, changeable while the thon runs.
+- **When the clock reaches zero**: end the thon, or stay at 0:00 so late subs revive it.
+- **Longest the clock may get, in minutes**: a ceiling, 0 for no limit.
+- In a points thon, **Points target** (0 for open-ended) and **When the goal is reached**: keep counting toward stretch goals, or end the thon.
+- **End thon**: click it, then **Really end it?** to confirm. It is here on purpose, away from the add-time buttons. An ended thon stops for good and moves to Past thons, where it can be started again with the same rules.
+
+When one thon is running, a line under it offers **Add a countdown timer** or **Add a points thon**, so one of each can run side by side.
 
 ---
 
-## Events, Goals, and Log
+## Rules, Goals, and Test
 
-### Events
+### Rules
 
 The rules, grouped under a heading per event (click a heading to fold it). Each rule is a card that reads like the rest of LuckyBot: any condition it has (a tier, an amount range) under **Only if**, and what it does under **Do**, for example "adds 1 point per 100 bits" or "activates 2x for 30 min". Click a rule to edit it in a pop-up. **+ Add event** adds a rule; drag to reorder; **Save rules** commits edits. Removing a rule asks first.
 
-<!-- shot: engagement-thons-rules.png | /engagement | Thons tab with a thon open, Events tab: rule cards grouped by event, one rule's Edit rule pop-up open with More options showing -->
+<!-- shot: engagement-thons-rules.png | /thons | a thon open on the Rules tab: rule cards grouped by event, one rule's Edit rule pop-up open with More options showing -->
 
 Each rule opens with one number:
 
@@ -74,7 +93,7 @@ A rule that already uses one of these opens with More options showing. Pick **ac
 
 New rules start with these numbers: cheers and Power-Ups at a point (or 60 seconds) per 100 bits, tips and Super Chats at a point (or 60 seconds) per dollar, gift bombs at the same rate per gifted sub as a single sub, and raids in a countdown at 120 seconds plus a second per viewer. Change any of them.
 
-**Test an event** runs any event through the same pipeline as a real one. Pick the event and its amount, tier, or months. **Preview** reports what would happen without changing anything; **Fire for real** adds real time and shows on the overlay, and can be undone from the log.
+A gift is counted once. Gift bombs and the gift subs inside them never count twice. When a viewer pays a gift forward, Twitch sends a notice and the gift itself; only the gift counts, so a paid-forward gift adds its time once.
 
 ### Goals
 
@@ -82,9 +101,9 @@ Milestones on the thon's running totals, or on single big moments (gifted subs a
 
 ![Thon goals](images/engagement-thons-goals.png)
 
-### Log
+### Test
 
-Every grant, with the event, the viewer, the amount, and the time it added. Anything can be undone from here while the thon runs, so the math is always checkable.
+**Test an event** runs any event through the same pipeline as a real one. Pick the event and its amount, tier, or months. **Preview** reports what would happen without changing anything. **Fire for real** adds real time (or points) and shows on the overlay, and can be undone from the log. It never counts toward the thon's totals or goals.
 
 ---
 
@@ -101,4 +120,7 @@ Finished thons stay in the table with their totals, goals hit, and top time cont
 
 Both overlays follow the server, so refreshing the browser source shows the correct time and progress immediately. Thon events also feed [chatbot event triggers](chat-bot.md), so a command can announce each grant in chat.
 
-Home's **Running now** shows a running thon's time left and any active multiplier, and the [Activity feed](activity-feed.md) shows the time or points each event added as a chip under that event.
+### In the rest of the app
+
+- **The Activity feed** shows a running or paused thon as a bar: the time left or the score, and a **View activity** button that opens the last five things that moved the thon. The bar is on the main window's feed, its pop-out, and the OBS dock. The feed also shows the time or points each event added as a chip under that event. See [Activity Feed](activity-feed.md#the-thon-bar).
+- **Home**: the **Running now** tile shows a running thon's time left and any active multiplier. A **Thon** tile can be added to Home as well (see [Getting Started](getting-started.md#home)).

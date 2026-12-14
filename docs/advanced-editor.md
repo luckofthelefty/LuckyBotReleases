@@ -1,6 +1,6 @@
 # Advanced Editor
 
-The advanced editor is a full HTML/CSS/JS code sandbox. Use it for overlays that need custom code, or start from one of the built-in advanced templates (Spotify Now Playing, Twitch Polls, Twitch Predictions, Pipes, Weather, Sound Alerts, Subathon Timer, Thon Goals, Up Next, Custom WebSocket Feed, Maze). The captions overlay is set up on the Captions page instead; see [Closed Captions](stream-tools.md#closed-captions).
+The advanced editor is a full HTML/CSS/JS code sandbox. Use it for overlays that need custom code, or start from one of the built-in advanced templates (Spotify Now Playing, Twitch Polls, Twitch Predictions, Pipes, Weather, Sound Alerts, Subathon Timer, Thon Goals, Up Next, Stream Credits, Custom WebSocket Feed, Maze). Stream Credits has its own page: [Stream Credits](stream-credits.md). The captions overlay is set up on the Captions page instead; see [Closed Captions](stream-tools.md#closed-captions). The giveaway and raffle overlay is set up on the Giveaways and Raffles page; see [Giveaways and Raffles](giveaways-and-raffles.md).
 
 ![Advanced editor](images/advanced-editor.png)
 
@@ -49,7 +49,8 @@ Beyond events:
 
 - `LUCKYBOT.config`: the overlay's own details (id, name, token, canvas size).
 - `LUCKYBOT.fieldData`: the current values of your Fields.
-- `LUCKYBOT.stats`: the live stats variables (session, totals, aggregates, labels, goals), updated by pushes. `LUCKYBOT.on('stats', ...)` fires on each update.
+- `LUCKYBOT.stats`: the live stats variables (session, totals, aggregates, labels, goals, plus the charity campaign and your Twitch goals), updated by pushes. `LUCKYBOT.on('stats', ...)` fires on each update.
+- `LUCKYBOT.stream.info()`: the category and title your channel has on Twitch right now. See [Category and title](#category-and-title).
 - `LUCKYBOT.store.get(key)` and `LUCKYBOT.store.set(key, value)`: a persistent key-value store shared by every overlay in your workspace. Writes reach the other overlays as a `kvstoreUpdate` event.
 - `LUCKYBOT.sendChat(message)`: posts to your Twitch chat, limited to 60 lines a minute per overlay.
 - `LUCKYBOT.chat(handler)`: raw chat messages as they arrive; call `.close()` on the returned stream to stop.
@@ -57,6 +58,18 @@ Beyond events:
 - `LUCKYBOT.lumia`: Lumia Stream lights. See [Lumia lights](#lumia-lights).
 - `LUCKYBOT.off(event, handler)`: stops a handler added with `LUCKYBOT.on`.
 - `LUCKYBOT.on('fieldButton', d => ...)`: fires when a Button field is clicked in the Settings panel (`d.field` is the field key).
+
+### Category and title
+
+`LUCKYBOT.stream.info()` asks LuckyBot what category and title the channel has on Twitch at that moment, so one overlay can change its look for each game. It resolves to `{ ok, game, gameId, title }`.
+
+```js
+LUCKYBOT.stream.info().then((r) => {
+  if (r.ok) setTheme(r.game);
+});
+```
+
+Call it when the overlay loads. A change made while the overlay is open still arrives as an event, as before.
 
 ### Hype Train fields
 
@@ -131,7 +144,7 @@ Overlays created from a built-in template remember which one. When a LuckyBot up
 
 The console panel captures `console.log`, `console.error`, and other output from the preview, with an error count in its header. Type expressions into the console input to run them against the live preview. Check **Test Live** to also run typed snippets in every connected browser source, which is useful for debugging the overlay as it runs in OBS.
 
-Uncaught errors and `console.error` lines from the live pages in OBS are also written to the app's server log, so they end up in a bug report bundle.
+Uncaught errors and `console.error` lines from the live pages in OBS are also written to the app's logs, marked with the overlay's name, so they end up in a bug report bundle.
 
 ---
 

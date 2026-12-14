@@ -20,16 +20,25 @@ The **AVATAR** bar sits above the canvas. Click **Add pictures** to start.
 
 <!-- shot: avatar-add-pictures.png | /overlays/<avatar overlay>/alerts/<canvas> | click Add pictures in the AVATAR bar, with the Not talking and Talking slots filled -->
 
-A talking avatar needs two pictures: one with the mouth closed and one with it open. Two more are optional:
+A talking avatar needs two pictures: one with the mouth closed and one with it open. The rest are optional. The slots are in two rows. The **Eyes open** row has:
 
 - **Not talking**: mouth closed. This is what shows most of the time.
 - **Talking**: mouth open.
 - **Shouting** (optional): shown when you get loud.
-- **Blinking** (optional): the not-talking picture with the eyes closed.
 
-Click a slot to choose a picture for it, or **From Media** to pick one from the [media library](media-library.md). **Choose pictures** takes several files at once and sorts them by the words in their names: a file named `fox_talk.png` goes to Talking, `fox_idle.png` to Not talking, `fox_shout.png` to Shouting, and `fox_blink.png` to Blinking. Files without one of those words fill the empty slots in order.
+The **Eyes closed, for blinking** row (optional) has the same three slots, for the same pictures with the eyes closed. These make the avatar blink. See [Blinking](#blinking).
+
+Click a slot to choose a picture for it, or **From Media** to pick one from the [media library](media-library.md). **Choose pictures** takes several files at once and sorts them by the words in their names: a file named `fox_talk.png` goes to Talking, `fox_idle.png` to Not talking, `fox_shout.png` to Shouting, and `fox_blink.png` to Not talking in the eyes closed row. A name that says both parts, such as `fox_talk_blink.png` or `fox_talk_eyes_closed.png`, goes to that slot in the eyes closed row. Files without one of those words fill the empty slots in order.
 
 Use pictures with a transparent background, all the same size, so they line up. Click **Add to canvas** and each picture becomes a layer, already set to show at the right moment. Move and resize them like any other layer.
+
+### Blinking
+
+A blink is a second copy of a picture with the eyes closed. Every few seconds LuckyBot swaps the copy in for a moment, whether you are talking or not. Add an eyes closed copy for each picture you use, so the character can blink mid-word as well as when quiet.
+
+To add blinking to an avatar you already have, click **Add pictures** again, or **Make it blink** in the AVATAR bar. The window shows which pictures are on the canvas already. Add only the missing ones: each new picture lands on its partner's spot, right above it, already set to show during a blink. Choosing a new picture for a slot that is filled replaces the old one.
+
+Once the avatar has eyes closed pictures, the AVATAR bar has an **Eyes closed** button. Choose Not talking, Talking, or Shouting under Show, then press it to see that picture mid-blink.
 
 You can also build a character from separate parts, such as a body, a closed mouth, an open mouth, and eyes. Add them as layers with **+ Add** and set when each one shows (below).
 
@@ -83,7 +92,7 @@ The meter shows your voice live, with a line for where talking starts and one fo
 ### Movement
 
 - **Hop when I start talking**: a small jump each time you start speaking, with a **Hop height** in pixels.
-- **Blink**: the eyes close **About every** few seconds, with a little variety. Blinking only shows on layers set to **Eyes open** or **During a blink**.
+- **Blink**: the eyes close **About every** few seconds, with a little variety, and **Eyes stay shut** sets how long each blink lasts. Blinking only shows on layers set to **Eyes open** or **During a blink**. If nothing blinks yet, the settings say so: add the eyes closed pictures with **Add pictures**.
 
 Both are on for a new avatar and can be turned off. The reactive [Motion](reactive-overlays.md#motion-without-keyframes) behaviors (Bob, Sway, Breathe, Drift) work on top of them.
 

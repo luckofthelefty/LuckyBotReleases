@@ -21,12 +21,14 @@ The strip across the top of the editor sums up the alert as **When**, **Only if*
 
 <!-- shot: alert-editor-strip.png | /overlays/<id>/alerts/<alertId> | the alert editor with the When / Only if / Do strip under the top bar -->
 
-**Alert Settings** opens a pop-up with four tabs:
+The alert's own settings are on the **Alert** tab, the last of the five tabs on the editor's right panel. The other four (Content, Layout, Animation, Effects) are about the layer you have selected. See [Visual Editor](visual-editor.md). The Alert tab has four tabs of its own:
 
 - **Events**: which events trigger the alert, plus filters and queue behavior.
-- **Duration**: how long the alert holds on screen, in milliseconds. 0 holds it until the alert's sound finishes. With variants, **Apply to all variations** copies this duration to every variant.
+- **Duration**: how long the alert holds on screen, in milliseconds. 0 holds it until the alert's sound finishes. With variants, **Apply to all variations** copies this duration to every variant. This tab also has **Stay on screen until the next alert**. See [An alert that stays on screen](#an-alert-that-stays-on-screen).
 - **Chat message**: an optional line posted to chat when the alert fires, with `{{username}}` and other variables. It posts once per alert, even when several copies of the overlay are open. A variant's message replaces the alert's when that variant plays.
-- **TTS**: optional text-to-speech for this alert.
+- **TTS**: optional text-to-speech for this alert. See [Text-to-speech](#text-to-speech).
+
+A variant has the Duration, Chat message, and TTS tabs. Its events come from its alert.
 
 Then build the alert on the canvas. See [Visual Editor](visual-editor.md). The editor's **Tour** button walks through it.
 
@@ -36,18 +38,20 @@ Click **Choose events** in the Events tab to open the event picker. It has three
 
 YouTube Gifts bought with Jewels arrive through Streamer.bot as **YouTube > JewelsGifted**, with the gift's name, image, and Jewel count as variables.
 
+The follower, subscriber, and Bits goals you run on Twitch have events too: **GoalBegin**, **GoalProgress**, **GoalEnd**, and **GoalReached**, which fires once at the moment a goal hits its target. They need a Twitch sign-in made after this was added. See [Goals and Charity](goals-and-charity.md).
+
 Extra filters appear for certain events:
 
 - **Command filter**: for chat command events, only fire for a specific command.
-- **Reward filter**: for channel point events, only fire for specific rewards.
-- **Only fire when**: a condition that gates the whole alert, using the same condition builder as variants. For example, a Bits alert that only fires at 100 bits or more.
+- **Channel point rewards**: for channel point events, **Choose rewards** limits the alert to the rewards you pick. With nothing picked it fires for every reward.
+- **Only fire when**: a condition that gates the whole alert, using the same kind of conditions as variants. For example, a Bits alert that only fires at 100 bits or more. Click **+ Add condition** to add a row. A **Variables** list under the conditions shows what the event carries, with values from the last real event beside them. Click one to use it in the selected row.
 
 ### Sub upgrades
 
 When a viewer continues a gifted sub, upgrades from Prime to a paid sub, or pays a gift forward, Twitch sends its own event type for it. If the overlay has an alert for that exact type, that alert plays. If it does not:
 
 - **GiftPaidUpgrade** and **PrimePaidUpgrade** play your **Sub** alert (or your **ReSub** alert if there is no Sub alert).
-- **PayItForward** plays your **GiftSub** alert (or **Sub**).
+- **PayItForward** plays nothing by itself. When a viewer pays a gift forward, Twitch sends a notice and the gift as two events. The gift plays your gift sub alert as any gift does. The notice plays only an alert made for **PayItForward**, so the moment is not alerted twice.
 
 The event data carries `isPaidUpgrade` and `upgradeType`, so a variant condition can tell an upgrade from a plain sub.
 
@@ -62,14 +66,24 @@ When the overlay is assigned to a blocking queue, each alert picks how it joins:
 
 ### Chaining
 
-**Chain to Alert** plays another alert automatically when this one finishes. Use it for multi-part sequences.
+**Chain to Alert** plays another alert automatically when this one finishes. Use it for multi-part sequences. A chain stops when it comes back to an alert it already played, or after five alerts.
 
 ### Enabling, chance, renaming, deleting
 
 - Each alert has an enable toggle in the list. Disabled alerts never play.
-- Each alert has a chance percentage. When multiple alerts are bound to the same event, LuckyBot picks one based on these weights.
+- Each alert has a chance percentage. When multiple alerts are bound to the same event, LuckyBot picks one based on these weights. An alert with a variant that matches the event goes first. See [When two alerts hear the same event](#when-two-alerts-hear-the-same-event).
 - Rename with the pencil icon, or right-click an alert row for rename, add variant, and delete options.
 - Deleting an alert or a variant opens a pop-up that names it and asks "Are you sure you want to delete it?". An alert's variants go with it. After you confirm, **Undo** in the notification brings it back for a few seconds.
+
+### An alert that stays on screen
+
+On the **Duration** tab, tick **Stay on screen until the next alert**. When the alert's time is up it is not hidden. It stays where it is, and the next alert on that overlay takes its place. This suits a picture that changes with each redemption: variants follow their alert, so each new redemption swaps the picture that is showing.
+
+- **Hide by itself after**: under the checkbox, set a number and pick sec, min, or hr. If no new alert plays in that time, the alert that stayed hides. A new alert starts the count again. Leave it empty to stay until the next alert, however long that is.
+- Sounds and text-to-speech still end as usual, and the queue keeps moving.
+- **Skip** takes down an alert that stayed, when nothing else is playing. Reloading the overlay in OBS clears it too.
+- If an overlay has several alerts, tick the box on each one that should stay. An alert without it replaces what is showing and then hides as normal.
+- The editor's Test preview still hides the alert when its time is up. The overlay in OBS is what keeps it.
 
 ---
 
@@ -77,22 +91,50 @@ When the overlay is assigned to a blocking queue, each alert picks how it joins:
 
 Variants play a different version of an alert based on conditions: a special animation for Tier 3 subs, a bigger alert for raids over 100 viewers, and so on.
 
-Each variant has its own canvas layout, duration, and condition rules. The parent alert is the default when no variant matches.
+Each variant has its own canvas layout, duration, and condition rules. The parent alert is the default when no variant matches, unless you turn on [Only play when a variant matches](#match-mode).
 
 ### Creating a variant
 
-Right-click an alert row and choose **+ New Variant**, or use **Duplicate & Edit** on an existing variant to copy its canvas and conditions.
+Right-click an alert row and choose **+ New Variant**. The same menu can start a variant from a copy of the alert's own layers. Use **Duplicate & Edit** on an existing variant to copy its canvas and conditions.
 
 ### Variant conditions
 
-Click **Variant Setup** in the top bar of the variant editor.
+Click **Variant Setup** in the top bar of the variant editor, or click the condition chip in the strip under the top bar.
 
 - **Simple view**: one condition per row, all joined with AND. Quick-condition chips cover common cases like sub tiers.
 - **Advanced view**: condition groups with AND and OR logic, nestable, with a Wrap Selected action for grouping existing rules.
 
-A condition has a field name, an operator (`==`, `!=`, `>`, `>=`, `<`, `<=`), and a value. A variables panel lists known fields from live events; the [Activity Feed](activity-feed.md) shows the full payload of any real event.
+A condition has a field name, an operator, and a value. The operators are `==`, `!=`, `>`, `>=`, `<`, `<=`, and three for text: **contains**, **starts with**, and **ends with**. The text ones are for what a viewer types, such as the message sent with a channel point reward: "starts with Luigi" catches "Luigi Touring".
+
+Text is matched the way people type it. Capital letters, spaces at either end, and doubled spaces do not count, so "mario  touring " matches "Mario Touring". Tick the **Aa** box on a row if capitals should match exactly.
+
+The **Variables** panel lists every value the event can carry, with values from a real event beside them when one has come in. Click a variable to use it in the selected row. The [Activity Feed](activity-feed.md) shows the full payload of any real event.
 
 A variant with no conditions matches every event of the parent type.
+
+### A variant for chosen rewards
+
+On an alert that plays on channel point redemptions, Variant Setup has a **Channel point rewards** section with **Choose rewards**. With rewards chosen, the variant plays only for those. It needs no condition: the reward is enough. With nothing chosen, the variant plays for any reward the alert plays for.
+
+### Your own numbers in a condition
+
+A condition can also compare numbers LuckyBot keeps, not only what the event carries. They are at the end of the field list, named with `lb.` in front:
+
+- `lb.counter_<name>`: a chatbot counter. A counter named Deaths is `lb.counter_deaths`.
+- `lb.points`: the balance, in your main currency, of the viewer who set the event off. A viewer the bot has never paid has 0.
+- `lb.points_<short name>`: the same viewer's balance in an extra currency.
+- Every stats, goal, and charity value a widget can show, under its own name, such as `lb.dataTotalFollowers` or `lb.charityRaised`.
+
+The same names work in an alert's text, for example `{{lb.points}}`.
+
+When an alert reads one of these numbers, LuckyBot waits for the chat bot to finish with the same event before it picks the variant, so a command that adds a point on the redemption is counted. The alert starts a fraction of a second later because of that.
+
+**A punch card.** One picture per punch, changing each time a viewer redeems a reward:
+
+1. On the Chatbot page, add an extra currency, for example Punches.
+2. Make a command set to **Events only** on the reward's redemption, with a **Give currency** step that gives 1 of that currency. See [Commands](commands.md).
+3. Make an alert on the same redemption, with one variant per picture. Give the first variant the condition `lb.points_punches` `==` 1, the second 2, and so on.
+4. Tick [Stay on screen until the next alert](#an-alert-that-stays-on-screen) if the card should stay up between redemptions.
 
 **Also fire this variant on**, at the bottom of Variant Setup, reuses the variant's canvas for other events, each with its own optional condition. For example, one "big supporter" canvas for Bits 500 or more, a tip of 5 or more, or a gift sub.
 
@@ -103,13 +145,28 @@ When an alert has variants, the **Matching** dropdown on the alert row picks how
 - **Priority (top-most)**: the first matching variant in list order wins. Drag variants to reorder.
 - **Random among matches**: picks randomly from all matching variants.
 
+Next to it, **Only play when a variant matches** decides what happens when none does. It is off by default, so the alert's own design plays. Turn it on if you would rather nothing show.
+
 Variants also have their own chance percentage, and can be enabled or disabled individually from their right-click menu.
+
+### When two alerts hear the same event
+
+When several alerts in one overlay are set to the same event, the alerts that have a variant matching the event go first, and the chance pick happens only among those. So if you have a general channel points alert and a second alert with a variant for one reward, that reward always plays the second alert. When no alert has a matching variant, it is the chance pick among all of them. An alert with **Only play when a variant matches** turned on stays out of an event none of its variants matches.
 
 ---
 
 ## Testing
 
-The editor's **Test** button plays the alert with sample data in the preview. Its arrow menu offers **Test with custom data**, where you edit the event payload first, and **Also fire on live overlays**, which sends the test to every connected browser source including OBS.
+The editor's **Test** button plays the alert with sample data in the preview. Its arrow menu offers:
+
+- **Test as**: on an alert that plays on several events (Sub, ReSub, Gift Sub), which of them the test plays as. The preview, the overlay in OBS, and the commands all use the event you pick.
+- **Test with custom data**, where you edit the event payload first.
+- **Also fire on live overlays**, which sends the test to every connected browser source including OBS. LuckyBot then says whether the test reached an open page of the overlay, or that the overlay is not open in OBS.
+- **Also run commands for this event**, which also runs every chatbot command set to run on the same event, such as a confetti command on new subs. Chat messages from those commands are sent for real. Points and counters are not changed.
+
+While a queue is paused, Test asks you to unpause it first.
+
+A real event that arrives while the editor is open plays in the editor only when it would play what you have open. With a variant open, an event that matches a different variant does not play there.
 
 To see how a real event plays, **Replay** it from the [Activity Feed](activity-feed.md). A replay goes through event matching and queues exactly like the original.
 
@@ -123,6 +180,11 @@ A few things happen behind the scenes so the first alert of a stream plays like 
 - An alert waits for its media to be ready before its animation and hold time start. The wait is short and **Skip** in the queue cancels it.
 - If a sound or video stops getting data partway through, it asks for the rest from where it stopped.
 - A sound still playing when its alert's visuals end finishes off screen (up to 30 seconds) without holding up the next alert.
+- Text-to-speech is read after the alert, and the next alert waits until the reading is done. See [Text-to-speech](#text-to-speech).
+- An alert that arrives while its overlay's page is not connected, for example while the browser source reloads, is kept for 30 seconds and plays when the page is back. The queue moves on in the meantime.
+- Saving an alert while one is playing does not cut it off. The page reloads when the alert is over.
+- The same overlay open in two sources plays each alert once per source and moves through the queue one alert at a time.
+- One broken layer does not stop the rest of the alert.
 
 After updating LuckyBot, refresh your alert browser sources in OBS so they load the latest version.
 
@@ -145,8 +207,8 @@ Each alert and variant configures TTS independently, in the **TTS** tab of Alert
 - Enable TTS for this alert.
 - **Message**: a template with insertable `{{variable}}` chips (for example `{{user}} just followed!`).
 - **Volume** (0 to 100).
-- **Timing**: wait for the alert's sound and video to finish (the default), or a fixed delay only, which lets TTS talk over the media. Either way you can add a delay in milliseconds.
+- **Timing**: **After the alert ends (default)** reads the message once the alert has left the screen and its own sound has finished, so the speech never gives the alert away. **During the alert, after a set delay** reads it a set time after the alert appears, over whatever is playing. Either way you can add a delay in milliseconds, and the next alert waits until the reading is done. **Skip** ends it early.
 - **Minimum amount**: only read aloud when the amount (bits, tip, raid viewers, gifted subs) is at least this. It applies to the alert and all its variants unless a variant overrides it. 0 reads every one; the alert itself still shows either way.
 - **Voice override**, if you want a different voice than the default.
 
-The provider and default voice are configured in **Settings > Audio**. See [Settings](settings.md).
+The provider and default voice are configured in **Settings > Audio**. See [Settings](settings.md). The choices are ElevenLabs, Amazon Polly, TTS.Monster, and **Built-in voices (free, on this PC)**. The built-in voices need no account and cost nothing: the speech is made on your own PC. Download them once in Settings > Audio, then keep the LuckyBot window open while you stream, because alerts can only speak with these voices while it is open.

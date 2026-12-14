@@ -1,27 +1,31 @@
 # Visual Editor
 
-The visual editor is the main way to build alerts in a basic overlay, and the canvas for static, widget, reactive, and avatar overlays. It has the layers panel on the left with the **Alert Settings** button under it (**Canvas Settings** on an always-on canvas), the canvas in the center, the properties panel on the right, and the keyframe timeline along the bottom. Alert Settings opens in a pop-up.
+The visual editor is the main way to build alerts in a basic overlay, and the canvas for static, widget, reactive, and avatar overlays. It has the layers panel on the left, the canvas in the center, a panel of five tabs on the right (four for the selected layer, one for the alert itself), and the keyframe timeline along the bottom, which stays closed until you ask for it. The canvas is fitted to the window and centered when the editor opens.
 
 ![Visual editor with a text layer selected](images/visual-editor-text-selected.png)
 <!-- shot: visual-editor-text-selected.png | /overlays/<basic overlay>/alerts/<alert> | an alert open with a text layer selected, showing the When / Only if / Do line under the top bar and the Tour button -->
 
-New to the editor? Click **Tour** in the top bar for a one-minute walk through it: the layers, the canvas, the properties panel, the settings, the keyframes, and the Test and Save buttons. It starts on its own only the first time you open the editor after the New Overlay guide walked you through making your first overlay.
+New to the editor? Click **Tour** in the top bar for a one-minute walk through it: the layers, the canvas, the right panel, the alert's settings, the keyframes, and the Test and Save buttons. It starts on its own only the first time you open the editor after the New Overlay guide walked you through making your first overlay.
 
 ---
 
 ## Top bar
 
 - **Back button**: returns to the overlay page.
-- **Alert name**: click to edit inline. An Unsaved indicator appears when there are changes.
-- **Canvas size**: presets (1080p, 1440p, 4K, 720p, Vertical) or a custom width and height.
+- **Alert name**: click to edit inline. An Unsaved indicator appears when there are changes, and a rename, an undo, or a redo counts as one.
+- **Canvas size**: presets (1080p, 1440p, 4K, 720p, Vertical) or a custom width and height. Shrinking the canvas asks first when it would cut layers off.
 - **Zoom**: minus and plus buttons, click the percentage to type a value, **Fit** to fit the canvas to the window.
 - **Show Others / Hide Others**: toggles faint outlines of the other alerts in this overlay, for aligning elements across alerts.
 - **Streamer.bot status**: a dot showing the Streamer.bot connection (when configured).
 - **Copy URL** and **Open preview**: the overlay URL for OBS and a new-tab preview.
 - **Tour**: a guided walk through the editor.
 - **Variant Setup**: only when editing a variant; opens the condition builder.
-- **Test**: plays the alert with sample data. The arrow next to it opens **Test with custom data**, where you edit the event payload first, and **Also fire on live overlays**, which sends the test to OBS too.
+- **Test**: plays the alert with sample data. The arrow next to it opens **Test as** (which of the alert's events to test), **Test with custom data**, where you edit the event payload first, **Also fire on live overlays**, which sends the test to OBS too and says whether it reached an open page, and **Also run commands for this event**. See [Testing](alerts-and-variants.md#testing).
 - **Save**: saves all changes. Ctrl+S also works.
+
+### Unsaved work is kept
+
+If the app closes or crashes with unsaved changes on the canvas, opening that alert again offers to bring them back. Click **Bring back** to return to where you were, or **Discard** to stay on the saved version. This covers the layers and the alert's name. After bringing them back, Ctrl+Z returns to the saved version and Save keeps the recovered one.
 
 Widget overlays replace Test with **Simulate** (follow, sub, gift bomb, cheer, raid, go live) and add **More > Advanced widget setup**. Reactive and avatar overlays replace it with **Test reaction**. See [Widgets](widgets.md), [Reactive Overlays](reactive-overlays.md), and [Avatar Overlays](avatar-overlays.md).
 
@@ -33,7 +37,7 @@ Under the top bar, an alert reads itself back in one line:
 - **Only if**: its event conditions, or a variant's condition.
 - **Do**: how long it shows, its sound, text-to-speech, chat message, queue behavior, and the alert it chains to. Parts that are off show as muted chips, such as "No text-to-speech".
 
-Click a chip to open Alert Settings on the tab that changes it.
+Click a chip to open the **Alert** tab on the setting that changes it. On a variant, the condition chip opens Variant Setup.
 
 ---
 
@@ -50,15 +54,18 @@ The layers panel lists every box on the canvas. Layers draw in order from bottom
 - **Image**: a static image from a URL or the media library.
 - **Video**: a video file, plays during the alert.
 - **Gif**: an animated GIF.
-- **Audio**: an audio file, plays during the alert.
+- **Audio**: an audio file, plays during the alert. Image, video, GIF, and audio layers can each hold several files. See [Media layers](#media-layers).
 - **Html**: a block of your own HTML.
 - **Visualizer** (static, reactive, and avatar overlays): your sound drawn as bars, lights, or a wave. See [Visualizer](#visualizer) below.
 - **Shapes**: Rectangle, Ellipse, Line, Arrow, Polygon, Star, Custom path, and Freehand.
+- **Group**: an empty group to drag layers into. See [Groups](#groups).
 - **Import from**: copies every layer (position, size, settings, and media) from another alert or variant in the same overlay onto this canvas.
 - **Label** (widget overlays): a styled text box already bound to a live stats variable. See [Widgets](widgets.md).
 - **Progress** (widget overlays): a progress bar bound to a goal or counter.
 
-Each layer row has a visibility toggle, a lock toggle, and a delete button. Double-click to rename. Drag to reorder. Click a layer to select it and edit its settings in the properties panel.
+Each layer row has a visibility toggle, a lock toggle, and a delete button. Double-click to rename. Drag to reorder. Click a layer to select it and edit its settings in the right panel. A locked layer cannot be resized or deleted with the keyboard.
+
+The canvas shows what is in each layer without pressing Test: pictures, a video's first frame, and text with sample names and numbers.
 
 ### Shapes
 
@@ -89,7 +96,19 @@ LuckyBot listens to the sound itself and passes only the bar heights to the over
 
 ### Groups
 
-Select two or more layers and click **Group**. Clicking any member then selects the whole group, dragging moves it together, and the shared handles scale every member at once. Alt-click selects a single member. **Ungroup** releases them where they are. Members keep their own keyframes and attachments.
+Select two or more layers and click **Group**, or choose **+ Add > Group** for an empty group and drag layers into it. **Ungroup** releases the layers where they are. Members keep their own keyframes and attachments.
+
+In the Layers list a group is one row with its layers set in under it:
+
+- Click the group's row to select the whole group. From that row you can fold it, rename it (double-click), hide it, lock it, or drag it to move the whole group in the stack.
+- Click a layer under the group to select that one layer. It then moves and resizes by itself on the canvas.
+- Drag a layer onto a group's row, or onto one of its layers, to put it in. Drag it onto a layer outside the group to take it out.
+- Right-click the group for **Rename group**, **Ungroup (keep the layers)**, and deleting the group. Right-click a layer in a group for **Take out of the group**.
+- An empty group is kept only once it holds a layer. It is gone when you leave the editor.
+
+On the canvas, clicking a grouped layer selects the whole group, and a double-click selects the one layer. Dragging a group moves every layer by the same amount, each with its own position and keyframes, and the shared handles scale every member at once. There are no groups inside groups.
+
+Layers of one group slide together. A slide or directional fade normally moves a layer by its own size, so a wide card and the narrow name on it would drift apart on the way in. Inside a group, they travel the group's width or height instead, so with the same Show animation and duration they arrive as one piece. The keyframe entrance and exit presets do the same.
 
 ### Attachments
 
@@ -99,28 +118,43 @@ In a layer's properties, **Attach to** makes it follow another layer's movement 
 
 ## Canvas
 
-- Click a box to select it, drag to move, use the handles to resize.
+- Click a box to select it, drag to move, use the handles to resize. Hold Shift while dragging a corner to keep the layer's proportions.
+- Hold Alt and drag a handle to trim the layer instead of resizing it. See [Trim](#trim).
 - Arrow keys nudge 1px; Shift + arrows nudge 10px.
-- Shift-click to select multiple boxes and move them together. With a selection, the Layers panel shows Group, Ungroup and Duplicate, plus an Arrange block: align to the selection or the canvas, and Space X / Space Y for equal gaps between three or more objects.
+- Shift-click to select multiple boxes and move them together. Several selected layers get one frame and one toolbar on the canvas (hide, lock, Group or Ungroup). With a selection, the Layers panel shows Group, Ungroup and Duplicate, plus an Arrange block: align to the selection or the canvas, and Space X / Space Y for equal gaps between three or more objects.
 - Right-click a box (or a row in the Layers panel) for Duplicate, Hide, Lock, Bring to Front, Send to Back, and Delete.
+- Ctrl+C copies the selected layers, Ctrl+V pastes them, and Ctrl+D duplicates them. A copied layer can be pasted into another alert.
 - K toggles the keyframe panel; Ctrl+S saves.
 - Ctrl+Z to undo, Ctrl+Y or Ctrl+Shift+Z to redo. Rapid moves merge into a single undo step.
 
 ---
 
-## Properties panel
+## Right panel
 
-The properties panel has four tabs: **Content**, **Layout**, **Animation**, and **Effects**. Sections vary by layer type.
+The right panel is one row of five tabs. **Content**, **Layout**, **Animation**, and **Effects** are about the selected layer, and their sections vary by layer type. The fifth, **Alert**, is the alert itself: its events, duration, chat message, and text-to-speech. See [Alerts and Variants](alerts-and-variants.md). On static, reactive, and avatar overlays the fifth tab reads **Canvas**. Widget overlays have the four layer tabs only.
+
+Selecting a layer returns to the layer tab you used last. Clicking empty canvas, or a chip on the When / Only if / Do line, shows the Alert tab. What you typed in one tab is still there after a look at another.
 
 ### Layout
 
-- Position (X, Y), size, and z-order.
+- Position (X, Y), size, and z-order. Tick **Keep proportions** under Width and Height to make them change together, here and when a corner is dragged.
+- **Trim**: hide part of the layer from its edges. See [Trim](#trim) below.
+- **Overflow**: **Cut off at the box**, or **Show past the box** to let content spill outside the layer. Layers with rounded corners and scrolling text are still cut off at the box.
 - Transform: rotation, flip, and skew, followed by the attachment and rotation pivot controls described above.
 - **Visibility Condition**: show this layer only when a condition matches the incoming event. For example, a crown image only when `tier == 3000`.
 
+### Trim
+
+Trim cuts a layer in from its edges while it keeps its size and place. Use it to show part of a picture, or to make scrolling text come in and go out at a set spot: a marquee uses the trimmed part as its window.
+
+- On the canvas, hold Alt and drag a handle. An edge handle trims that edge, and a corner handle trims two.
+- Or type the amounts in the **Trim** fields on the Layout tab: **Left**, **Right**, **Top**, **Bottom**, in pixels. **Clear trim** removes it.
+
+While a trimmed layer is selected it shows whole, with the trimmed part dimmed and a dashed line around what is left. The dashed line has its own handles on the trimmed edges, which change the trim with no key held. The handles on the layer's real border still resize it. When the layer is not selected it is cut as it will be in OBS. Trim turns and moves with the layer, and rounded corners are kept. It cannot be animated with keyframes.
+
 ### Animation
 
-- Entrance and exit animation presets with direction, duration, and delay.
+- **Show** and **Hide** animation presets with direction, duration, and delay.
 - **Enable Keyframe Animator** switches the layer to a custom timeline instead (see below).
 
 ### Effects
@@ -141,7 +175,28 @@ The properties panel has four tabs: **Content**, **Layout**, **Animation**, and 
 
 ### Media layers
 
-Image, GIF, video, and audio layers take a URL or a pick from the [media library](media-library.md). Audio layers also have a volume control.
+Image, GIF, video, and audio layers take files from your PC, a pick from the [media library](media-library.md), or a link. Drop files on the layer's Content tab or click to browse.
+
+<!-- shot: a sound layer's Content tab with three file rows, one open showing Volume, the trim slider, How often it is picked, Replace, Library and the link box -->
+
+**Several files in one layer.** A layer can hold up to 100 files, and the alert uses one of them each time it plays. A different rescue cat on every donation, for example. Add them with **Add pictures** (or sounds, videos, GIFs), **From library**, or **Add a link**. With more than one file, **Which one shows** (or **plays**) picks how:
+
+- **Random**: any of them, by chance.
+- **A different one each time**: every file gets a turn before any comes round again.
+- **In order**: from the first to the last, then from the first again.
+
+The last two keep their place through an OBS restart. In the editor, Test plays the next one each time you press it.
+
+**File rows.** Each file is a row. Click a row to open that file's own settings:
+
+- **Volume** and **Trim**, on a sound or a video. Each file has its own, so a loud sound and a quiet one can share a layer.
+- **How often it is picked**, when the layer picks at random. 100 is the usual. Higher comes up more often, and 0 never.
+- **Replace** swaps the file for another from your PC, **Library** for one from the media library, and the link box takes a web address.
+- **Remove this picture** (or sound, video, GIF) takes the file out of the layer.
+
+**The trim slider.** Drag its two handles to play only part of a sound or video. While you drag, the handle shows the moment it is on. Under the slider are where the part starts, how long it plays, and where it ends, plus the length of the whole file. **Listen** plays the trimmed part, and **Whole file** removes the trim. An alert set to last as long as its sound ends with the trimmed sound.
+
+**Other settings.** Images, GIFs, and videos have a **Fit Mode** (Contain, Cover, Fill). Videos have **Muted** and **Loop**. Sounds have **Loop**, and **Fade In** and **Fade Out** in milliseconds: the volume rises at the start of the sound and falls at its end, following the trim if there is one. A looping sound fades in once and fades out when the alert ends.
 
 ---
 
@@ -151,15 +206,43 @@ Enable the keyframe animator on a layer to animate position, size, rotation, and
 
 ![Keyframe timeline](images/visual-editor-keyframes.png)
 
-The timeline panel at the bottom of the editor:
+The timeline panel at the bottom of the editor opens with K, or when you switch the animator on:
 
-- Click the timeline to move the playhead and preview that moment; the canvas updates as you scrub.
-- **Add Keyframe** captures the layer's current state at the playhead.
+- Drag on the time ruler to move the playhead and preview that moment; the canvas updates as you scrub. Space plays from the playhead.
+- Click an empty spot on a layer's track to add a keyframe there. It captures the layer's current state.
 - Drag keyframes to retime them.
-- Right-click a keyframe to pick its easing curve from grouped presets with curve previews.
+- Right-click a keyframe for Cut, Copy, Paste, Delete, and its easing curve, picked from grouped presets with curve previews.
 - **Loop** repeats the keyframed animation, with an optional loop count and loop region.
+- **Clear selected** removes the selected layers' keyframes, and **Clear all keyframes** every layer's. Undo brings them back.
 
 A layer is animated by its keyframes once it has at least two. With the panel open and one layer selected, its motion path is drawn on the canvas and the keyframe dots can be dragged directly.
+
+### Open or closed timeline
+
+What an edit on the canvas does to a keyframed layer depends on the timeline:
+
+- **Open**: moving or resizing the layer sets a keyframe at the playhead.
+- **Closed**: the same edit moves the layer's whole animation. The canvas shows each keyframed layer where the playhead was left, not back at the start.
+
+That is why the timeline stays closed until you open it.
+
+### Resizing the timeline
+
+Drag anywhere on the bars at the top of the timeline to make it taller or shorter: the KEYFRAMES bar, the line under it with the grip mark, or the row of timeline buttons. Its height is remembered on this PC. The tracks keep their room and scroll under a time ruler that stays put. Picking a keyframe opens a box of its values under the tracks, and that box is the part that shrinks and scrolls on a small screen.
+
+### Several keyframes at once
+
+- Drag a box over the tracks to pick every keyframe it touches, on any layers.
+- Hold Shift and drag on the ruler to pick every keyframe in that stretch of time, on every layer.
+- Ctrl-click or Shift-click a keyframe to add it to the pick or drop it.
+
+With several picked, Ctrl+C, Ctrl+X, and Delete act on all of them, the arrow keys nudge them, and dragging any picked keyframe moves them together. Ctrl+V pastes at the playhead, onto the layers the keyframes came from, with their spacing kept.
+
+Right-click a picked keyframe for **Reverse**. It swaps the picked keyframes end for end within the time they cover, so the motion plays backwards. Copy a layer's entrance, paste it at the end, reverse it, and you have the matching exit.
+
+### Switching the animator off
+
+Unticking **Enable Keyframe Animator** deletes nothing. The keyframes are put aside, the layer goes back to the Show and Hide animation it had before, and a note under the switch says the keyframes are kept. Tick it again and they come back. With several layers selected, the switch applies to every one of them.
 
 ### Follow path
 

@@ -1,6 +1,6 @@
 # Alert Queues
 
-Alert queues control how alerts are played back. Without a queue, all alerts fire the moment their event comes in, which can cause them to stack or overlap. Queues let you manage the timing.
+Alert queues control how alerts are played back. Without a queue, each overlay plays its alerts the moment their event comes in, so alerts from different overlays can land on top of each other. Queues let you manage the timing.
 
 ![Alert Queues page](images/alert-queues.png)
 <!-- shot: alert-queues.png | /queues | the queue cards with the One at a time / All at once switch, Rename and Delete -->
@@ -25,13 +25,25 @@ Go to **Alert Queues** in the sidebar and click **+ New Queue**. Give it a name 
 
 Queues are assigned per overlay. On the Overlays page, each basic or advanced overlay card has a queue dropdown. Widget, static, reactive, and avatar overlays do not queue, so the picker does not appear for them.
 
-If an overlay has no queue assigned, its alerts play immediately without queuing.
+If an overlay has no queue assigned, it plays its own alerts one at a time on its page, without waiting for any other overlay. Choose **No queue** in the dropdown to take an overlay out of its queue.
+
+Imported overlays join your default queue, so Pause, Skip, and Clear work on them from the start.
 
 ---
 
 ## Per-alert queue behavior
 
 Within a blocking queue, each alert chooses how it joins in its Alert Settings: **Queue** (wait in line), **Skip Queue** (play immediately), **Skip if Busy** (play only when idle), or **Replace Same** (replace a queued alert of the same type). See [Alerts and Variants](alerts-and-variants.md).
+
+---
+
+## What a queue waits for
+
+- **Text-to-speech.** An alert's speech is read after the alert, and the alert keeps its place in the queue until the reading is done. A long message gets its full time before the next alert starts. **Skip** stops the speech too. See [Text-to-speech](alerts-and-variants.md#text-to-speech).
+- **A page that is not connected.** If an alert comes up while its overlay's page is not open, for example while the browser source reloads, the alert is kept for 30 seconds and the queue moves on. It plays when the page is back.
+- **A paused queue holds every alert.** Whatever sent the alert, it waits on LuckyBot's side until you unpause. This is true for both kinds of queue.
+- **An alert that stays on screen** gives its place back when its time is up, so the queue keeps moving while it is still showing. See [An alert that stays on screen](alerts-and-variants.md#an-alert-that-stays-on-screen).
+- The same overlay open in two sources does not move the queue on twice.
 
 ---
 

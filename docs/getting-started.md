@@ -14,6 +14,8 @@ That is everything. LuckyBot connects to Twitch directly with your login, so eve
 
 Download the latest installer from the [Releases](https://github.com/luckofthelefty/LuckyBotReleases/releases) page and run it. LuckyBot is added to your Start menu and desktop, and updates itself when new versions come out, taking a database backup first.
 
+Only one copy of LuckyBot runs at a time. Clicking the icon again, or opening a LuckyBot link or file, brings you to the LuckyBot that is already running.
+
 ---
 
 ## First launch
@@ -22,32 +24,111 @@ Open LuckyBot. A local server starts on port 58315 and an embedded database init
 
 Click **Sign in with Twitch**. The app shows a code and a link. Open the link in your browser, enter the code, and approve the login. The dashboard opens on the Home page.
 
-On a new install, a **Thanks for installing LuckyBot!** window comes up once, before the usage data notice. It names who to ask on Discord (luckofthelefty) and links to this wiki. Click **Get started** to close it, or **Open the Wiki**.
+On a new install, a **Thanks for installing LuckyBot** window comes up once. It names who to ask on Discord (luckofthelefty) and links to this wiki, the Terms of Service, and the Privacy Policy. Click **Get started** to close it, or **Open the Wiki**.
+
+After it comes the **Usage data** notice. It lists what LuckyBot's once-a-day check-in sends and what it never sends. Pick **Sounds good** or **No thanks**. You can change it later under **Settings > System > Privacy**.
+
+---
+
+## Home
 
 ![Home page](images/home.png)
-<!-- shot: home.png | /home | Home with the connection status strip, Stream info, Running now, Recent Activity and Your Overlays visible -->
+<!-- shot: home.png | /home | Home with the connection strip above the page, the Edit Home button, the Getting started card, and the starting tiles: Running now, Stream info, Recent activity, Your overlays -->
 
-Home shows, from the top:
+Home is a board of tiles that you arrange. A new install starts with four:
 
-- A **connection status strip**: Twitch, OBS, Cloud, and Streamer.bot, plus Home Assistant once you have set it up. Each chip says whether that connection is working. Click one to open Settings.
+- **Running now**: what is on right now: a running or paused thon with its time left, how many timers are on, and how many overlays are on and open in OBS. Click a row to open the page that controls it.
 - **Stream info**: edit your title, category, and tags.
-- A **Getting started** card with the four steps below. It ticks off each step as you finish it.
-- **Running now**: a running or paused thon with its time left, how many timers are on, and how many overlays are on and open in OBS. Click a row to open the page that controls it.
-- **Recent Activity** and **Your Overlays**.
+- **Recent activity**: the latest follows, subs, bits, and raids.
+- **Your overlays**: every overlay with its on and off switch and its address for OBS.
+
+Above the tiles, a **Getting started** card lists four steps to your first alert and ticks them off as you finish them.
+
+### Arranging Home
+
+Click **Edit Home**. Every tile gets a bar with its name and five buttons.
+
+- **Move a tile**: drag it by its bar, or use **Move earlier** and **Move later**.
+- **Resize a tile**: **Narrower** and **Wider** change how many columns it takes. The board is four columns wide in a wide window, and fewer in a narrow one.
+- **Remove a tile**: the **Remove** button. It can be added again later.
+- **Add a tile**: click **Add a tile** and pick from the list. Each kind of tile can be on the board once.
+- **Start over** puts the starting board back. **Undo start over** takes that back.
+
+Changes are kept as you make them, on this PC. Click **Done** when you are finished.
+
+<!-- shot: Home in Edit Home mode: the edit bar with Add a tile, Start over, Done, the tile bars with their buttons, and the Add a tile list open -->
+
+The tiles you can add:
+
+| Tile | What it shows |
+|------|---------------|
+| **Running now** | Overlays, timers, and a thon that are on, each linking to its page. |
+| **Stream info** | Your stream title, category, and tags on Twitch. |
+| **Recent activity** | The latest events. Choose 5, 10, or 15 rows. |
+| **Your overlays** | Every overlay with its switch and its address for OBS. |
+| **Thon** | The time left on a running or paused thon. |
+| **Chat bot** | Whether the bot is on, and how many commands and timers it has. |
+| **Shortcuts** | Buttons to the pages you open most. You choose which while editing Home. |
+| **Ad Manager** | The time to your next ad break and the calendar of breaks for the stream, with Run an ad now. See [Ad Manager](ad-manager.md). |
+| **Notes** | A place to type reminders for the stream. Kept on this PC. |
+| **Stream info (Twitch)** | Twitch's own stream info form, with the go live notification. |
+| **Quick actions (Twitch)** | Twitch's own Quick Actions: run an ad, clip, raid, start a poll or a prediction. |
+| **Reward queue (Twitch)** | Twitch's own queue of channel point requests, for every reward, not only the ones LuckyBot made. |
+| **Mod actions (Twitch)** | Twitch's own log of what you and your mods did: bans, timeouts, deleted messages. |
+
+The four Twitch tiles show Twitch's own pages. They work in the desktop app only, and you sign in to Twitch inside the app once for all of them. See [Twitch Panels](twitch-panels.md).
+
+A tile added in a later version of LuckyBot does not appear on your board by itself. Look for it under **Add a tile**.
 
 ---
 
 ## Finding your way around
 
-The sidebar groups the pages:
+### The connection strip
 
-- **Home**
-- **Create**: Overlays, Media, Alert Queues
-- **Live**: Activity, Stats, Chat, OBS, Home Assistant, Moderation, Video Manager
-- **Engage**: Engagement, Channel Points, Chatbot, Captions
-- **Settings**
+A strip above every page has one light per connection: Twitch, OBS, Cloud, and Streamer.bot, plus Home Assistant once you have set it up. Each light says whether that connection is working, for example "Signed in", "Connected", "Not set up", or "Off (optional)". Click one to open Settings.
 
-Below the pages are the Streamer.bot status pill, **Report a bug or request a feature**, and **Support on Ko-fi**.
+### The sidebar
+
+The sidebar lists the pages in groups:
+
+**Home**: the board of tiles described above.
+
+**Create**
+
+- **Overlays**: make and manage overlays and copy their addresses for OBS. See [Overlays](overlays.md).
+- **Media**: your images, video, and audio. See [Media Library](media-library.md).
+- **Alert Queues**: how alerts are ordered and timed. See [Alert Queues](queues.md).
+
+**Live**
+
+- **Activity**: every stream event as it happens. See [Activity Feed](activity-feed.md).
+- **Chat**: the built-in Twitch chat client. See [Chat](chat.md).
+- **Twitch dock**: a button, not a page. It opens Twitch's own panels in one window (desktop app only). See [Twitch Panels](twitch-panels.md).
+- **Moderation**: unban requests and blocked terms. See [Stream Tools](stream-tools.md#moderation).
+- **Mod chat**: your mods' private Discord channel, shown to you inside LuckyBot. See [Mod Chat](mod-chat.md).
+- **Stats**: followers, subs, bits, and other channel numbers. See [Stream Tools](stream-tools.md#stats).
+- **Stream Summary**: what happened in each stream: events, chat, and viewers over time. See [Stream Summary](stream-summary.md).
+- **Video Manager**: your VODs and clips, with a clip editor. See [Stream Tools](stream-tools.md#video-manager).
+- **Ad Manager**: LuckyBot runs your ad breaks on a schedule you set. See [Ad Manager](ad-manager.md).
+- **OBS**: scenes, sources, the audio mixer, and stream and record controls. See [Stream Tools](stream-tools.md#obs).
+- **Home Assistant**: lights, scenes, and devices. See [Home Assistant](home-assistant.md).
+
+**Engage**
+
+- **Polls and Predictions**: start and end Twitch polls and predictions. This page used to be called Engagement. See [Stream Tools](stream-tools.md#polls-and-predictions).
+- **Channel Points**: your rewards and the redemption queue. See [Stream Tools](stream-tools.md#channel-points).
+- **Giveaways and Raffles**: a giveaway run from chat, with an overlay. See [Giveaways and Raffles](giveaways-and-raffles.md).
+- **Thons**: subathons and points goals. See [Thons](thons.md).
+- **Chatbot**: commands, timers, currency, games, and song requests. See [Chatbot](chat-bot.md).
+- **Captions** (Beta): live closed captions made on your PC. See [Stream Tools](stream-tools.md#closed-captions).
+
+At the bottom are **Settings** (see [Settings](settings.md)), **Report a bug or idea**, and **Support on Ko-fi**. Under them are your name, the app version, and the **Sign out** button.
+
+The sidebar folds two ways, and both are remembered on this PC:
+
+- **To an icon rail**: the double arrow next to the LuckyBot name folds the whole sidebar down to a narrow strip of icons. Hover an icon to see the page's name. Click the arrow again to bring the names back.
+- **By section**: click the **Create**, **Live**, or **Engage** heading to fold that section away, and click it again to open it. The page you are on is never folded away. The icon rail always shows every page.
 
 The dashboard's colors follow the theme you pick under **Settings > Appearance**, on every page.
 
@@ -68,14 +149,15 @@ The overlay page and the advanced editor have a **Tour** button too.
 Click **Overlays** in the sidebar, then **+ New Overlay**.
 
 ![Template browser](images/overlays-template-browser.png)
-<!-- shot: overlays-template-browser.png | /overlays | click + New Overlay; show the picker with all seven tabs including Avatar, and the Tour button -->
+<!-- shot: overlays-template-browser.png | /overlays | click + New Overlay; show the picker with all eight tabs including Charity and Avatar, and the Tour button -->
 
-The template browser has seven tabs:
+The template browser has eight tabs:
 
-- **Starter**: ready-made drop-ins. Stream Alerts gives you a full alert set (follow, sub, resub, gift sub, gift bomb, bits, raid) in one click. Charity Goal shows a live progress bar for an active Twitch charity campaign.
+- **Starter**: ready-made drop-ins. Stream Alerts gives you a full alert set (follow, sub, resub, gift sub, gift bomb, bits, raid) in one click.
 - **Basic**: event-driven alerts built in the drag-and-drop visual editor.
 - **Static**: always-on graphics.
 - **Widget**: goals and live counters, including ready-made follower, sub, and bits goals that need no setup.
+- **Charity**: ready-made alerts, a bar, and a goal for a campaign run with Twitch's own Charity tool. See [Goals and Charity](goals-and-charity.md).
 - **Reactive**: a character that reacts to events, moving along paths you draw and returning to an idle loop.
 - **Avatar**: a character that talks when you talk (a PNGTuber), driven by your microphone or an OBS audio source. See [Avatar Overlays](avatar-overlays.md).
 - **Advanced**: an HTML/CSS/JS code sandbox, with templates like Spotify Now Playing, Twitch Polls, and a subathon timer.
@@ -104,10 +186,10 @@ Open the overlay and click any alert to open the editor.
 
 ![Visual editor](images/visual-editor-text-selected.png)
 
-1. Pick which events trigger it in the **Event** tab of the Alert Settings panel.
+1. Pick which events trigger it: on the right panel, open the **Alert** tab, then its **Events** tab.
 2. Add and style layers (text, image, video, GIF, audio, shapes) on the canvas.
 3. Set show and hide animations, or use the keyframe animator for full timelines.
-4. Set the hold duration in the **Duration** tab.
+4. Set the hold duration in the Alert tab's **Duration** tab.
 5. Click **Save** or press Ctrl+S.
 
 See [Alerts and Variants](alerts-and-variants.md) and the [Visual Editor](visual-editor.md) for details.
@@ -116,7 +198,7 @@ See [Alerts and Variants](alerts-and-variants.md) and the [Visual Editor](visual
 
 ## Step 4: Test an alert
 
-Click **Test** in the editor's top bar to play the alert with sample data. Use the arrow next to it and check **Live** if you want the test to fire in OBS as well as in the preview.
+Click **Test** in the editor's top bar to play the alert with sample data. Use the arrow next to it and tick **Also fire on live overlays** if you want the test to fire in OBS as well as in the preview. The same menu has **Test as**, to pick which event to test when an alert plays on several, and **Also run commands for this event**, which runs the chatbot commands set to run on that event along with the alert.
 
 Once real events have come in, you can replay any of them from the [Activity Feed](activity-feed.md). Replay tells you which open overlays it reached and which alerts were listening for it.
 
@@ -138,6 +220,10 @@ When more than one source delivers the same Twitch event, LuckyBot fires exactly
 
 Other connections (OBS Studio, Lumia Stream, Home Assistant, Spotify, StreamElements, TikTok LIVE, TreatStream) are described in [Settings](settings.md).
 
+### Signing in to Twitch again
+
+Some features added in later versions need a Twitch permission that an older sign-in does not have. The page then says Twitch needs you to sign in again. Click **Sign out** at the bottom of the sidebar and sign in with Twitch once more. See [Settings](settings.md#twitch).
+
 ---
 
 ## Where to go from here
@@ -152,10 +238,17 @@ Other connections (OBS Studio, Lumia Stream, Home Assistant, Spotify, StreamElem
 - [Chat](chat.md): the built-in chat client, moderation tools, and the OBS chat overlay
 - [Chatbot](chat-bot.md): commands, timers, currency, watch time, games, song requests, and bot imports
 - [Commands](commands.md): every response type, variable, and multi-action step, with examples
-- [Stream Tools](stream-tools.md): stats, polls, predictions, channel points, moderation, OBS control, captions
+- [Stream Tools](stream-tools.md): stats, polls, predictions, channel points, moderation, the Video Manager, OBS control, captions
+- [Twitch Panels](twitch-panels.md): Twitch's own pages inside LuckyBot, the Twitch tiles on Home, and the Twitch dock
+- [Ad Manager](ad-manager.md): ad breaks on a schedule LuckyBot runs
+- [Mod Chat](mod-chat.md): your mods' private Discord channel inside LuckyBot
+- [Stream Summary](stream-summary.md): what happened in each stream
+- [Giveaways and Raffles](giveaways-and-raffles.md): giveaways run from chat, with an overlay
+- [Goals and Charity](goals-and-charity.md): Twitch's creator goals and charity campaigns on stream
+- [Stream Credits](stream-credits.md): end-of-stream credits
 - [Home Assistant](home-assistant.md): lights, scenes, and devices from your stream
 - [Thons](thons.md): subathons and point-a-thons with a live timer and goals
-- [Activity Feed](activity-feed.md): view, test, and replay stream events
+- [Activity Feed](activity-feed.md): view and replay stream events
 - [Alert Queues](queues.md): control how alerts are ordered and timed
 - [Media Library](media-library.md): your images, video, and audio
 - [Settings](settings.md): connections, audio, appearance, and system options

@@ -2,22 +2,36 @@
 
 Beyond overlays and chat, LuckyBot manages the rest of the stream from dedicated pages in the sidebar.
 
+Some stream tools have a page of their own in these docs: [Ad Manager](ad-manager.md), [Giveaways and Raffles](giveaways-and-raffles.md), [Mod chat](mod-chat.md), [Stream Summary](stream-summary.md), [Twitch panels](twitch-panels.md), and [Thons](thons.md).
+
 ---
 
 ## Home
 
-The landing page shows what is connected, what is running, and what just happened.
+Home shows what is running and what just happened. It is a board of tiles that you arrange yourself. [Getting Started](getting-started.md) walks through it in full; this is the short version.
 
-<!-- shot: home.png | / | top of Home: the connection strip, Stream info and Running now (crop above Recent Activity so no viewer names show) -->
+<!-- shot: home.png | /home | top of Home: Edit Home, Stream info and Running now (crop above Recent activity so no viewer names show) -->
 
-- **Connection strip**: one chip each for Twitch, OBS, Cloud, and Streamer.bot (plus Home Assistant once it is set up), saying whether each is connected. Click a chip to open Settings.
+Press **Edit Home** to change the board. Drag a tile by its bar to move it, or use the buttons on the bar to move it, make it wider or narrower, or remove it. **Add a tile** lists the tiles that are not on the board yet, **Start over** goes back to the starting board, and **Done** leaves edit mode. Changes are kept as you make them, on this PC. A tile can be on the board once.
+
+A new Home starts with the first four tiles in this list. The rest are under **Add a tile**.
+
+- **Running now**: what is on right now: overlays, timers, and a thon. Each row opens the page that controls it.
 - **Stream info**: edit your title, category, and up to ten tags. Picking a category saves to Twitch immediately; title and tags save with the Save button. It re-reads Twitch every minute and whenever you come back to the window, so a title or category changed somewhere else (the Twitch dashboard, Streamer.bot, a mod) shows up here. A field you are in the middle of editing is left alone.
-- **Getting started**: four steps to your first alert on stream.
-- **Running now**: a running or paused thon with the time left, how many timers are on, and how many overlays are on and open in OBS. Each row opens the page that controls it.
-- **Recent Activity**: your five most recent events, with a link to the full [Activity](activity-feed.md) page.
-- **Your Overlays**: chips for your first four overlays.
+- **Recent activity**: your latest follows, subs, bits, and raids. In edit mode you choose whether it shows 5, 10, or 15.
+- **Your overlays**: your overlays, each with its on and off switch, its address for OBS, and whether it is open in OBS.
+- **Thon**: the time left on a running or paused thon. See [Thons](thons.md).
+- **Chat bot**: whether the bot is on, and how many commands and timers it has.
+- **Shortcuts**: buttons to the pages you open most. You choose which.
+- **Ad Manager**: the time to your next ad break, the calendar of breaks for the stream, and a button to run an ad now. See [Ad Manager](ad-manager.md).
+- **Notes**: a place to type reminders for the stream. Kept on this PC.
+- **Stream info (Twitch)**, **Quick actions (Twitch)**, **Reward queue (Twitch)**, and **Mod actions (Twitch)**: Twitch's own panels inside LuckyBot. Stream info has the go live notification, Quick actions runs an ad, clips, raids, or starts a poll or a prediction, Reward queue lists the channel point requests waiting for you for every reward, and Mod actions is the log of what you and your mods did. You sign in to Twitch inside LuckyBot once and all four use that sign-in. They work in the app only. See [Twitch panels](twitch-panels.md).
 
-A security banner appears here if an overlay page ever runs script outside LuckyBot's policy (see [Overlays](overlays.md#security-notice)).
+A tile added in a later version of LuckyBot is not put on your board for you. Look for it under **Add a tile**.
+
+Above the tiles, the **Getting started** card lists four steps to your first alert on stream. A security banner appears here if an overlay page ever runs script outside LuckyBot's policy (see [Overlays](overlays.md#security-notice)).
+
+A **connection strip** sits above every page, not only Home: one light each for Twitch, OBS, Cloud, and Streamer.bot (plus Home Assistant once it is set up), saying whether each is connected.
 
 ---
 
@@ -29,46 +43,82 @@ Live counts for followers, subscribers, gifted subs, bits, raids, raiders, and t
 
 - **Session**: counts for the current stream. Resets automatically when you go live, or manually with Reset Session. Every value is editable.
 - **Totals**: all-time totals. Followers, subscribers, and bits come live from Twitch and are not editable; gifted subs, raids, raiders, and tips can be edited to seed a starting number.
-- **Aggregates**: this week and this month (or a rolling 30 days), plus top cheerer, tipper, and gifter leaderboards and an editable all-time gifter board. An **All subs** card adds subscribers and gifted subs together.
+- **Aggregates**: this week and this month (or a rolling 30 days), plus top cheerer, tipper, and gifter leaderboards and an editable all-time gifter board. An **All subs** card adds subscribers and gifted subs together. **Hold weekly/monthly resets until the stream ends** is here too, for streams that cross a boundary: when it is on, a stream running into a new week or month keeps the old totals until you go offline.
 - **Labels**: the latest and recent contributor per type (latest follower, latest sub, latest cheerer, tipper, raider). Edit to override what overlays show.
 - **Goals**: a target and progress bar for followers, subs, bits, and tips, with a Reset Goals action.
-- **Settings**: reset buttons (each one asks "Reset the ... to zero?" before it clears anything); **Aggregation timing** (calendar week and month, or a rolling 30 days); **Hold weekly/monthly resets until the stream ends** for streams that cross a boundary; and **Sub counting**.
+- **Settings**: reset buttons (each one asks "Reset the ... to zero?" before it clears anything); **Aggregation timing** (calendar week and month, or a rolling 30 days); and **Sub counting**.
 
 ![Stats settings](images/stats-settings.png)
 
 **Count only subs announced in chat** changes what a "sub" is. Off (default): a renewal counts even when the viewer never shares it, such as a Prime re-sub, a lapsed sub returning, or an offline renewal, which matches how Twitch's own analytics count. On: new subs, shared resubs, and gifted subs count, silent renewals do not, so your counters match what your chat saw. It applies from the moment you turn it on.
 
+The all-time subscriber total follows Twitch's own number. While you are live, a new sub or a gifted sub shows on it the moment it happens, and a resub does not add to it, because a resub does not change how many subscribers you have. When no sub has come in for five minutes it takes Twitch's number again, which picks up the changes no event shows, such as a sub running out. The session, weekly, and monthly counts still count resubs.
+
 Click any count to edit it, for example to match another tracker. Everything here is available to widgets as live variables. See [Widgets](widgets.md).
 
 ---
 
-## Engagement
+## Polls and Predictions
 
-Polls, predictions, and thons on one page.
+Twitch polls and predictions on one page, under Engage in the sidebar. This page was called Engagement in earlier versions. Thons used to be its third tab and now have a page of their own: see [Thons](thons.md).
 
-![Engagement page](images/engagement-polls.png)
+![Polls and Predictions page](images/engagement-polls.png)
 
-- **Polls**: a question with two to five choices and a duration, a live results card while running, End Poll, and a sortable poll history with **Re-Run**.
-- **Predictions**: a question with two to ten outcomes and a window, then **Lock**, **Pay out** the winning outcome, or **Cancel & refund**, with a history whose rows open a full result breakdown.
-- **Thons**: subathons and point-a-thons. See [Thons](thons.md).
+- **Polls**: **+ New Poll** takes a question, two to five choices, and a duration from 1 to 10 minutes. While it runs a live results card shows the votes, with **End Poll**. Under it is a sortable poll history, and **Re-Run** on a row starts a new poll with the same question and choices.
+- **Predictions**: **+ New Prediction** takes a question, two to ten outcomes, and a window from 1 to 10 minutes. Then **Lock** it, **Pay out** the winning outcome, or **Cancel & refund**. The history has **Re-Run** too, and its rows open a full result breakdown.
 
-Live poll and prediction bars also appear on the Activity and Chat pages while one is running.
+A poll or prediction started somewhere else (Twitch, a mod, Streamer.bot) shows up here as well.
+
+Live poll and prediction bars also appear on the Activity and Chat pages, and in their pop-outs and docks, while one is running. A poll and a prediction can run at the same time: each has its own bar, the prediction above the poll.
+
+If Twitch needs a new sign-in before a poll or prediction can be made, the page says so in plain words, with a button that takes you to Settings. Sign out and back in there.
+
+A command can start and end polls and predictions with the Twitch action step (see [Commands](commands.md)), and the [Ad Manager](ad-manager.md) can hold an ad break while one is open.
 
 ---
 
 ## Channel Points
 
-Manage channel point rewards in two tabs:
+Manage channel point rewards on the left, in two tabs, and answer the redemption queue on the right.
 
 ![Channel Points](images/channel-points-editable.png)
-<!-- shot: channel-points-editable.png | /channel-points | Editable tab, showing the Pause / Disable / Edit / Delete buttons and a "Runs" chip on a reward -->
+<!-- shot: channel-points-editable.png | /channel-points | Editable tab, showing the Pause / Disable / Cooldown / Edit / Delete controls and a "Runs" chip on a reward, with the Redemption queue beside it -->
 
-- **Editable**: rewards created through LuckyBot. Each reward has **Pause** (or **Resume**), **Disable** (or **Enable**), **Edit**, and **Delete** buttons. A reward has a title, cost, color, prompt, optional text input, auto-fulfill, cooldown, and a per-stream limit. Delete asks first in a pop-up that names the reward.
+- **Editable**: rewards created through LuckyBot. Each reward has **Pause** (or **Resume**), **Disable** (or **Enable**), a **Cooldown** checkbox, **Edit**, and **Delete**. Delete asks first in a pop-up that names the reward.
 - **Read-Only**: rewards created on Twitch or by another app. Twitch only lets an app manage rewards it created, so use **Copy to LuckyBot** to make an editable duplicate, then disable the original on Twitch.
+
+### Making or editing a reward
+
+**+ New reward** and **Edit** open the same form:
+
+- **Title**, **Cost**, **Color**, and an optional **Prompt** shown to the viewer.
+- **Require the viewer to enter text**.
+- **Auto-fulfill (skip the approval queue)**. Leave it off for a reward you want to approve or refund yourself.
+- **Cooldown between redemptions**, with the length in seconds under it.
+- **Max per stream** and **Max per viewer per stream**. 0 means no limit.
+
+What is set shows as tags on the reward, for example "Queued", "60s cooldown", "5 per stream", or "2 per viewer per stream".
+
+The **Cooldown** checkbox on a reward switches its cooldown on and off without opening the form. Twitch keeps the length while the cooldown is off, so you can turn it back on without typing it again. A reward that has no length yet needs one set in **Edit** first.
 
 A reward that sets off a chatbot command shows a **Runs** chip with that command's name. A command set to run on any redemption shows on every reward with "(any reward)".
 
-A **Redemption queue** lists pending redemptions for editable rewards that are not auto-fulfilled, with Approve and Reject (refund) per item and Approve all and Reject all per reward.
+### Redemption queue
+
+The **Redemption queue** lists the redemptions waiting for a yes or no, grouped by reward. Each one shows the viewer, what they typed, and how long ago, with a button to approve it and one to reject it. Rejecting gives the viewer their points back. **Approve all** and **Reject all** settle everything waiting for one reward.
+
+Only rewards made in LuckyBot that are not set to Auto-fulfill show here. Twitch lets an app read and settle redemptions only for rewards that same app made, so a Read-Only reward's queue cannot be shown. To see the waiting requests for every reward, add the **Reward queue (Twitch)** tile to Home (see [Twitch panels](twitch-panels.md)), or copy the reward to LuckyBot.
+
+**Also on the Activity feed**, at the top of the queue, adds a **Reward queue** tab at the bottom of the [Activity](activity-feed.md) feed, in the app and its pop-out. The tab shows only while a reward waits for approval, and it slides the same queue up so you can answer it without leaving the feed. The setting is kept per PC and starts off.
+
+### Rewards and commands
+
+A command can do what this page does:
+
+- The Twitch action step can change a reward, and **Refund or approve a viewer's redemption**. On a command that runs on a reward, that settles the redemption that ran it, so a song request can give the points back when the song is turned down. Twitch only gives points back for a redemption that is still waiting, so the reward must not be Auto-fulfill, and it has to be a reward made in LuckyBot.
+- The LuckyBot controls step can switch a reward made in LuckyBot on or off.
+
+See [Commands](commands.md).
 
 ---
 
@@ -76,10 +126,17 @@ A **Redemption queue** lists pending redemptions for editable rewards that are n
 
 ![Moderation page](images/moderation.png)
 
-- **Unban Requests**: review, approve, or deny pending unban requests. Updates live. Each request has an optional reply box; what you type there is sent with your decision.
+- **Unban Requests**: review, approve, or deny pending unban requests. Updates live. Each request shows the viewer's message and has an optional reply box; what you type there is sent with your decision.
 - **Blocked Terms**: manage the channel's AutoMod blocked term list. An asterisk works as a wildcard. Removing a term asks first, and an **Undo** bar brings back the last one you removed.
 
 Day-to-day moderation (timeouts, bans, chat modes, Shield mode) lives on the [Chat](chat.md) page.
+
+What you and your mods do also shows as lines in your own chat window, its pop-out, and its dock: a ban or timeout with who did it, to whom, for how long, and the reason if one was given, plus unbans, deleted messages, warnings, cleared chat, chat modes, new or removed mods and VIPs, blocked terms, and unban requests. These lines are never drawn on the chat overlay in OBS. You may need to sign in to Twitch again to get the full list; until then you get bans and timeouts. See [Chat](chat.md).
+
+Two more places to look:
+
+- The **Mod actions (Twitch)** tile on Home is Twitch's own log of what you and your mods did. See [Twitch panels](twitch-panels.md).
+- **Mod chat**, the next page in the sidebar, shows a private channel of your own Discord server so your mods can reach you while you are live. See [Mod chat](mod-chat.md).
 
 ---
 
@@ -89,14 +146,40 @@ Browse your VODs and clips.
 
 ![Video Manager](images/video-manager-clips.png)
 
-- **VODs**: browse past broadcasts by date range and create clips from them. The clip editor shows the VOD timeline with your stream markers, a draggable 5 to 60 second window, and a preview; give the clip a title and create it.
+- **VODs**: browse past broadcasts by date range. **Create Clip** on a VOD opens the clip editor.
 - **Clips**: filter by range (last stream, 24 hours, 7 or 30 days, all time, custom) and creator, sort by date or views, open a clip with synced chat replay, copy its link, or download it. **Select** enables multi-select for downloading many clips to a folder at once. Deleting and retitling clips happens on Twitch; the page links straight to the Twitch clips manager.
+
+### The clip editor
+
+The clip editor shows the VOD's player, the VOD timeline with your stream markers, and a draggable 5 to 60 second window for the clip.
+
+- Scroll over the timeline to zoom, drag the bar under it to pan, and press **Fit** to see the whole VOD again.
+- Drag the window, or click the timeline, to place the clip. The **-1s** and **+1s** buttons beside **Start** and **End** trim it a second at a time, and **Preview** plays it.
+- Give the clip a title and create it. It processes on Twitch for a few seconds; then you can open it, copy its link, or edit it on Twitch.
+
+### The event timeline
+
+LuckyBot keeps a record of each stream it is open for, and the clip editor draws that record against the VOD so you can find the good parts without scrubbing.
+
+<!-- shot: clip-editor-timeline.png | /clips | the VOD clip editor with the event graph under the VOD track and the list of moments beside the player (pick a VOD with no viewer names in view, or blur them) -->
+
+- A graph sits under the VOD track and scrolls and zooms with it: chat activity as a filled area, your viewer count as a line, a dot for each event, and a numbered badge for each chat spike.
+- A list of the stream's moments sits beside the player, each with its time: chat spikes, gift subs, subs, bits, raids, tips, follows, channel point rewards, and title and category changes. A chip for each kind shows or hides it. Follows and rewards start hidden.
+- Click a dot, a badge, or a row and the VOD jumps there, with the clip placed from 20 seconds before the moment to 10 seconds after, ready to trim.
+
+Good to know:
+
+- The record starts with version 0.6.421. A VOD of a stream from before that, or of a stream LuckyBot was closed for, has no events, and the editor says so. Clipping still works the same.
+- It needs LuckyBot open while you are live. It does not need captions or the chat bot. Everything stays on your PC.
+- The same record is behind the Stream Summary page, where clicking a moment opens that stream's VOD here with the clip already placed. See [Stream Summary](stream-summary.md).
 
 ---
 
 ## OBS
 
-Connect OBS under **Settings > Connections > OBS Studio** (enable the WebSocket server in OBS first). The OBS page then gives you:
+Connect OBS under **Settings > Connections > OBS Studio**. It has three boxes, named the way OBS names them: **Server IP**, **Server Port**, and **Server Password**. In OBS, open Tools, WebSocket Server Settings, tick Enable WebSocket server, and click Show Connect Info. Copy the port and the password from there, and leave Server IP as localhost when OBS runs on the same PC. See [Settings](settings.md#obs-studio).
+
+The OBS page then gives you:
 
 ![OBS page](images/obs.png)
 <!-- shot: obs.png | /obs | the page with Studio mode off: transition bar, scene chips, Sources with Shown / Hidden, Audio Mixer -->
@@ -105,9 +188,11 @@ Connect OBS under **Settings > Connections > OBS Studio** (enable the WebSocket 
 - A **transition bar**: pick the **Transition** and its **Duration** in milliseconds (transitions with a fixed length, such as Cut, have no duration).
 - A **scene switcher** with the live scene tagged LIVE. Click a scene to switch to it live with the chosen transition.
 - A **Sources** panel for the current scene. Each source shows an eye and says **Shown** or **Hidden**; click it to switch.
-- An **Audio Mixer** with a volume slider per input and a speaker button to mute and unmute, split into Visible and Hidden tabs.
+- An **Audio mixer** with a volume slider per input and a speaker button to mute and unmute, split into Visible and Hidden tabs.
 
 LuckyBot reloads the scene list by itself when OBS finishes loading a scene collection.
+
+If OBS cannot be reached, the page says so and links to Settings. The message in Settings names the address that was tried, and tells you when OBS refused the password.
 
 ### Studio mode
 
@@ -120,7 +205,14 @@ Turn on the **Studio mode** switch and the page shows **Preview** and **Program*
 - While studio mode is on, the Sources panel edits the Preview scene, the same as OBS.
 - **Picture updates** sets how often the two pictures refresh: 1, 5, or 10 times a second.
 
-The same connection lets chatbot steps switch scenes, toggle sources and filters, and mute inputs, and lets LuckyBot refresh one of its own browser sources automatically if the page stops responding.
+### OBS and the rest of LuckyBot
+
+The same connection is used by other parts of the app:
+
+- Chatbot steps can switch scenes, toggle sources and filters, and mute inputs.
+- A command can be limited to the OBS scenes you pick, and OBS values can be used in its messages and conditions. See [Commands](commands.md).
+- The Ad Manager can start a break when OBS switches to a scene you name, and hold breaks while OBS is on a scene you name. See [Ad Manager](ad-manager.md).
+- LuckyBot can refresh one of its own browser sources automatically if the page stops responding.
 
 ---
 
@@ -146,10 +238,24 @@ To get started:
 - **Speech engine**:
   - **Accurate, with punctuation (Phonon-2)** is the default. It writes punctuation and capitals. The model is about 165 MB and downloads once, the first time you start captions; after that it works offline. On the first start it also times your graphics card, so give it a minute. The page then says what it is running on, for example "Running on your graphics card (..., 69x realtime)".
   - **Basic, for a slower PC** is the earlier engine, with a 40 MB model and no punctuation. If your PC runs the accurate engine too slowly to keep up with speech, the page says so and suggests switching to Basic.
+- **Background noise** (accurate engine only): what happens to the sounds between your words. See below.
 - **Start captions automatically when LuckyBot opens**.
 - A preview box shows each line as it is heard.
 
 Captions keep running when you switch pages, minimize LuckyBot, or put other windows in front of it.
+
+#### Background noise
+
+A speech engine writes the likeliest words for whatever it hears, so a breath after a sentence, key presses, a fan, or a hand on the microphone used to come out as "Yeah" or "Okay". Your microphone now passes through a speech gate that only lets a voice through, so noise is no longer written as words. **Background noise** sets how strict it is:
+
+- **Ignore it (recommended)**: only a voice is captioned. Room noise, breathing, key presses, and clicks are left out. This is the default.
+- **Ignore more**: for a loud keyboard or a noisy room. Very quiet speech may be missed.
+- **Ignore quiet noise only**: for whispering. Anything loud enough is captioned, a breath included.
+- **Caption everything**: every sound goes to the speech engine, which may write words for noise.
+
+The choice is remembered per PC. A desk or microphone stand that rings at the pitch of a voice can still get through now and then.
+
+Sentences also no longer start with a stray "Yeah" or "Okay". The first guess at a sentence waits a moment until the next words back it up, so the first words of a sentence show about half a second later than they used to.
 
 Feed it just your voice, without game audio mixed in, for the most accurate captions. To caption a game or another person's audio, pick a virtual audio cable as the input.
 

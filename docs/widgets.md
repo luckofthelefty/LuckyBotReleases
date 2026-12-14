@@ -10,6 +10,7 @@ A widget is an always-on overlay that shows live numbers: goals, counters, total
 
 The fastest start is the **Widget** tab in the New Overlay browser. It has prebuilt, fully styled widgets:
 
+- **Twitch Goal**: a bar that follows whichever follower, subscriber, or Bits goal you are running on Twitch. See [Twitch goals and charity](#twitch-goals-and-charity).
 - **Follower Goal**: total followers toward a target.
 - **Sub Tracker (Current Total)**: active subscriber count toward a goal.
 - **Daily Sub Goal**: subs this stream, resets when you go live.
@@ -33,6 +34,8 @@ You do not need any setup to put a live number on screen. Add a text layer, clic
 - **Leaderboards**: top cheerers, tippers, and gifters.
 - **Chatbot Counters**: every counter from the [chatbot](chat-bot.md), like `{{counter_deaths}}`.
 
+The picker also has a **Charity** group and a **Twitch goals** group. See [Twitch goals and charity](#twitch-goals-and-charity).
+
 Faster still: **+ Add > Label** opens a searchable list of every live label and drops a styled text box already bound to the one you click. Check **Marquee** for lists that should scroll, like recent followers or top gifters.
 
 The variable updates on the overlay the moment the underlying number changes. All of these numbers can be viewed and adjusted on the Stats page (see [Stream Tools](stream-tools.md#stats)).
@@ -50,7 +53,29 @@ To track a count toward a target with a progress bar, open **More > Advanced wid
 - The goal's variable name is generated automatically (for example `streamSubs`), with `{{streamSubs}}`, `{{streamSubsTarget}}`, and `{{streamSubsPct}}` tokens. A Rename button is there if you want your own name.
 - **+ Add label & bar to canvas** drops a ready-made styled label and a bound progress bar in one click. A goal with no target offers **+ Add label to canvas** instead.
 
-Progress bar layers bind to a goal through the Counter dropdown in their properties, and fill as the count approaches the target.
+Progress bar layers bind to a goal through the Counter dropdown in their properties, and fill as the count approaches the target. The same dropdown offers your Twitch goals and a charity campaign.
+
+---
+
+## Twitch goals and charity
+
+Two kinds of goal come from Twitch itself, not from LuckyBot's own counting. Both are covered in full on [Goals and Charity](goals-and-charity.md). In short:
+
+**Twitch creator goals.** The follower, subscriber, and Bits goals you set up under Goals on Twitch.
+
+- The **Twitch Goal** template on the Widget tab is one line of text over one bar, and follows whichever goal you are running.
+- The **Twitch goals** group in the variable picker has the count, the target, the percent, how much is left, and the goal's name. There is one set for the first goal running (`{{twitchGoal}}`, `{{twitchGoalTarget}}`, and so on) and one each for the follower, sub, and Bits goals (`{{twitchFollowerGoal}}`, `{{twitchSubGoal}}`, `{{twitchBitsGoal}}`).
+- Two more, Plus Level 1 and Plus Level 2, are an estimate of Plus Program points worked out from your subscriber list. Twitch does not give apps the real number, so it will not always match.
+- Goals need a permission that older Twitch sign-ins lack. If the values stay empty, sign out of Twitch in Settings and sign back in.
+
+**Charity campaigns.** For a campaign run with Twitch's own Charity tool, the **Charity** tab in New Overlay has two widgets:
+
+- **Charity Bar**: a header bar (raised, progress, goal, the charity, last donation), a scrolling donation ticker, the top donation, and a recent donations list. Each piece is its own canvas, so you can switch it off, move it, or restyle it.
+- **Charity Goal**: one goal bar, like the sub and bits trackers.
+
+The **Charity** group in the variable picker has the amount raised, the goal, the percent, the last donation, the top donation, and recent donations, such as `{{charityRaised}}`, `{{charityGoal}}`, and `{{charityRecent}}`. The top donation is the donor who has given the most with all their donations added up. The largest single donation has its own variables (`{{charityLargestDonor}}`, `{{charityLargestAmount}}`, `{{charityLargestDonation}}`).
+
+The bar moves the moment a donation is made. While no campaign or goal is running, the editor shows sample values so you can design ahead, and the page in OBS shows zeros or stays empty.
 
 ---
 
