@@ -203,7 +203,7 @@ An extra currency can also be the ticket for a raffle (see [Giveaways and Raffle
 
 ### Shop
 
-Viewers spend currency on items, which can grant another currency (buy raffle tickets with points). Off by default. Viewers type `!buy <item> [amount]`; the reply supports `$(item)`, `$(qty)`, and `$(total)`.
+Viewers spend currency on items, which can grant another currency (buy raffle tickets with points). Off by default. Viewers type `!buy <item> [amount]`; in the reply, `$(item)` is the item, `$(qty)` how many were bought, `$(total)` the price paid, `$(got)` how many it gave, and `$(balance)` how many the viewer now has (of what the item gives, or of the currency they paid with when it gives nothing).
 
 ### Balances
 
