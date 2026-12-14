@@ -9,7 +9,7 @@ The advanced editor is a full HTML/CSS/JS code sandbox. Use it for overlays that
 
 ## Layout
 
-The top bar has **Copy URL** for OBS, **Preview** (opens the overlay in a browser tab), **Tour**, the canvas size, and **Save**. **Tour** walks through the preview, the settings, and the code, and ends on adding the overlay to OBS.
+The top bar has **Copy URL** for OBS, **Preview** (opens the overlay in a browser tab), **Tour**, **Wiki** (opens this page in your browser), the canvas size, and **Save**. **Tour** walks through the preview, the settings, and the code, and ends on adding the overlay to OBS.
 
 - **Left**: the code editor with tabs across the top.
 - **Right**: a live preview of the overlay, with a **Settings** panel for the overlay's field values under it. Drag the divider to adjust the split.

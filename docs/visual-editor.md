@@ -19,6 +19,7 @@ New to the editor? Click **Tour** in the top bar for a one-minute walk through i
 - **Streamer.bot status**: a dot showing the Streamer.bot connection (when configured).
 - **Copy URL** and **Open preview**: the overlay URL for OBS and a new-tab preview.
 - **Tour**: a guided walk through the editor.
+- **Wiki**: opens this page in your browser.
 - **Variant Setup**: only when editing a variant; opens the condition builder.
 - **Test**: plays the alert with sample data. The arrow next to it opens **Test as** (which of the alert's events to test), **Test with custom data**, where you edit the event payload first, **Also fire on live overlays**, which sends the test to OBS too and says whether it reached an open page, and **Also run commands for this event**. See [Testing](alerts-and-variants.md#testing).
 - **Save**: saves all changes. Ctrl+S also works.
