@@ -3,7 +3,7 @@
 An overlay is a browser page that runs inside OBS as a Browser Source. Each overlay has its own URL, its own content, and its own canvas size.
 
 ![Overlays page](images/overlays.png)
-<!-- shot: overlays.png | /overlays | the Overlays page with a few cards showing their When and Shows chips, the share icon, and the Import, From a link and From StreamElements buttons -->
+<!-- shot: overlays.png | /overlays | nine overlays made from the picker's templates and the API, three queues; Stream Alerts open in a second tab so it reads Connected -->
 
 
 
@@ -12,7 +12,7 @@ An overlay is a browser page that runs inside OBS as a Browser Source. Each over
 Go to **Overlays** in the sidebar and click **+ New Overlay**. The New Overlay picker opens with eight tabs:
 
 ![Template browser](images/overlays-template-browser.png)
-<!-- shot: overlays-template-browser.png | /overlays | click + New Overlay; show the eight tabs including Charity and Avatar, the search box and the template pictures, the Tour button in the header, Starter selected -->
+<!-- shot: overlays-template-browser.png | /overlays | nine overlays made first (so the guide does not start), then + New Overlay clicked; Starter tab selected -->
 
 - **Starter**: ready-made drop-ins. Stream Alerts is a full alert set (follow, sub, resub, gift sub, gift bomb, bits, raid).
 - **Basic**: event-driven alerts built in the drag-and-drop visual editor.
@@ -94,7 +94,8 @@ Click a card to open the overlay's page with its alert list. See [Alerts and Var
 
 Groups sort a long list of overlays into sections, such as one per game or one per scene. A group is only a label on the overlay: it changes nothing about how the overlay works, and filing an overlay never reloads its page in OBS.
 
-<!-- shot: the Overlays page with two groups and "Not in a group", one group folded, the folder menu open on a card -->
+![Overlays page with groups](images/overlays-groups.png)
+<!-- shot: overlays-groups.png | /overlays | six overlays filed with PUT /api/overlays/:id/group (Every stream, Charity stream), Charity stream folded through luckybot:overlays:collapsed, folder button clicked on Starting Soon -->
 
 - **Put an overlay in a group**: click the folder button on its card. The **Put in a group** menu lists your groups. To start a new one, type a name in **New group name** and click **Add**. You can also drag a card onto a group's heading.
 - **Take it out**: open the same menu and choose **Take out of** with the group's name, or drag the card onto **Not in a group**.
@@ -115,6 +116,7 @@ A group exists for as long as an overlay carries its name, so a group with nothi
 **From StreamElements** at the top of the page brings an existing StreamElements overlay into LuckyBot, media included.
 
 ![StreamElements import](images/overlays-import-se.png)
+<!-- shot: overlays-import-se.png | /overlays | click From StreamElements; the Connect step with nothing typed -->
 
 1. **Connect**: paste your StreamElements JWT (streamelements.com > Dashboard > Account > Channels, click Show secrets, copy the JWT Token). It stays on this computer and is only used to read your overlays. If you saved it under Settings > Connections > StreamElements, this step is skipped.
 2. **Pick**: choose an overlay from your list, or paste an overlay URL or ID. The main AlertBox is not listed; open it in the StreamElements editor and paste its URL.
@@ -134,7 +136,8 @@ Any overlay can be shared with a link that installs it, images, sounds and video
 
 Connect the account in **Settings**, under **Connections**, **LuckyBot Cloud**.
 
-<!-- shot: overlays-share.png | /overlays | click the share icon on an overlay card that is already shared; show the Share dialog with its link, Copy, Update link and Stop sharing -->
+![Share dialog for an overlay that is already shared](images/overlays-share.png)
+<!-- shot: overlays-share.png | /overlays | the cloud's answer made up (GET /api/overlay-share/overlay/:id and a share_code on Stream Alerts in GET /api/overlays), share icon clicked on Stream Alerts; the dialog only -->
 
 ### Sharing an overlay
 

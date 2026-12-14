@@ -4,7 +4,8 @@ An avatar overlay is a character that talks when you talk, often called a PNGTub
 
 An avatar is also a [reactive overlay](reactive-overlays.md), so it can have an idle animation, Motion, and its own reaction for follows, subs, raids, and any other event.
 
-<!-- shot: avatar-editor.png | /overlays/<avatar overlay>/alerts/<canvas> | an avatar open in the editor with two pictures added, the AVATAR bar above the canvas with Show set to Talking -->
+![An avatar in the editor, with the AVATAR bar above the canvas](images/avatar-editor.png)
+<!-- shot: avatar-editor.png | /overlays/<avatar overlay>/alerts/<canvas> | two plain labeled cards added with Add pictures and saved, Show set to Talking, the Talking layer selected with its Animation tab (Show when) open -->
 
 ---
 
@@ -18,7 +19,8 @@ Click **+ New Overlay**, open the **Avatar** tab, pick **Avatar**, name it, and 
 
 The **AVATAR** bar sits above the canvas. Click **Add pictures** to start.
 
-<!-- shot: avatar-add-pictures.png | /overlays/<avatar overlay>/alerts/<canvas> | click Add pictures in the AVATAR bar, with the Not talking and Talking slots filled -->
+![The Add avatar pictures window with two pictures chosen](images/avatar-add-pictures.png)
+<!-- shot: avatar-add-pictures.png | /overlays/<avatar overlay>/alerts/<canvas> | Add pictures clicked on an empty avatar, two plain labeled cards, avatar_idle.png and avatar_talk.png (made in the page), given to Choose pictures; clipped to the window -->
 
 A talking avatar needs two pictures: one with the mouth closed and one with it open. The rest are optional. The slots are in two rows. The **Eyes open** row has:
 
@@ -71,7 +73,8 @@ A layer hidden by the current state still shows, dimmed, while it is selected, s
 
 Click **Voice settings** in the AVATAR bar. Changes are kept when you click **Save** in the top bar.
 
-<!-- shot: avatar-voice-settings.png | /overlays/<avatar overlay>/alerts/<canvas> | click Voice settings in the AVATAR bar, with the level meter showing -->
+![Voice settings with the level meter](images/avatar-voice-settings.png)
+<!-- shot: avatar-voice-settings.png | /overlays/<avatar overlay>/alerts/<canvas> | Voice settings clicked in the AVATAR bar; the browser was started with a fake microphone (--use-fake-device-for-media-stream) and the picture taken while its tone was sounding -->
 
 ### Where the voice comes from
 

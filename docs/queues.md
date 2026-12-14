@@ -3,7 +3,7 @@
 Alert queues control how alerts are played back. Without a queue, each overlay plays its alerts the moment their event comes in, so alerts from different overlays can land on top of each other. Queues let you manage the timing.
 
 ![Alert Queues page](images/alert-queues.png)
-<!-- shot: alert-queues.png | /queues | the queue cards with the One at a time / All at once switch, Rename and Delete -->
+<!-- shot: alert-queues.png | /queues | three queues (Main, Sound Effects set to All at once, Channel Points) with nine overlays spread over them -->
 
 ---
 
@@ -23,7 +23,7 @@ Go to **Alert Queues** in the sidebar and click **+ New Queue**. Give it a name 
 
 ## Assigning overlays to a queue
 
-Queues are assigned per overlay. On the Overlays page, each basic or advanced overlay card has a queue dropdown. Widget, static, reactive, and avatar overlays do not queue, so the picker does not appear for them.
+Queues are assigned per overlay. On the Overlays page, each basic or advanced overlay card has a queue dropdown. Widget, static, reactive, and avatar overlays have no picker on their card. The Alert Queues page still lists them under the first queue.
 
 If an overlay has no queue assigned, it plays its own alerts one at a time on its page, without waiting for any other overlay. Choose **No queue** in the dropdown to take an overlay out of its queue.
 

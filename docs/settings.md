@@ -3,7 +3,7 @@
 The Settings page has four tabs: **Connections**, **Audio**, **Appearance**, and **System**. System only appears in the desktop app. LuckyBot remembers the tab you were on.
 
 ![Settings, Connections tab](images/settings.png)
-<!-- shot: settings.png | /settings | Connections tab showing the grid of connection cards with status and what each adds -->
+<!-- shot: settings.png | /settings | Connections tab with the Streamer.bot card chosen; LuckyBot Cloud reads Connected because a stand-in answered for the cloud -->
 
 ---
 
@@ -36,7 +36,7 @@ The three boxes are named the way OBS names them, so you can copy straight acros
 5. Click **Connect**. Once a connection is set up the button reads **Save & Reconnect**, and **Disconnect** turns the connection off.
 
 ![OBS Studio connection](images/settings-obs.png)
-<!-- shot: settings-obs.png | /settings | Connections, OBS Studio: the three boxes Server IP, Server Port, Server Password and the status line -->
+<!-- shot: settings-obs.png | /settings | Connections, the OBS Studio card clicked, nothing connected: the three boxes and the status line -->
 
 A whole address pasted into Server IP is split into its two parts for you, and an empty box gets its default. A connection saved in an earlier version as a port number only works without touching it.
 
@@ -55,6 +55,7 @@ In Lumia, open Settings, scroll to the API section, turn the API on, and copy th
 Click **Save**, then **Test connection**. A working setup reports the Lumia version it reached.
 
 ![Lumia Stream connection](images/settings-lumia.png)
+<!-- shot: settings-lumia.png | /settings | Connections, the Lumia Stream card clicked, nothing saved -->
 
 ### Home Assistant
 
@@ -68,7 +69,8 @@ The status line says which Home Assistant it reached and its version. **Test** c
 
 See [Home Assistant](home-assistant.md) for the Home Assistant page and the command step.
 
-<!-- shot: settings-homeassistant.png | /settings | Connections, Home Assistant card: the Address field with Find on my network, Sign in with Home Assistant, and the token link; mask the address if it is a real LAN host name -->
+![Home Assistant connection](images/settings-homeassistant.png)
+<!-- shot: settings-homeassistant.png | /settings | Connections, the Home Assistant card clicked, the example address http://homeassistant.local:8123 typed into Address, not connected -->
 
 ### Spotify
 
@@ -90,7 +92,7 @@ Optional. [LuckyBot Cloud](https://cloud.luckybot.app) has free and paid account
 Paste your **Connection token** from cloud.luckybot.app, click **Validate** to confirm it and see which account it belongs to (a free account says "(free account)"), then **Save & Connect**. Use the same Twitch account in LuckyBot and at cloud.luckybot.app, or the token is rejected.
 
 ![LuckyBot Cloud connection](images/settings-cloud.png)
-<!-- shot: settings-cloud.png | /settings | Connections, LuckyBot Cloud card: the intro naming free and paid, and the status line (free account or connected) -->
+<!-- shot: settings-cloud.png | /settings | Connections, the LuckyBot Cloud card clicked; /api/cloud/token, /api/cloud/auth-payload and the cloud's socket answered by a stand-in that accepts the sign-in as LuckyStreamer -->
 
 When configured, the status line shows Connected, Connecting, Reconnecting, or an error. A free account is a normal state: the line reads "Linked to a free account. You can install overlays shared with a link." with a **Subscribe on Ko-fi** link, and LuckyBot asks the cloud again every 30 minutes, so a new subscription takes effect without restarting. **Check again** asks right away. **Disconnect** removes the saved token.
 
@@ -111,6 +113,7 @@ LuckyBot reads TikTok through TikFinity Desktop, which is free. Install and run 
 Click **Turn on**. The status line shows Connected, Connecting, or Waiting, plus **Reconnect** and **Turn off** buttons.
 
 ![TikTok LIVE connection](images/settings-tiktok.png)
+<!-- shot: settings-tiktok.png | /settings | Connections, the TikTok LIVE card clicked, switched off -->
 
 ### TreatStream
 
@@ -147,6 +150,7 @@ This Twitch login is separate from the Twitch sign-in inside the app that the Tw
 Text-to-speech for alerts and the chatbot's Speak step. The built-in voices are free and need no account. The other providers use your own key, stored encrypted.
 
 ![Audio settings](images/settings-audio.png)
+<!-- shot: settings-audio.png | /settings | Audio tab as it opens, provider ElevenLabs, nothing saved -->
 
 ### Provider
 
@@ -166,7 +170,8 @@ The built-in voices make the speech on your own PC, so there is nothing to sign 
 3. Pick a **Voice**. There are ten: Female 1 to Female 5 and Male 1 to Male 5.
 4. Click **Save**, then **Test** to hear it.
 
-<!-- shot: Settings, Audio with Built-in voices picked: the Voice list, the speed line, and the license note -->
+![Audio settings with Built-in voices chosen](images/settings-audio-built-in.png)
+<!-- shot: settings-audio-built-in.png | /settings | Audio tab, provider Built-in voices; the voice files were stood in for by empty entries of the right sizes in Cache Storage (luckybot-local-tts-supertonic3-v1) so the page draws its downloaded state -->
 
 Things to know:
 
@@ -187,9 +192,10 @@ Click **Save** to apply changes, or **Test** to hear a short sample with the cur
 
 ## Appearance
 
-Click a theme card to change the dashboard color theme: Ember (default), Violet, Ocean, Forest, Rose, or Slate. The change applies immediately, and every color in the dashboard follows it.
+Click a theme to change the dashboard color theme: Ember (default), Violet, Ocean, Forest, Rose, or Slate. The change applies immediately, and every color in the dashboard follows it.
 
 ![Appearance themes](images/settings-appearance.png)
+<!-- shot: settings-appearance.png | /settings | Appearance tab, Ember chosen -->
 
 ---
 

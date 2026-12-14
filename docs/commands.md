@@ -3,7 +3,7 @@
 How to build a chat command in LuckyBot: the Blueprint editor and the form, the fields every command has, hotkeys, every variable available in a response, and the full list of steps.
 
 ![Command editor](images/chatbot-new-command.png)
-<!-- shot: chatbot-new-command.png | /chatbot | + New command, Blueprint view: When node wired to two or three steps, the side panel showing a selected step -->
+<!-- shot: chatbot-new-command.png | /chatbot | Edit on a saved !so command (a Shoutout step and a Send message step), Blueprint view, the Send message step clicked so the side panel shows its fields -->
 
 ---
 
@@ -82,7 +82,8 @@ The scene OBS is showing is also a value, `$(obsscene)`, with `$(obsstreaming)` 
 
 ## Blueprint
 
-<!-- shot: chatbot-blueprint.png | /chatbot | + New command, Blueprint with a Branch step: When wired to Branch (if / else), True and False paths each wired to a Send message, a colored $(user) wire visible -->
+![Blueprint with a Branch step](images/chatbot-blueprint.png)
+<!-- shot: chatbot-blueprint.png | /chatbot | Edit on a saved !hug command whose steps are one Branch with a Send message on each side; the True side's message clicked, so the $(user) and $(touser) wires show -->
 
 The Blueprint shows a command as boxes joined by wires, running left to right:
 

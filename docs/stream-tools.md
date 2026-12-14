@@ -40,6 +40,7 @@ A **connection strip** sits above every page, not only Home: one light each for 
 Live counts for followers, subscribers, gifted subs, bits, raids, raiders, and tips, across six tabs. Resubs are folded into subscribers.
 
 ![Stats page](images/stats-session.png)
+<!-- shot: stats-session.png | /stats | Session tab; the page's stats request answered with made-up counts -->
 
 - **Session**: counts for the current stream. Resets automatically when you go live, or manually with Reset Session. Every value is editable.
 - **Totals**: all-time totals. Followers, subscribers, and bits come live from Twitch and are not editable; gifted subs, raids, raiders, and tips can be edited to seed a starting number.
@@ -49,6 +50,7 @@ Live counts for followers, subscribers, gifted subs, bits, raids, raiders, and t
 - **Settings**: reset buttons (each one asks "Reset the ... to zero?" before it clears anything); **Aggregation timing** (calendar week and month, or a rolling 30 days); and **Sub counting**.
 
 ![Stats settings](images/stats-settings.png)
+<!-- shot: stats-settings.png | /stats | Settings tab: Resets, Aggregation timing, Sub counting -->
 
 **Count only subs announced in chat** changes what a "sub" is. Off (default): a renewal counts even when the viewer never shares it, such as a Prime re-sub, a lapsed sub returning, or an offline renewal, which matches how Twitch's own analytics count. On: new subs, shared resubs, and gifted subs count, silent renewals do not, so your counters match what your chat saw. It applies from the moment you turn it on.
 
@@ -63,9 +65,13 @@ Click any count to edit it, for example to match another tracker. Everything her
 Twitch polls and predictions on one page, under Engage in the sidebar. This page was called Engagement in earlier versions. Thons used to be its third tab and now have a page of their own: see [Thons](thons.md).
 
 ![Polls and Predictions page](images/engagement-polls.png)
+<!-- shot: engagement-polls.png | /engagement | Polls tab; Twitch's poll list answered with a running poll ("What game next?") and four past ones -->
 
 - **Polls**: **+ New Poll** takes a question, two to five choices, and a duration from 1 to 10 minutes. While it runs a live results card shows the votes, with **End Poll**. Under it is a sortable poll history, and **Re-Run** on a row starts a new poll with the same question and choices.
 - **Predictions**: **+ New Prediction** takes a question, two to ten outcomes, and a window from 1 to 10 minutes. Then **Lock** it, **Pay out** the winning outcome, or **Cancel & refund**. The history has **Re-Run** too, and its rows open a full result breakdown.
+
+![A prediction's result](images/engagement-prediction-result.png)
+<!-- shot: engagement-prediction-result.png | /engagement | Predictions tab, a resolved prediction in the history clicked open; Twitch's prediction list answered with made-up ones -->
 
 A poll or prediction started somewhere else (Twitch, a mod, Streamer.bot) shows up here as well.
 
@@ -82,7 +88,7 @@ A command can start and end polls and predictions with the Twitch action step (s
 Manage channel point rewards on the left, in two tabs, and answer the redemption queue on the right.
 
 ![Channel Points](images/channel-points-editable.png)
-<!-- shot: channel-points-editable.png | /channel-points | Editable tab, showing the Pause / Disable / Cooldown / Edit / Delete controls and a "Runs" chip on a reward, with the Redemption queue beside it -->
+<!-- shot: channel-points-editable.png | /channel-points | Editable tab; Twitch's rewards and waiting redemptions answered with made-up ones (five editable, two read-only, three waiting), plus a real command !sr set to run on the Song request reward for the Runs chip -->
 
 - **Editable**: rewards created through LuckyBot. Each reward has **Pause** (or **Resume**), **Disable** (or **Enable**), a **Cooldown** checkbox, **Edit**, and **Delete**. Delete asks first in a pop-up that names the reward.
 - **Read-Only**: rewards created on Twitch or by another app. Twitch only lets an app manage rewards it created, so use **Copy to LuckyBot** to make an editable duplicate, then disable the original on Twitch.
@@ -125,6 +131,7 @@ See [Commands](commands.md).
 ## Moderation
 
 ![Moderation page](images/moderation.png)
+<!-- shot: moderation.png | /moderation | Twitch's unban requests and blocked terms answered with two made-up requests and six harmless terms -->
 
 - **Unban Requests**: review, approve, or deny pending unban requests. Updates live. Each request shows the viewer's message and has an optional reply box; what you type there is sent with your decision.
 - **Blocked Terms**: manage the channel's AutoMod blocked term list. An asterisk works as a wildcard. Removing a term asks first, and an **Undo** bar brings back the last one you removed.
@@ -144,7 +151,11 @@ Two more places to look:
 
 Browse your VODs and clips.
 
+![Video Manager, VODs](images/video-manager-vods.png)
+<!-- shot: video-manager-vods.png | /clips | VODs tab; Twitch's video list answered with six made-up VODs, thumbnails are generated gradients -->
+
 ![Video Manager](images/video-manager-clips.png)
+<!-- shot: video-manager-clips.png | /clips | Clips tab, Last stream; Twitch's clip list answered with eight made-up clips, thumbnails are generated gradients -->
 
 - **VODs**: browse past broadcasts by date range. **Create Clip** on a VOD opens the clip editor.
 - **Clips**: filter by range (last stream, 24 hours, 7 or 30 days, all time, custom) and creator, sort by date or views, open a clip with synced chat replay, copy its link, or download it. **Select** enables multi-select for downloading many clips to a folder at once. Deleting and retitling clips happens on Twitch; the page links straight to the Twitch clips manager.
@@ -161,7 +172,8 @@ The clip editor shows the VOD's player, the VOD timeline with your stream marker
 
 LuckyBot keeps a record of each stream it is open for, and the clip editor draws that record against the VOD so you can find the good parts without scrubbing.
 
-<!-- shot: clip-editor-timeline.png | /clips | the VOD clip editor with the event graph under the VOD track and the list of moments beside the player (pick a VOD with no viewer names in view, or blur them) -->
+![The clip editor with the event timeline](images/clip-editor-timeline.png)
+<!-- shot: clip-editor-timeline.png | /clips | Create Clip on the first VOD, then the raid clicked in the list; the stream record (/api/stream-log/range) and the VOD's markers answered with made-up data; Twitch's player is stood in for by an empty one, so the player box is black -->
 
 - A graph sits under the VOD track and scrolls and zooms with it: chat activity as a filled area, your viewer count as a line, a dot for each event, and a numbered badge for each chat spike.
 - A list of the stream's moments sits beside the player, each with its time: chat spikes, gift subs, subs, bits, raids, tips, follows, channel point rewards, and title and category changes. A chip for each kind shows or hides it. Follows and rewards start hidden.
@@ -182,7 +194,7 @@ Connect OBS under **Settings > Connections > OBS Studio**. It has three boxes, n
 The OBS page then gives you:
 
 ![OBS page](images/obs.png)
-<!-- shot: obs.png | /obs | the page with Studio mode off: transition bar, scene chips, Sources with Shown / Hidden, Audio Mixer -->
+<!-- shot: obs.png | /obs | Studio mode off; OBS itself is stood in for by a made-up obs-websocket server on localhost:4455 (five scenes, Gameplay live), with luckybot:obs:enabled set in the browser's storage -->
 
 - **Go Live / Stop Stream** and **Record / Stop Rec** buttons with a status pill, each with a confirmation, plus **Refresh** to reload scenes, sources, and audio.
 - A **transition bar**: pick the **Transition** and its **Duration** in milliseconds (transitions with a fixed length, such as Cut, have no duration).
@@ -198,7 +210,8 @@ If OBS cannot be reached, the page says so and links to Settings. The message in
 
 Turn on the **Studio mode** switch and the page shows **Preview** and **Program** side by side, the same as OBS does. The switch turns studio mode on in OBS itself.
 
-<!-- shot: obs-studio-mode.png | /obs | turn Studio mode on, click a scene so Preview and Program both show (this switches OBS too; turn it back off after) -->
+![OBS page in studio mode](images/obs-studio-mode.png)
+<!-- shot: obs-studio-mode.png | /obs | same stand-in for OBS; Studio mode switched on, Just Chatting clicked into Preview; the two scene pictures are generated placeholders the stand-in sends as OBS's screenshots -->
 
 - Click a scene to put it in Preview (tagged PREVIEW), then press **Transition** to send it live. Double-click a scene to send it live straight away.
 - **Quick transitions** under the Transition button send Preview live with a different transition once, such as Cut or a short or long Fade, then go back to your usual one.
@@ -231,7 +244,7 @@ To get started:
 ### Live captions
 
 ![Captions page](images/captions.png)
-<!-- shot: captions.png | /captions | Live captions tab: Audio input, Start captions, the level bar, Speech engine and the caption box (open "How to set it up") -->
+<!-- shot: captions.png | /captions | Live captions tab before Start (the speech engine is not started), with "How to set it up" opened -->
 
 - **Audio input**: your microphone, or a virtual audio cable such as VB-Cable or VoiceMeeter. **Refresh inputs** looks again if one is missing.
 - **Start captions** / **Stop**. While it gets ready the status says what it is doing, such as downloading the speech model. While it runs, a bar shows your microphone level.
@@ -265,7 +278,8 @@ The speech model is Phonon-2 by Fermion Research (CC BY 4.0), built on NVIDIA Pa
 
 The captions overlay is set up on this tab. It does not need the New Overlay picker or the code editor.
 
-<!-- shot: captions-overlay.png | /captions | Overlay tab with an overlay made: address and Copy, the Preview with "Show a sample", and the Look settings beside it -->
+![Captions, Overlay tab](images/captions-overlay.png)
+<!-- shot: captions-overlay.png | /captions | Overlay tab: Make the captions overlay pressed, then Show a sample; the address is the throwaway server's with its token masked -->
 
 1. Press **Make the captions overlay**.
 2. Under **Add it to OBS**, press **Copy** and paste the address into an OBS Browser Source, set to the width and height the tab shows.
@@ -289,7 +303,8 @@ If you already had a Closed Captions overlay, the tab finds it and keeps its add
 
 Filters run before anything reaches your overlay or your saved transcripts. Changes save by themselves.
 
-<!-- shot: captions-filters.png | /captions | Filters tab: the Slurs section and Other words with the presets and the five group rows -->
+![Captions, Filters tab](images/captions-filters.png)
+<!-- shot: captions-filters.png | /captions | Filters tab as it starts: Slurs and Other words with the presets and the five groups -->
 
 - **Slurs**: always hidden. Choose **Remove the word** (the default) or **Show \*\*\* instead**. **Your names** lists names to protect: speech engines sometimes hear a name as a slur, and when a hidden word sounds like one of these names the captions write the name instead.
 - **Other words**: five groups, each set to **Leave in**, **Stars**, or **Remove**:
@@ -313,7 +328,8 @@ Word lists adapted from the List of Dirty, Naughty, Obscene, and Otherwise Bad W
 
 Invite up to 3 people to caption their own microphone onto your captions, for example co-streamers or a podcast guest.
 
-<!-- shot: captions-guests.png | /captions | Guests tab with an invite link made (mask the link) and "Before you invite someone" -->
+![Captions, Guests tab](images/captions-guests.png)
+<!-- shot: captions-guests.png | /captions | Guests tab; LuckyBot Cloud is stood in for (connection and /api/captions/guests answered) with a masked invite link and two made-up guests -->
 
 - Press **Make an invite link** and send the link with **Copy**.
 - A guest opens the link in Chrome or Edge on a computer. They need no account and nothing to install. The speech engine runs on their computer (the first start downloads the same 165 MB model there), and only the caption text is sent.
@@ -328,7 +344,8 @@ Inviting guests needs a paid LuckyBot Cloud account connected in Settings, becau
 
 Captions are saved as one transcript per stream. Transcripts stay on your PC.
 
-<!-- shot: captions-transcripts.png | /captions | Transcripts tab list (open one only if it shows no viewer names) -->
+![Captions, Transcripts tab](images/captions-transcripts.png)
+<!-- shot: captions-transcripts.png | /captions | Transcripts tab; the transcript list answered with two made-up streams -->
 
 - **Save a transcript while captions are running** turns saving on or off. A transcript starts with your first finished line.
 - Each transcript has subs, raids, cheers, tips, redeems, game and title changes, stream markers, clips, and chat activity on the same timeline as your words. **Show stream events** hides or shows them.

@@ -3,6 +3,7 @@
 A reactive overlay is an always-on canvas that reacts to events. An idle animation loops whenever nothing is happening, and each event you add gets its own animation that plays once before the idle resumes. A mascot that bobs in place, waves on a follow, and jumps on a raid is a reactive overlay.
 
 ![Reactive overlay editor](images/reactive-editor.png)
+<!-- shot: reactive-editor.png | /overlays/<reactive overlay>/alerts/<canvas> | two picture layers (plain labeled cards) with idle keyframes made through the API, the Timeline opened, Twitch Follow and Raid added with + Reaction, saved, Idle chip and the Mascot layer selected -->
 
 ---
 

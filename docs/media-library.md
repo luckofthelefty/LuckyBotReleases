@@ -3,12 +3,13 @@
 The media library (**Media** in the sidebar) is where you manage the images, videos, GIFs, and audio files used in your alerts and overlays.
 
 ![Media library](images/media-page.png)
+<!-- shot: media-page.png | /media | three generated pictures and three generated sounds uploaded through /api/media/upload; opened in a browser, so the button reads Upload -->
 
 ---
 
 ## Adding files
 
-Click **Add Files** to open a file picker, or drag and drop files directly onto the library grid. LuckyBot serves the files itself, so overlays can load them in OBS.
+Click **Add Files** (in a browser the button reads **Upload**) to open a file picker, or drag and drop files directly onto the library grid. LuckyBot serves the files itself, so overlays can load them in OBS.
 
 A file you pick in the LuckyBot app is not copied. LuckyBot uses it from where it is on your PC, so keep it there. If its folder is moved or renamed, see [Files that were moved](#files-that-were-moved). Only a file uploaded from a web browser is copied into LuckyBot's own folder.
 

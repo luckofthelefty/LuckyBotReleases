@@ -7,6 +7,8 @@ It all runs on the server, so OBS reloads and crashes never lose anything and pa
 Thons has its own page: click **Thons** in the sidebar, under Engage. (It used to be a tab of the Engagement page, which is now called Polls and Predictions.)
 
 ![A running subathon](images/engagement-thons.png)
+<!-- shot: engagement-thons.png | /thons | a countdown thon made with the wizard's basic template, four goals added, started, then made-up subs, gift subs, cheers, a raid and a follow sent in as events -->
+
 
 ---
 
@@ -15,6 +17,8 @@ Thons has its own page: click **Thons** in the sidebar, under Engage. (It used t
 Click **Set up a thon**. The wizard asks a few plain-English questions.
 
 ![Thon setup wizard](images/engagement-thons-setup.png)
+<!-- shot: engagement-thons-setup.png | /thons | Set up a thon, Countdown timer, Use the basic template: the wizard's second page with one line per source -->
+
 
 1. Pick the kind: **Countdown timer** (a clock viewers extend) or **Points goal** (events earn points toward a target; goals along the way are milestones, and goals past the target are stretch goals). Name it and set the starting time or the points target.
 2. Either **Use the basic template** or **Start from scratch**. The template offers one line per source, each with a checkbox:
@@ -34,7 +38,8 @@ One countdown timer and one points thon can run at the same time, each with its 
 
 A thon that is set up, running, or paused is drawn as a live board: everything you watch and press while it runs is on screen at once. Under the board are four tabs for what you arrange beforehand: **Rules**, **Goals**, **Test**, and **Settings**.
 
-<!-- shot: the Thons page with a running thon: the board (clock and controls, Goals with progress bars, Log) over the Rules, Goals, Test, Settings tabs -->
+![The live board of a running thon](images/thons-board.png)
+<!-- shot: thons-board.png | /thons | the same running thon as engagement-thons.png, cut to the board (clock and controls, Goals with one reached, Log) and the row of tabs under it -->
 
 ### The live board
 
@@ -73,7 +78,8 @@ When one thon is running, a line under it offers **Add a countdown timer** or **
 
 The rules, grouped under a heading per event (click a heading to fold it). Each rule is a card that reads like the rest of LuckyBot: any condition it has (a tier, an amount range) under **Only if**, and what it does under **Do**, for example "adds 1 point per 100 bits" or "activates 2x for 30 min". Click a rule to edit it in a pop-up. **+ Add event** adds a rule; drag to reorder; **Save rules** commits edits. Removing a rule asks first.
 
-<!-- shot: engagement-thons-rules.png | /thons | a thon open on the Rules tab: rule cards grouped by event, one rule's Edit rule pop-up open with More options showing -->
+![Thon rules, with a rule open](images/engagement-thons-rules.png)
+<!-- shot: engagement-thons-rules.png | /thons | the running thon's Rules tab (the basic template's rules, grouped by event), the Raid rule clicked so its Edit rule pop-up shows the amount range, By amount and Limit lines -->
 
 Each rule opens with one number:
 
@@ -100,6 +106,8 @@ A gift is counted once. Gift bombs and the gift subs inside them never count twi
 Milestones on the thon's running totals, or on single big moments (gifted subs at once, bits at once, raiders at once, hype train level). Hitting one can add time, turn on a timed multiplier, or both: "500 subs reached, 2x time for an hour." Each goal has a label that shows on the goals overlay and in the log. **+ Add goal** asks a few plain questions and adds one; click a goal to edit it in a pop-up, and **Save goals** commits edits. Drag to set the overlay's display order. Removing a goal asks first.
 
 ![Thon goals](images/engagement-thons-goals.png)
+<!-- shot: engagement-thons-goals.png | /thons | the running thon scrolled to its Goals tab: four goals, the first one reached -->
+
 
 ### Test
 

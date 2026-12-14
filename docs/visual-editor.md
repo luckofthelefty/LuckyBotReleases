@@ -3,7 +3,7 @@
 The visual editor is the main way to build alerts in a basic overlay, and the canvas for static, widget, reactive, and avatar overlays. It has the layers panel on the left, the canvas in the center, a panel of five tabs on the right (four for the selected layer, one for the alert itself), and the keyframe timeline along the bottom, which stays closed until you ask for it. The canvas is fitted to the window and centered when the editor opens.
 
 ![Visual editor with a text layer selected](images/visual-editor-text-selected.png)
-<!-- shot: visual-editor-text-selected.png | /overlays/<basic overlay>/alerts/<alert> | an alert open with a text layer selected, showing the When / Only if / Do line under the top bar and the Tour button -->
+<!-- shot: visual-editor-text-selected.png | /overlays/<basic overlay>/alerts/<alert> | a follow alert made through the API (sound, star picture, two text layers), the "Follower name" text layer clicked in the Layers list -->
 
 New to the editor? Click **Tour** in the top bar for a one-minute walk through it: the layers, the canvas, the right panel, the alert's settings, the keyframes, and the Test and Save buttons. It starts on its own only the first time you open the editor after the New Overlay guide walked you through making your first overlay.
 
@@ -46,7 +46,7 @@ Click a chip to open the **Alert** tab on the setting that changes it. On a vari
 The layers panel lists every box on the canvas. Layers draw in order from bottom to top.
 
 ![The Add menu](images/visual-editor-add-menu.png)
-<!-- shot: visual-editor-add-menu.png | /overlays/<static overlay>/alerts/<canvas> | click + Add in the Layers panel so the menu shows Visualizer -->
+<!-- shot: visual-editor-add-menu.png | /overlays/<static overlay>/alerts/<canvas> | a static "Starting soon" canvas made through the API, + Add clicked in the Layers panel so the menu shows Visualizer -->
 
 **+ Add** offers:
 
@@ -77,7 +77,8 @@ Shapes have a stroke color, width, and style (solid, dashed, dotted), a fill tha
 
 A Visualizer layer draws sound as it plays. It is in the **+ Add** menu of static, reactive, and avatar overlays, and its settings are in the **Content** tab.
 
-<!-- shot: visual-editor-visualizer.png | /overlays/<static overlay>/alerts/<canvas> | a Visualizer layer selected on the canvas, with its Content tab showing Style, Colors, Sound and Listen now -->
+![A Visualizer layer and its settings](images/visual-editor-visualizer.png)
+<!-- shot: visual-editor-visualizer.png | /overlays/<static overlay>/alerts/<canvas> | the same static canvas, the Visualizer layer "Music bars" clicked in the Layers list, Content tab -->
 
 - **Style**: **Spectrum bars** (bars with falling caps), **LED meter** (columns of lights), or **Oscilloscope** (a single line, the shape of the sound).
 - **Bars** and **Gap between bars** for bars and the LED meter, **Lights per bar** for the LED meter, and **Line width** for the oscilloscope.
@@ -177,7 +178,8 @@ While a trimmed layer is selected it shows whole, with the trimmed part dimmed a
 
 Image, GIF, video, and audio layers take files from your PC, a pick from the [media library](media-library.md), or a link. Drop files on the layer's Content tab or click to browse.
 
-<!-- shot: a sound layer's Content tab with three file rows, one open showing Volume, the trim slider, How often it is picked, Replace, Library and the link box -->
+![A sound layer with three files, the second one open](images/visual-editor-sound-files.png)
+<!-- shot: visual-editor-sound-files.png | /overlays/<basic overlay>/alerts/<alert> | a sound layer with three generated WAV files (content.url plus content.urls), selected, its second row clicked open; clipped to the right panel -->
 
 **Several files in one layer.** A layer can hold up to 100 files, and the alert uses one of them each time it plays. A different rescue cat on every donation, for example. Add them with **Add pictures** (or sounds, videos, GIFs), **From library**, or **Add a link**. With more than one file, **Which one shows** (or **plays**) picks how:
 
@@ -205,6 +207,7 @@ The last two keep their place through an OBS restart. In the editor, Test plays 
 Enable the keyframe animator on a layer to animate position, size, rotation, and opacity along a custom timeline instead of entrance and exit presets.
 
 ![Keyframe timeline](images/visual-editor-keyframes.png)
+<!-- shot: visual-editor-keyframes.png | /overlays/<basic overlay>/alerts/<alert> | a sub alert whose picture and text layers were given keyframes through the API, the picture layer selected, the Timeline bar clicked open and the ruler clicked at 2 s -->
 
 The timeline panel at the bottom of the editor opens with K, or when you switch the animator on:
 

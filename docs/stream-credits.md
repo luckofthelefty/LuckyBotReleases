@@ -6,7 +6,8 @@ LuckyBot keeps the list for you all stream. You put the overlay in your ending s
 
 It is made from the **Stream Credits** template, under the Advanced tab of the New Overlay browser on the Overlays page.
 
-<!-- shot: the credits rolling on a dark scene, with the Moderators and New Subscribers sections in view -->
+![Stream Credits rolling, with the Moderators, VIPs and New Subscribers sections](images/stream-credits-rolling.png)
+<!-- shot: stream-credits-rolling.png | /overlay/<token> | a Stream Credits overlay made from the picker, its page opened at 1920 by 1080 with /api/credits/seed answered with made-up names and a dark page background added, taken about 13 seconds into the roll -->
 
 ---
 

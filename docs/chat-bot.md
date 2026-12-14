@@ -3,7 +3,7 @@
 LuckyBot has a built-in chatbot: custom commands, timers, messages at a set time of day, walk ons, counters, quotes, viewer queues, a currency with a shop and watch time, chat games and custom minigames, Spotify song requests, custom scripts, spam filters, and banned words. It runs server-side from your account or a dedicated bot account, works with no other software, and keeps running with the dashboard closed.
 
 ![Chatbot page](images/chatbot-commands.png)
-<!-- shot: chatbot-commands.png | /chatbot | Chat commands tab, User commands, showing several command cards with their When / Only if / Do chips -->
+<!-- shot: chatbot-commands.png | /chatbot | Chat commands tab, Your commands, nine made-up commands (two in a Links group); taken 1600 by 1250 so five cards with their When / Only if / Do chips fit -->
 
 The Chatbot page has fourteen tabs, sorted into five named groups:
 
@@ -30,6 +30,8 @@ Deleting anything saved on this page (a command, timer, counter, walk on, quote,
 **Import from another bot** at the top of the page brings your existing setup over. Imports only add; nothing you already have gets overwritten, and re-importing never duplicates.
 
 ![Import from another bot](images/chatbot-import-chooser.png)
+<!-- shot: chatbot-import-chooser.png | /chatbot | Import from another bot pressed, the pop-up that lists the bots -->
+
 
 | Bot | What you provide | What comes over |
 |---|---|---|
@@ -53,7 +55,7 @@ Commands live under two sub-tabs: **Your commands** and **Built-in commands** (t
 Two switches sit above the list. **Answer commands typed in chat** lets LuckyBot answer your commands and the built-in ones; turn it off if another bot already answers them. **Let events start commands** lets commands run when something happens on stream (gift subs, raids, cheers, follows, and more) with nobody typing them; it is off by default. The master switch for the whole bot is **Chat bot enabled** on the [Settings](#settings) tab.
 
 ![Command editor](images/chatbot-new-command.png)
-<!-- shot: chatbot-new-command.png | /chatbot | + New command, Blueprint view: When node wired to two or three steps, the side panel showing a selected step -->
+<!-- shot: chatbot-new-command.png | /chatbot | Edit on a saved !so command (a Shoutout step and a Send message step), Blueprint view, the Send message step clicked so the side panel shows its fields -->
 
 A command opens as a **Blueprint**: a graph where When is the first box and every step is a box wired after it. **Advanced (form)** at the top of the editor switches to the form, with When, Only if, and Do as sections. Both edit the same command, and LuckyBot remembers which one you used last.
 
@@ -101,6 +103,9 @@ Timers repeat every so many minutes. For a message at a time of day, use [At a s
 The Scheduled tab has two sections: **At a set time**, for things that go out at a time of day, and **Waiting to finish**, for the steps of commands that are sitting out a long Delay.
 
 ### At a set time
+
+![Scheduled tab](images/chatbot-scheduled.png)
+<!-- shot: chatbot-scheduled.png | /chatbot | Scheduled tab with three entries made through POST /api/chatbot/clock-messages: an announcement on Fridays, a chat message every day (only while live), a reminder every day -->
 
 Send something at a time of day, by the clock on your PC. Click **Add** and fill in:
 
@@ -165,6 +170,9 @@ Each queue's row has a switch that opens and closes it, **Next** to call up the 
 - **Skip** lets the viewer behind them go first. The skipped viewer stays in line, one place back.
 - **Remove** takes them out of the line.
 
+![Queues tab](images/chatbot-queues.png)
+<!-- shot: chatbot-queues.png | /chatbot | Queues tab, a queue "Viewer games" opened by a mod and joined from chat by three made-up viewers (two with notes), its row clicked to show the line -->
+
 In **Edit**, **Also tag who is next in line** makes the call-up message tag two viewers: the one who is up, and the one who is now first in line, so they can get ready. Edit also has the name, the command word, a maximum size, and **Clear**.
 
 For drawing a winner from chat, see [Giveaways and Raffles](giveaways-and-raffles.md).
@@ -176,6 +184,8 @@ For drawing a winner from chat, see [Giveaways and Raffles](giveaways-and-raffle
 Viewers earn points for being active in chat, and commands can cost points. Off by default: only turn it on if StreamElements or Streamer.bot loyalty is not already doing this, so viewers are not served twice.
 
 ![Currency tab](images/chatbot-currency.png)
+<!-- shot: chatbot-currency.png | /chatbot | Currency tab, its first sub-tab, with the currency switched on and named "coins" -->
+
 
 Set a currency name, a balance command (`!points` by default), how much viewers earn and how often, whether earning happens while you are offline (**Earn while offline**), and bonus amounts for subs, VIPs, and mods. Everyone in chat, lurkers included, earns each interval; bonuses stack on top. Set to online only, nobody is paid while the stream is offline. You and the bot accounts listed under Watch time are never paid. Set a **Price** on any command to charge for it. Advanced overlays can read and move currency too, for games that pay out.
 
@@ -203,17 +213,19 @@ Search and edit individual viewer balances for the main currency or any extra cu
 
 ## Games
 
-### Casino games
+### Betting games
 
 Chat games played with your currency: **Slots** (three reels, pairs pay a little, triples pay big), **Roulette** (double or nothing on a configurable win chance), and **Heist** (a join window opens, the crew rolls together, survivors multiply their bet). Off by default: turn on only if another bot is not already running chat games, so nothing replies twice.
 
 Bets come out before the roll and wins pay back in, so the house edge is whatever the odds say. Viewers can bet a number or "all". Solo games have a per-viewer cooldown to keep chat readable. Requires Currency to be turned on.
 
-### Minigames
+### Raffles and guessing games
 
 Session games you build yourself: ghost guessing, raffles, closest-number, trivia lists. A round opens, viewers enter, entries close, winners are announced. Off by default.
 
 ![Minigames builder](images/chatbot-minigames.png)
+<!-- shot: chatbot-minigames.png | /chatbot | Games tab, "Raffles and guessing games" sub-tab, switched on, with the Ghost Guessing and Raffle presets added -->
+
 
 For a giveaway or a ticket raffle with its own page and overlay, see [Giveaways and Raffles](giveaways-and-raffles.md).
 

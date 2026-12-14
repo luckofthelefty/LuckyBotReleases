@@ -3,7 +3,7 @@
 The activity feed shows stream events from every connected source in real time. Use it to monitor what is happening, replay events, and check event data when building alert conditions.
 
 ![Activity feed](images/activity.png)
-<!-- shot: activity.png | /activity | the feed with set-off chips under events and the new header buttons (text size, lightning); use rows without real viewers' names or crop them out -->
+<!-- shot: activity.png | /activity | made-up rows: eight in the stored feed (luckybot:activity:events) with their chips, a raid and a cheer sent down a stand-in for /api/twitch/native-ws with made-up records from /api/activity/set-off; walkthrough card closed -->
 
 ---
 
@@ -43,7 +43,8 @@ Under each event, chips show what it set off in LuckyBot: the alert it played (o
 
 The lightning button in the header turns the chips on and off. Each window remembers the choice.
 
-<!-- shot: activity-set-off.png | /activity | a feed row (use a test or sample event, no real viewer names) with set-off chips under it: an alert chip and a command chip; also show the text size A buttons and the lightning button in the header -->
+![Set-off chips under two feed rows](images/activity-set-off.png)
+<!-- shot: activity-set-off.png | /activity | same setup as activity.png with Controls folded, cropped to the header (text size and lightning buttons) and the first two rows with their chips -->
 
 ---
 

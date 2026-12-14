@@ -7,7 +7,7 @@
 An alert is a canvas animation that plays when a specific event fires. Each overlay can have multiple alerts.
 
 ![Alert list for an overlay](images/alerts-list.png)
-<!-- shot: alerts-list.png | /overlays/<id> (a basic overlay with several alerts and a variant) | the overlay page: preview on the left, alert rows with their When and Do chips on the right, Copy Overlay URL and Tour in the header -->
+<!-- shot: alerts-list.png | /overlays/<id> | the Stream Alerts starter; a sound and a chat message added to New Follow, a chat message to Bits, and the Bits row opened to show its variant -->
 
 Clicking an overlay card opens this page: a preview of every alert's layers on the left, and the alert list on the right. Static overlays list canvases here instead, and widget overlays list widget canvases. The header has **Copy Overlay URL** for OBS and a **Tour** button that walks through the page and ends on adding the overlay to OBS.
 
@@ -19,7 +19,8 @@ Click **+ New**, type a name, and press Enter. The alert editor opens.
 
 The strip across the top of the editor sums up the alert as **When**, **Only if**, and **Do**: its events, any event conditions (or, for a variant, its condition), and what it shows, plays, reads aloud, and posts, plus how it joins the queue and which alert it chains to. Click a chip to open the setting that changes it.
 
-<!-- shot: alert-editor-strip.png | /overlays/<id>/alerts/<alertId> | the alert editor with the When / Only if / Do strip under the top bar -->
+![The alert editor with the When, Only if and Do strip](images/alert-editor-strip.png)
+<!-- shot: alert-editor-strip.png | /overlays/<id>/alerts/<alertId> | the Bits alert of the Stream Alerts starter with an event condition (bits >= 100) and a chat message set through the API; Alert tab, Chat message open -->
 
 The alert's own settings are on the **Alert** tab, the last of the five tabs on the editor's right panel. The other four (Content, Layout, Animation, Effects) are about the layer you have selected. See [Visual Editor](visual-editor.md). The Alert tab has four tabs of its own:
 

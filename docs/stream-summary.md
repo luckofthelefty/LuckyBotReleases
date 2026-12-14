@@ -5,7 +5,8 @@ LuckyBot keeps a record of each stream it is open for: every sub, gift sub, chee
 - The **Stream Summary** page (sidebar, under Live) shows each stream's numbers and the moments worth a look.
 - The clip editor in the **Video Manager** draws the same moments on a VOD's timeline, so you can jump to a moment and clip it.
 
-<!-- shot: Stream Summary page with a stream chosen: the number tiles, the graph and the two lists -->
+![Stream Summary page](images/stream-summary.png)
+<!-- shot: stream-summary.png | /stream-summary | /api/stream-log answered with three made-up streams; the chosen one is three hours with two chat spikes, built with the server's own rules (lib/stream-log.js) from made-up events and minutes -->
 
 ---
 

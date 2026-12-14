@@ -4,7 +4,8 @@ LuckyBot runs giveaways and raffles from chat and shows them on an overlay. In a
 
 The **Giveaways and Raffles** page is in the sidebar under Engage. It has two tabs, **Giveaways** and **Raffles**. Each is set up by itself, with its own commands, chat lines, look and sounds, and one of each can run at the same time.
 
-<!-- shot: Giveaways and Raffles page, Giveaways tab, with a giveaway open and the overlay preview under it -->
+![Giveaways tab with a giveaway open](images/giveaways.png)
+<!-- shot: giveaways.png | /giveaways | Giveaways tab: the overlay made with the page's button, a giveaway with a prize started, eleven made-up viewers typing !enter, the preview set to Live -->
 
 ---
 
@@ -84,6 +85,9 @@ A ticket is one unit of a currency.
 
 The number of tickets a viewer holds is read when they enter. Each ticket is one chance in the draw.
 
+![Raffles tab, Tickets](images/raffles-tickets.png)
+<!-- shot: raffles-tickets.png | /giveaways | Raffles tab on its Tickets tab: an extra currency "Raffle tickets" chosen, six made-up viewers holding tickets, a raffle started (they are entered by themselves), the preview set to Live -->
+
 ### Ticket options
 
 - **Enter everyone who holds tickets when it starts, so nobody has to type.** Viewers entered this way are not asked the Who can enter rules.
@@ -107,6 +111,9 @@ Giveaways and raffles share one overlay. It stays invisible until one starts, an
 The overlay follows the page's settings within a second. No refresh is needed in OBS.
 
 **The preview** on the page shows the overlay on a small canvas. The buttons above it choose what it shows: **Live** (the real one, which is empty while none is running), or a made-up one at **Entries open**, **Waiting for the winner** or **Winner**, to set up the look.
+
+![The overlay preview showing a made-up winner](images/giveaways-overlay-winner.png)
+<!-- shot: giveaways-overlay-winner.png | /giveaways | the left panel of the Giveaways tab with the preview's Winner button pressed (the app's own made-up winner) -->
 
 **Update it**: when the overlay was made with an earlier version of LuckyBot, the page says so with an **Update it** button. Press it. An overlay made before raffles existed needs this to say Raffle and count tickets.
 

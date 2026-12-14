@@ -3,6 +3,7 @@
 The advanced editor is a full HTML/CSS/JS code sandbox. Use it for overlays that need custom code, or start from one of the built-in advanced templates (Spotify Now Playing, Twitch Polls, Twitch Predictions, Pipes, Weather, Sound Alerts, Subathon Timer, Thon Goals, Up Next, Stream Credits, Custom WebSocket Feed, Maze). Stream Credits has its own page: [Stream Credits](stream-credits.md). The captions overlay is set up on the Captions page instead; see [Closed Captions](stream-tools.md#closed-captions). The giveaway and raffle overlay is set up on the Giveaways and Raffles page; see [Giveaways and Raffles](giveaways-and-raffles.md).
 
 ![Advanced editor](images/advanced-editor.png)
+<!-- shot: advanced-editor.png | /overlays/<advanced overlay>/code | a Subathon Timer overlay made from the New Overlay picker, with a six hour thon started through /api/thons so the preview has a clock -->
 
 ---
 
@@ -113,6 +114,7 @@ A new blank overlay's JavaScript tab starts with a short list of the whole `LUCK
 The Fields tab defines settings that appear as form controls on the overlay's Settings panel, so things stay configurable without editing code. Use **+ Add Field** to build a field without writing JSON.
 
 ![Fields tab](images/advanced-editor-fields.png)
+<!-- shot: advanced-editor-fields.png | /overlays/<advanced overlay>/code | the same Subathon Timer overlay with the Fields tab clicked -->
 
 Supported field types:
 

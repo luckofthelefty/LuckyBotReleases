@@ -3,6 +3,7 @@
 The Chat page is a full Twitch chat client: read and send chat, run moderation, and manage other channels you moderate, all inside LuckyBot. It works natively from your Twitch login.
 
 ![Chat page](images/chat.png)
+<!-- shot: chat.png | /chat | made-up chat lines, a follow and a resub card and two moderation lines sent down a stand-in for the chat stream (/api/twitch/chat-ws), with a made-up badge map -->
 
 ---
 
@@ -36,6 +37,9 @@ When someone is banned or timed out on your channel, your chat window, pop-out, 
 
 Two rows under **Chat settings > Events** switch them on and off and set their colors: **Bans and timeouts** and **Other moderation**. Both start switched on, and both can be set per channel. Channels you moderate file their moderation lines under the same two rows.
 
+![Chat settings, Events tab](images/chat-settings-events.png)
+<!-- shot: chat-settings-events.png | /chat | chat settings (the menu button at the top right), Events tab, cropped to the settings window: the rows Bans and timeouts and Other moderation -->
+
 These lines are for you only. They are never drawn on the chat overlay in OBS.
 
 Twitch needs two newer permissions for the full list. If you signed in to LuckyBot before this was added, you get bans and timeouts only, still with the reason. Sign out of LuckyBot and sign in with Twitch again to get the rest.
@@ -59,7 +63,8 @@ Some cards are private notes from LuckyBot to you: a reminder set for a time of 
 
 Chatters without a paint keep their Twitch color. On the OBS overlay a painted name gets a dark edge so it stays readable over gameplay.
 
-<!-- shot: chat-settings-display.png | /chat | open chat settings (gear), Display tab: Emote Extensions with the 7TV name paints tick and Refresh emotes now; crop to the settings window so no chat lines show -->
+![Chat settings, Display tab: Emote Extensions](images/chat-settings-display.png)
+<!-- shot: chat-settings-display.png | /chat | chat settings (the menu button at the top right), Display tab, cropped to the top of the settings window: Emote Extensions with 7TV name paints and Refresh emotes now -->
 
 ---
 
@@ -133,7 +138,7 @@ LuckyBot remembers which way you left them. If the two were one window when you 
 The Chat Overlay page (Chat settings > Popouts & Overlays > Chat overlay) styles the chat your viewers see on stream. The running OBS source restyles itself within a few seconds of any change, no refresh needed, and your own chat windows are unaffected.
 
 ![Chat overlay setup](images/chat-overlay-setup.png)
-<!-- shot: chat-overlay-setup.png | /chat-overlay-setup | the Chat Overlay page with the Editing overlay bar and the Look section showing Show 7TV name paints; the preview runs demo chat -->
+<!-- shot: chat-overlay-setup.png | /chat-overlay-setup | the page as it opens on a new account (the Default overlay), after made-up chat lines were sent to /chat; the preview shows them with its demo chat -->
 
 
 - **Text**: size, font (a list of Google Fonts or any custom Google Font name), bold, all caps, message on its own line, hide usernames.

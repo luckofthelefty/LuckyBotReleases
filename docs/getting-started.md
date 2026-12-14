@@ -33,7 +33,7 @@ After it comes the **Usage data** notice. It lists what LuckyBot's once-a-day ch
 ## Home
 
 ![Home page](images/home.png)
-<!-- shot: home.png | /home | Home with the connection strip above the page, the Edit Home button, the Getting started card, and the starting tiles: Running now, Stream info, Recent activity, Your overlays -->
+<!-- shot: home.png | /home | nine overlays (one open in a second tab, as OBS would have it), three chat timers; the Stream info tile and Recent activity answered with made-up Twitch data -->
 
 Home is a board of tiles that you arrange. A new install starts with four:
 
@@ -56,7 +56,8 @@ Click **Edit Home**. Every tile gets a bar with its name and five buttons.
 
 Changes are kept as you make them, on this PC. Click **Done** when you are finished.
 
-<!-- shot: Home in Edit Home mode: the edit bar with Add a tile, Start over, Done, the tile bars with their buttons, and the Add a tile list open -->
+![Home in Edit Home mode](images/home-edit.png)
+<!-- shot: home-edit.png | /home | same setup as home.png; Getting started card dismissed, then Edit Home and Add a tile clicked -->
 
 The tiles you can add:
 
@@ -149,7 +150,7 @@ The overlay page and the advanced editor have a **Tour** button too.
 Click **Overlays** in the sidebar, then **+ New Overlay**.
 
 ![Template browser](images/overlays-template-browser.png)
-<!-- shot: overlays-template-browser.png | /overlays | click + New Overlay; show the picker with all eight tabs including Charity and Avatar, and the Tour button -->
+<!-- shot: overlays-template-browser.png | /overlays | nine overlays made first (so the guide does not start), then + New Overlay clicked; Starter tab selected -->
 
 The template browser has eight tabs:
 
