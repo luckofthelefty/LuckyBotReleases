@@ -59,6 +59,15 @@ To track a count toward a target with a progress bar, open **More > Advanced wid
 
 Progress bar layers bind to a goal through the Counter dropdown in their properties, and fill as the count approaches the target. The same dropdown offers your Twitch goals and a charity campaign.
 
+A bar's look is set on its **Content** tab:
+
+- **Fill** and **Track** colors, and **Fade the fill into a second color** for a gradient.
+- **Fills**: left to right, right to left, bottom to top, or top to bottom. For an upright bar, make the layer tall and narrow and choose one of the last two.
+- **Corner radius** and a **Border** with its own color.
+- **Show a label on the bar**: what it shows (count and target, percent, count only, or what is left), text before it, its font, size, side (left, center, right), and color.
+
+To put a picture or any other layer on the tip of a bar, select that layer, open its **Layout** tab and choose the bar under **Ride a progress bar**. The layer sits on the end of the bar's fill and moves as the bar fills. Where you place it along the bar does not matter; **Offset** nudges it forward or back. (**Attach to** is for following a layer that moves; a bar stays where it is while its fill grows.)
+
 ---
 
 ## Twitch goals and charity
