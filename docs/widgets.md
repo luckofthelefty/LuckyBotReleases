@@ -61,10 +61,14 @@ Progress bar layers bind to a goal through the Counter dropdown in their propert
 
 A bar's look is set on its **Content** tab:
 
-- **Fill** and **Track** colors, and **Fade the fill into a second color** for a gradient.
-- **Fills**: left to right, right to left, bottom to top, or top to bottom. For an upright bar, make the layer tall and narrow and choose one of the last two.
-- **Corner radius** and a **Border** with its own color.
-- **Show a label on the bar**: what it shows (count and target, percent, count only, or what is left), text before it, its font, size, side (left, center, right), and color.
+- **Fill**: its color, **Fade the fill into a second color** for a gradient (along the bar or across it), **Change color as it fills** (one color under a third, another under two thirds, the Fill color from there), **A different color when the bar is full**, and **Gloss** for a soft highlight.
+- **Fills**: left to right, right to left, bottom to top, or top to bottom. For an upright bar, make the layer tall and narrow and choose one of the last two. The end of the fill can be rounded or square, and a gap can be left between the fill and the bar's edge.
+- **Pattern**: plain, stripes (their size, strength, color, and slant), or blocks (their size and the gap between them).
+- **Animation**: moving stripes, a shine that sweeps along the fill, or a pulse, each slow, normal, or fast.
+- **Track and border**: the track color (or a fade between two), the corner radius, a border with its own color, and evenly spaced marks across the bar.
+- **Show a label on the bar**: what it shows (count and target, percent, count only, or what is left), text before and after it, its font, size, side (left, center, right), color, bold or not, and a dark edge so it reads over any color.
+
+When a count changes, the bar grows to its new length instead of jumping.
 
 To put a picture or any other layer on the tip of a bar, select that layer, open its **Layout** tab and choose the bar under **Ride a progress bar**. The layer sits on the end of the bar's fill and moves as the bar fills. Where you place it along the bar does not matter; **Offset** nudges it forward or back. (**Attach to** is for following a layer that moves; a bar stays where it is while its fill grows.)
 
