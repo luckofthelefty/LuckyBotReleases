@@ -137,6 +137,18 @@ The right panel is one row of five tabs. **Content**, **Layout**, **Animation**,
 
 Selecting a layer returns to the layer tab you used last. Clicking empty canvas, or a chip on the When / Only if / Do line, shows the Alert tab. What you typed in one tab is still there after a look at another.
 
+### Number fields
+
+Any number in the right panel can be changed by dragging it, as well as by typing. Press on the field and move the pointer left or right: the number goes down or up, and the canvas follows as you drag.
+
+- One step of the field for each pixel you move. A field that counts in whole pixels moves by 1, and one that counts in tenths moves by 0.1.
+- Hold Shift for fine control: one step for every 10 pixels.
+- Hold Ctrl to go ten steps at a time.
+- Press Esc before letting go to put the number back.
+- A field stops at its lowest and highest value.
+
+A click without moving starts typing as before, with the number selected so the next key replaces it. A field you are already typing in does not drag, so you can still select part of its text with the mouse. A whole drag is one step for Ctrl+Z.
+
 ### Layout
 
 - Position (X, Y), size, and z-order. Tick **Keep proportions** under Width and Height to make them change together, here and when a corner is dragged.
