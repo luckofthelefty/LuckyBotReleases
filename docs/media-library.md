@@ -15,6 +15,39 @@ A file you pick in the LuckyBot app is not copied. LuckyBot uses it from where i
 
 An overlay pulls every alert sound and video it uses into the browser cache when it loads, so the first alert of the stream starts its sound as fast as the tenth.
 
+### Adding a whole folder
+
+**Add folder** adds every picture, video, and sound in a folder at once, and files them together as a [group](#groups) named after the folder.
+
+1. Click **Add folder**.
+2. Choose the folder.
+
+LuckyBot looks through that folder and the folders inside it. A line on the page then says how many files were added.
+
+- Nothing is copied. As with **Add Files**, each file is used from where it is, so keep the folder there.
+- A file that is already in the library is not added a second time. It joins the group if it was not in one.
+- Files that are not pictures, videos, or sounds are skipped.
+- A folder is added 2,000 files at a time. A whole drive cannot be added; choose a folder on it.
+
+Adding the same folder again later picks up only the files that are new.
+
+This is in the LuckyBot app only, not in a dashboard opened in a web browser.
+
+---
+
+## Groups
+
+A group keeps files together on the Media page, for example every picture of one alert set. Once any file is in a group, the page shows one section per group, A to Z, followed by **Not in a group**.
+
+- Click a section's heading to fold it away or open it. What is folded is remembered per PC.
+- **Select all** on a heading ticks every file in that section.
+- **Rename** gives the group a new name.
+- **Ungroup** takes every file out of the group. Press it a second time to confirm. The files stay in the library.
+
+To put files in a group, tick them and use **Move to a group** in the selection bar: pick a group you have, **New group** to name a new one, or **Take out of its group**.
+
+A group lasts as long as a file is in it. Groups are only for finding files on this page: nothing in your alerts or overlays changes when a file is moved between groups, and the **Library** picker in the editors does not show groups.
+
 ---
 
 ## Browsing the library

@@ -253,6 +253,7 @@ To get started:
   - **Basic, for a slower PC** is the earlier engine, with a 40 MB model and no punctuation. If your PC runs the accurate engine too slowly to keep up with speech, the page says so and suggests switching to Basic.
 - **Background noise** (accurate engine only): what happens to the sounds between your words. See below.
 - **Start captions automatically when LuckyBot opens**.
+- **Pause while muted in OBS**: stops captions listening while your microphone is muted. See below.
 - A preview box shows each line as it is heard.
 
 Captions keep running when you switch pages, minimize LuckyBot, or put other windows in front of it.
@@ -271,6 +272,22 @@ The choice is remembered per PC. A desk or microphone stand that rings at the pi
 Sentences also no longer start with a stray "Yeah" or "Okay". The first guess at a sentence waits a moment until the next words back it up, so the first words of a sentence show about half a second later than they used to.
 
 Feed it just your voice, without game audio mixed in, for the most accurate captions. To caption a game or another person's audio, pick a virtual audio cable as the input.
+
+#### Pausing while your microphone is muted
+
+Captions listen to the microphone itself, so muting it in OBS or on a mixer does not stop them by itself. There are two ways to have captions stop when you mute.
+
+**Muted in OBS.** Under **Pause while muted in OBS**, choose your microphone as OBS names it. While that source is muted in OBS, captions stop listening and the status reads "Paused, the microphone is muted in OBS". They start again when you unmute. This needs LuckyBot connected to OBS on the OBS page; while OBS is not connected, captions are not paused. The choice is remembered per PC, and **Off** switches it off.
+
+**Muted on a mixer or on the microphone.** A mute button on a mixer such as a GoXLR, or on the microphone, is one OBS never sees. For that, make a command with a hotkey:
+
+1. On the Chatbot page, make a command and set **When** to **Hotkey**, with a key combination of your choice.
+2. Add a **LuckyBot controls** step, set to **Captions** and **Flip** (or one command for **Switch off** and another for **Switch on**).
+3. Press the hotkey when you mute, and again when you unmute.
+
+See [Hotkeys](commands.md#hotkeys) and the [LuckyBot controls step](commands.md#luckybot-controls-step). The LuckyBot window has to be open, since captions run in it.
+
+**Stop** always stops captions, paused or not.
 
 The speech model is Phonon-2 by Fermion Research (CC BY 4.0), built on NVIDIA Parakeet TDT.
 

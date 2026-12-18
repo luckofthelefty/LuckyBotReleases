@@ -339,8 +339,9 @@ Switches one of LuckyBot's own things on or off from a command. Pick what to do 
 - **Command**
 - **Timer**
 - **Channel point reward** - only rewards made in LuckyBot can be switched. Rewards made on Twitch are shown greyed out.
+- **Captions** - starts or stops closed captions. There is nothing to pick. On a hotkey command this is a mute button for captions; see "Pausing while your microphone is muted" under [Closed Captions](stream-tools.md#closed-captions). The LuckyBot window has to be open.
 
-Each is chosen from a list of what you have. **Type a name** in the list is for a name that comes from a value, such as `$(1)`.
+Each of the others is chosen from a list of what you have. **Type a name** in the list is for a name that comes from a value, such as `$(1)`.
 
 When an overlay or an alert is switched, the overlay's page in OBS loads again to take the change, once the alert it is playing is over.
 
