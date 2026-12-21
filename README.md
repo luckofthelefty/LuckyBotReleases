@@ -157,6 +157,7 @@ Download the latest installer from the [Releases](https://github.com/luckofthele
 - [Activity Feed](docs/activity-feed.md)
 - [Alert Queues](docs/queues.md)
 - [Media Library](docs/media-library.md)
+- [Stream Deck](docs/stream-deck.md)
 - [Settings](docs/settings.md)
 
 ---

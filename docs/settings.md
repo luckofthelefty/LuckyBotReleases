@@ -82,6 +82,12 @@ If a music overlay already has Spotify credentials saved, **Copy from my music o
 
 Once connected, **Test** reports what is playing, and **Disconnect** removes the connection.
 
+### Stream Deck
+
+Installs LuckyBot's plugin into the Elgato Stream Deck software on this PC, for keys that run commands, switch things on and off, show live values and do things on Twitch, and for the dials and touch strip of a Stream Deck +. Press **Install the plugin**, then quit the Stream Deck software from the system tray and start it again. Windows only.
+
+The whole of it is on the [Stream Deck](stream-deck.md) page.
+
 ### LuckyBot Cloud
 
 Optional. [LuckyBot Cloud](https://cloud.luckybot.app) has free and paid accounts.
