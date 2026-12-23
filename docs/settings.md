@@ -82,6 +82,12 @@ If a music overlay already has Spotify credentials saved, **Copy from my music o
 
 Once connected, **Test** reports what is playing, and **Disconnect** removes the connection.
 
+### Stream Bingo
+
+Connects LuckyBot to your Stream Bingo game (the Stream Bounty extension), so a command, an event or a Stream Deck key can call a square and the game's own events can set off alerts and commands. Paste your list of event links from Stream Bingo's Bot Integration page, give the list a name, and press **Save**. Paste one list for each kind of bingo game you run.
+
+The whole of it is on the [Stream Bingo](stream-bingo.md) page.
+
 ### Stream Deck
 
 Installs LuckyBot's plugin into the Elgato Stream Deck software on this PC, for keys that run commands, switch things on and off, show live values and do things on Twitch, and for the dials and touch strip of a Stream Deck +. Press **Install the plugin**, then quit the Stream Deck software from the system tray and start it again. Windows only.

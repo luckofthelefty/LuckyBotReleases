@@ -158,6 +158,7 @@ Download the latest installer from the [Releases](https://github.com/luckofthele
 - [Alert Queues](docs/queues.md)
 - [Media Library](docs/media-library.md)
 - [Stream Deck](docs/stream-deck.md)
+- [Stream Bingo](docs/stream-bingo.md)
 - [Settings](docs/settings.md)
 
 ---
