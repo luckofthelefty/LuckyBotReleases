@@ -1,6 +1,6 @@
 # Settings
 
-The Settings page has four tabs: **Connections**, **Audio**, **Appearance**, and **System**. System only appears in the desktop app. LuckyBot remembers the tab you were on.
+The Settings page has five tabs: **Connections**, **Audio**, **Appearance**, **Accessibility**, and **System**. System only appears in the desktop app. LuckyBot remembers the tab you were on.
 
 ![Settings, Connections tab](images/settings.png)
 <!-- shot: settings.png | /settings | Connections tab with the Streamer.bot card chosen; LuckyBot Cloud reads Connected because a stand-in answered for the cloud -->
@@ -208,6 +208,44 @@ Click a theme to change the dashboard color theme: Ember (default), Violet, Ocea
 
 ![Appearance themes](images/settings-appearance.png)
 <!-- shot: settings-appearance.png | /settings | Appearance tab, Ember chosen -->
+
+For high contrast colors, see [Accessibility](#accessibility).
+
+---
+
+## Accessibility
+
+Options that make LuckyBot easier to read and use. A change applies right away, in every LuckyBot window that is open.
+
+![The Accessibility tab](images/settings-accessibility.png)
+
+### High contrast colors
+
+A black background with white text and borders that are easy to see. Pick **Yellow**, **Blue**, or **White** as the main color. **Off** goes back to the theme you had before.
+
+![High contrast yellow with the OpenDyslexic font](images/settings-accessibility-contrast.png)
+
+### Font
+
+The font is used across the whole app, including Chat and the Activity feed.
+
+- **Standard** is the font LuckyBot normally uses.
+- **OpenDyslexic** has letters that are heavier at the bottom, made for readers with dyslexia. It is wider than the others, so the sidebar gets wider with it.
+- **Atkinson Hyperlegible** has letters that are hard to mix up, made for low vision.
+- **Lexend** has wide, evenly spaced letters.
+
+### Reading and movement
+
+- **More space between letters and lines** spreads text out a little. It works with any font.
+- **Orange and blue instead of red and green** changes the colors that say good or bad, such as errors and connection lights.
+- **Thick outline on the selected control** shows where you are when you move around with the Tab key.
+- **Less movement** turns off animations in the app. Your alerts still move, in the editor and in OBS.
+
+### What these options do not change
+
+- Your overlays, alerts, and chat overlay look the same to viewers. To change an overlay's font or colors, edit the overlay.
+- The options are kept on each PC, so set them again on a second one.
+- LuckyBot docks inside OBS do not pick them up.
 
 ---
 

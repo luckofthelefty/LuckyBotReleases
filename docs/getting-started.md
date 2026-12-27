@@ -131,7 +131,7 @@ The sidebar folds two ways, and both are remembered on this PC:
 - **To an icon rail**: the double arrow next to the LuckyBot name folds the whole sidebar down to a narrow strip of icons. Hover an icon to see the page's name. Click the arrow again to bring the names back.
 - **By section**: click the **Create**, **Live**, or **Engage** heading to fold that section away, and click it again to open it. The page you are on is never folded away. The icon rail always shows every page.
 
-The dashboard's colors follow the theme you pick under **Settings > Appearance**, on every page.
+The dashboard's colors follow the theme you pick under **Settings > Appearance**, on every page. High contrast colors, easier to read fonts, and other reading options are under [Settings > Accessibility](settings.md#accessibility).
 
 ### Guided tours
 
@@ -252,4 +252,4 @@ Some features added in later versions need a Twitch permission that an older sig
 - [Activity Feed](activity-feed.md): view and replay stream events
 - [Alert Queues](queues.md): control how alerts are ordered and timed
 - [Media Library](media-library.md): your images, video, and audio
-- [Settings](settings.md): connections, audio, appearance, and system options
+- [Settings](settings.md): connections, audio, appearance, accessibility, and system options
