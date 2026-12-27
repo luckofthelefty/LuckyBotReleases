@@ -365,6 +365,7 @@ Captions are saved as one transcript per stream. Transcripts stay on your PC.
 <!-- shot: captions-transcripts.png | /captions | Transcripts tab; the transcript list answered with two made-up streams -->
 
 - **Save a transcript while captions are running** turns saving on or off. A transcript starts with your first finished line.
+- **End the transcript when OBS stops streaming or recording** (on by default) finishes the transcript when you stop your stream or your recording in OBS. If you stream and record at once, it ends when the last of the two stops. It needs LuckyBot connected to OBS. **Stop captions then too** also switches captions off at that moment; with it off, your next line starts a new transcript.
 - Each transcript has subs, raids, cheers, tips, redeems, game and title changes, stream markers, clips, and chat activity on the same timeline as your words. **Show stream events** hides or shows them.
 - **Search every transcript** finds a word or phrase across all of them.
 - The name follows your stream title. Rename it to keep your own; clear the name to follow the stream title again.
