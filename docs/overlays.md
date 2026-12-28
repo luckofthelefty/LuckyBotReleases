@@ -14,6 +14,8 @@ Go to **Overlays** in the sidebar and click **+ New Overlay**. The New Overlay p
 ![Template browser](images/overlays-template-browser.png)
 <!-- shot: overlays-template-browser.png | /overlays | nine overlays made first (so the guide does not start), then + New Overlay clicked; Starter tab selected -->
 
+**Horizontal** or **Vertical** at the top of the picker sets the shape of what you make: 1920 by 1080 for a normal stream, or 1080 by 1920 for a vertical one. The same choice is above the preview in the setup windows. See [Vertical overlays](#vertical-overlays).
+
 - **Starter**: ready-made drop-ins. Stream Alerts is a full alert set (follow, sub, resub, gift sub, gift bomb, bits, raid). See [The Stream Alerts starter](#the-stream-alerts-starter).
 - **Basic**: event-driven alerts built in the drag-and-drop visual editor.
 - **Static**: an always-on canvas for persistent graphics.
@@ -122,7 +124,7 @@ When a new overlay is made, LuckyBot opens its page with the Add to OBS window, 
 2. Click **Add to OBS** and pick the scene. The one on air is chosen for you.
 3. Click **Add to OBS** in the window. It says where the overlay went, and **Add to another scene** puts it in a second one.
 
-An overlay in several scenes is one source shared by all of them, so an alert is not heard twice. If a scene has the overlay already, nothing is changed. An overlay made for the whole screen is fitted to your OBS canvas. A small one, such as a goal bar, starts in the middle for you to drag into place.
+An overlay in several scenes is one source shared by all of them, so an alert is not heard twice. If a scene has the overlay already, nothing is changed, except that a source that never loaded, because OBS was opened before LuckyBot, is reloaded. An overlay made for the whole screen is fitted to your OBS canvas. A small one, such as a goal bar, starts in the middle for you to drag into place.
 
 ### The first time
 
@@ -135,11 +137,47 @@ LuckyBot reaches OBS through OBS's own WebSocket server, which is off until you 
 2. Press **Show Connect Info**, copy the **Server Password**, and paste it into the window in LuckyBot.
 3. Click **Connect to OBS**. This also sets up the OBS connection the rest of LuckyBot uses. See [Settings](settings.md#obs-studio).
 
+### Vertical canvases
+
+If a plugin such as Aitum Vertical has added a vertical canvas to OBS, its scenes are in the list too, under the canvas's name. For a vertical overlay, one of those scenes is chosen for you.
+
+![Add to OBS with a scene of a vertical canvas chosen](images/add-to-obs-vertical.png)
+<!-- shot: add-to-obs-vertical.png | /overlays/<id> | Add to OBS on "Stream Alerts (vertical)"; made-up scenes of OBS and of an Aitum Vertical canvas answered for GET /api/obs/overlay/:id -->
+
+### Streamlabs Desktop
+
+**Add to OBS** works with Streamlabs Desktop as well, with nothing to set up. Open it on the same PC as LuckyBot, with OBS closed, and its scenes are listed. When both are open, LuckyBot uses OBS.
+
+LuckyBot cannot reach Streamlabs Desktop while it runs as administrator. Its Dual Output is not covered, so for a second canvas there, add the overlay by hand.
+
 ### Adding it by hand
 
-For Streamlabs Desktop and other programs, or if you prefer to do it yourself, open **Add it by hand** in the same window. It has the address to copy and the width and height to set. In OBS, press **+** under Sources, pick **Browser**, paste the address, and type in the size.
+For other programs, or if you prefer to do it yourself, open **Add it by hand** in the same window. It has the address to copy and the width and height to set. In OBS or Streamlabs Desktop, press **+** under Sources, pick the browser source, paste the address, and type in the size.
 
 Leave "Shutdown source when not visible" off for alert overlays, so the page keeps its connection to LuckyBot between scenes.
+
+---
+
+## Vertical overlays
+
+A vertical overlay is 1080 wide and 1920 high, for a vertical stream or for clips. To start a new one, pick **Vertical** at the top of the New Overlay window.
+
+### Making a vertical copy
+
+To use a wide overlay you already have, open the three dots on its card and click **Make a vertical copy**. You get a second overlay with the same alerts, and its layers rearranged to fit the tall canvas. Layers that belong together stay together, and land in about the same part of the screen as before.
+
+![A vertical copy of Stream Alerts, testing its raid alert](images/overlays-vertical.png)
+<!-- shot: overlays-vertical.png | /overlays/<id> | Make a vertical copy of the Stream Alerts starter, then the play button on Raid; no page of it open -->
+
+- The copy starts silent, because it usually runs beside the original. Its sounds are at volume 0, text-to-speech and chat messages are off, and it is in no queue. Turn them on in the copy if you use it by itself.
+- It is an overlay of its own, with its own address. Changes to one do not reach the other.
+- For an advanced overlay, only the canvas size changes. Its layout comes from its code, and its sounds stay on.
+
+Look through the copy before you go live. Something drawn for the full width, such as a long bar, may need moving by hand.
+
+### A vertical canvas in OBS
+
+OBS has no vertical canvas of its own. A plugin such as Aitum Vertical adds one, and **Add to OBS** then lists its scenes. See [Vertical canvases](#vertical-canvases).
 
 ---
 
@@ -204,6 +242,7 @@ Under the three dots:
 - **Share with a link**. See [Sharing with a link](#sharing-with-a-link).
 - **Export to a file**. See [Exporting](#exporting).
 - **Duplicate** the overlay. You get a second overlay with the same alerts and settings and its own URL for OBS, in the same group as the first.
+- **Make a vertical copy**, on a wide overlay. See [Vertical overlays](#vertical-overlays).
 - **Delete** the overlay. A pop-up names the overlay and asks "Are you sure you want to delete it?". It also warns that the overlay's alerts and settings go with it and that any OBS source using its link stops working. After you confirm, **Undo** in the notification brings the overlay back for about eight seconds.
 
 The overlay's page has its alert list. See [Alerts and Variants](alerts-and-variants.md).
@@ -332,4 +371,4 @@ If a page ever runs script from outside the policy, a **Security notice** badge 
 
 When the same overlay URL is open in more than one place at once, LuckyBot shows an **Overlay open twice** banner on the Overlays page, and the overlay's card shows a **2 sources connected** badge. **Dismiss** hides the banner for those overlays; it comes back only if a different overlay is opened twice. Each alert still plays only once in the queue, but every copy plays its sound, so two unmuted copies are heard twice.
 
-A second copy on purpose, such as one on an Aitum Vertical canvas, is fine: tick **Control audio via OBS** on that copy and mute it in the OBS mixer. If the copy is a leftover (often in another scene after re-creating a source), delete it. The badge clears within a few seconds of the extra page closing.
+A second copy on purpose, such as one on an Aitum Vertical canvas, is fine: tick **Control audio via OBS** on that copy and mute it in the OBS mixer. For a layout made for the tall canvas, use a vertical copy instead, which starts silent. See [Vertical overlays](#vertical-overlays). If the copy is a leftover (often in another scene after re-creating a source), delete it. The badge clears within a few seconds of the extra page closing.

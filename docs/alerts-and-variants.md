@@ -11,7 +11,7 @@ An alert is a canvas animation that plays when a specific event fires. Each over
 
 Clicking an overlay card opens this page: a preview of every alert's layers on the left, and the alert list on the right. Static overlays list canvases here instead, and widget overlays list widget canvases. The header has **Add to OBS** (see [Overlays](overlays.md#add-to-obs)), **Copy Overlay URL**, and a **Tour** button that walks through the page and ends on adding the overlay to OBS.
 
-Each alert row reads like the rest of the app. **When** lists the events that set it off. **Do** says what it does: how long it shows (or "Show until the sound ends"), the sound it plays, "Read aloud" when text-to-speech is on, and the chat message it posts.
+Each alert row reads like the rest of the app. **When** lists the events that set it off. **Do** says what it does: how long it shows (or "Show until the sound ends"), the sound it plays, "Read aloud" when text-to-speech is on, and the chat message it posts. The play button at the end of the row tests it. See [Testing](#testing).
 
 ### Creating an alert
 
@@ -160,6 +160,26 @@ When several alerts in one overlay are set to the same event, the alerts that ha
 
 ## Testing
 
+### From the alert list
+
+Every alert and variant of a basic overlay has a play button at the end of its row. It plays exactly that one, in the preview on the page and in OBS.
+
+![Testing the raid alert from the list](images/alerts-test.png)
+<!-- shot: alerts-test.png | /overlays/<id> | the alerts-list.png setup with the overlay open in a second tab; the play button on Raid pressed -->
+
+- The example values fit what you test: a variant for 20 or more gift subs is shown with 20.
+- An alert set to **Only play when a variant matches** plays its first variant that is switched on.
+- The sound plays in LuckyBot and in OBS. Text-to-speech is heard from OBS only.
+
+A message says where it played. "Played here only" comes with the reason:
+
+- **The overlay is not open in OBS.** Use **Add to OBS**, or switch to a scene that has it.
+- **The alert or variant is switched off.** You can still see it here.
+- **The queue is paused.**
+- **The page in OBS had not loaded.** LuckyBot has just reloaded it, so press the button again.
+
+### From the editor
+
 The editor's **Test** button plays the alert with sample data in the preview. Its arrow menu offers:
 
 - **Test as**: on an alert that plays on several events (Sub, ReSub, Gift Sub), which of them the test plays as. The preview, the overlay in OBS, and the commands all use the event you pick.
@@ -167,7 +187,9 @@ The editor's **Test** button plays the alert with sample data in the preview. It
 - **Also fire on live overlays**, which sends the test to every connected browser source including OBS. LuckyBot then says whether the test reached an open page of the overlay, or that the overlay is not open in OBS.
 - **Also run commands for this event**, which also runs every chatbot command set to run on the same event, such as a confetti command on new subs. Chat messages from those commands are sent for real. Points and counters are not changed.
 
-While a queue is paused, Test asks you to unpause it first.
+While a queue is paused, this Test asks you to unpause it first.
+
+### With real events
 
 A real event that arrives while the editor is open plays in the editor only when it would play what you have open. With a variant open, an event that matches a different variant does not play there.
 

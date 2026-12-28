@@ -74,7 +74,7 @@ A Hotkey command has a name for your lists and nothing to type in chat. It can a
 
 Under Only if, **Only while OBS is on these scenes** limits a command to the scenes you pick. With none picked, the command answers on every scene. With scenes picked, it answers only while OBS shows one of them, and not at all while OBS is closed. Two commands can then take turns by scene, for example one for each game you play.
 
-The scenes are picked from a list when OBS is connected; otherwise type a scene name and press Enter. This needs the OBS connection set up on the OBS page.
+The scenes are picked from a list when OBS is connected; otherwise type a scene name and press Enter. This needs the OBS connection under **Settings > Connections**, or Streamlabs Desktop open on this PC, which needs no setup.
 
 The scene OBS is showing is also a value, `$(obsscene)`, with `$(obsstreaming)` and `$(obsrecording)` beside it, for messages and for Condition and Branch steps. See [Variables](#variables).
 
@@ -254,7 +254,7 @@ These steps are the same in the Blueprint and in Several steps. Each step's own 
 | **Stop sounds** | Stops whatever is playing and clears the queue on a Sound Alerts overlay. |
 | **Home Assistant** | Turns a device on or off, toggles it, runs a scene or script, presses a button, or calls a service (advanced). See [Home Assistant step](#home-assistant-step). |
 | **Lumia Stream** | Triggers a Lumia command, sets a light color (a hex value, a color name, or `$(userInput)` such as "red 40"), fires a Lumia alert, or returns Lumia to its default state. A color can play once, hold as a state for N minutes, or run as a temporary cycle. Requires Lumia Stream under Settings > Connections. |
-| **OBS control** | Shows/hides a source, switches a scene, turns a filter on or off, or mutes an input. A shown source can automatically revert after a chosen number of seconds. |
+| **OBS control** | Shows/hides a source, switches a scene, turns a filter on or off, or mutes an input. A shown source can automatically revert after a chosen number of seconds. Works with Streamlabs Desktop too, except for filters. |
 | **Press key** | Sends a keystroke to the focused window: press, hold for a moment, key down, key up, toggle, or block a key temporarily. Made for hotkey-only apps such as a ReShade toggle; the app must be focused. |
 | **Spotify** | Play, pause, skip to the next or previous track, queue a fixed track by link, or turn `$(args)` into a song request. A song request sets `$(track)`, `$(artist)`, and `$(trackUri)` on success for later steps. A song added here shows on the Song Requests tab. On a channel point reward, what the viewer wrote on the reward is the song. This step does not apply the song request limits (songs per viewer, repeats, wait time); for those, use a Run command step with your song request word. Requires Spotify Premium connected under Settings > Connections, with Spotify playing on a device. |
 | **Change counter** | Adds, subtracts, or sets a counter's value. |

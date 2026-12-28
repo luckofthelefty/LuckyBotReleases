@@ -42,6 +42,10 @@ A whole address pasted into Server IP is split into its two parts for you, and a
 
 The status line shows Disconnected, Connecting, or Connected. If OBS cannot be reached, the line names the address that was tried and asks whether OBS is open with Enable WebSocket server ticked. A wrong password reads "OBS refused the password. Copy Server Password again from Show Connect Info in OBS." Once connected, LuckyBot also watches its own browser sources in OBS: if one stops talking to the app for 30 seconds, LuckyBot asks OBS to refresh it, which recovers a crashed overlay page without you touching OBS.
 
+If OBS was open before LuckyBot, its overlay sources had nothing to load and stay blank. LuckyBot reloads them when it starts, in every scene. A source set to shut down when it is not visible loads by itself when you switch to its scene.
+
+**Streamlabs Desktop** needs no setup here. When OBS is not open and **Server IP** is this PC, LuckyBot uses Streamlabs Desktop for **Add to OBS**, for the OBS steps in commands, and for commands that only run on certain scenes. See [Overlays](overlays.md#streamlabs-desktop). The OBS page works with OBS only.
+
 ### Lumia Stream
 
 Control your Lumia Stream lights from command, timer, and walk on steps: trigger Lumia commands, set colors, hold a state for minutes, and queue temporary alert cycles. Advanced overlays can control the same lights through the same queue (see [Advanced Editor](advanced-editor.md)).

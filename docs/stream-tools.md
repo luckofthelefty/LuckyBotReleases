@@ -225,7 +225,9 @@ The same connection is used by other parts of the app:
 - Chatbot steps can switch scenes, toggle sources and filters, and mute inputs.
 - A command can be limited to the OBS scenes you pick, and OBS values can be used in its messages and conditions. See [Commands](commands.md).
 - The Ad Manager can start a break when OBS switches to a scene you name, and hold breaks while OBS is on a scene you name. See [Ad Manager](ad-manager.md).
-- LuckyBot can refresh one of its own browser sources automatically if the page stops responding.
+- LuckyBot can refresh one of its own browser sources automatically if the page stops responding, and reloads the ones that stayed blank because OBS was opened first.
+
+With Streamlabs Desktop in place of OBS, the chatbot steps, the scene limit on commands, and **Add to OBS** work. This page does not, and neither do filters. See [Overlays](overlays.md#streamlabs-desktop).
 
 ---
 

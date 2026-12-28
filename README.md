@@ -25,7 +25,8 @@ Optional: connect Streamer.bot over a local WebSocket, or add a LuckyBot Cloud t
 
 Overlays
 - Setup windows that ask a few questions and make the overlay for you: alerts, goals and counters, screens and logos, a character that reacts, a talking avatar
-- Add to OBS: puts an overlay into the scene you pick, at the right size
+- Add to OBS: puts an overlay into the scene you pick, at the right size, in OBS or Streamlabs Desktop
+- Vertical overlays: start one from any template, or make a vertical copy of an overlay you have
 - Drag-and-drop visual editor with layers, shapes, groups, motion paths, attachments, animations, keyframe timelines, and a properties panel
 - Reactive overlays: a character with a looping idle animation and a reaction per event
 - Avatar overlays (PNGTuber): a character whose mouth follows your voice, from a microphone or an OBS audio source, with a hop when you start talking and a blink of its own
@@ -42,6 +43,7 @@ Overlays
 - A Content Security Policy on every overlay page, with an in-app security notice if a page ever runs script it should not
 
 Alerts
+- A play button on every alert and variant that tests it on the page and in OBS
 - Multiple alerts per overlay, each bound to one or more event types
 - Weighted chance, variants with conditional logic, priority or random selection
 - Per-alert duration, queue behavior, chaining, and optional text-to-speech
@@ -170,6 +172,9 @@ Download the latest installer from the [Releases](https://github.com/luckofthele
 
 Recent highlights from the 0.6.4xx releases:
 
+- Vertical overlays, and a vertical copy of any wide overlay.
+- A play button on every alert and variant, to test it from the overlay's page.
+- Streamlabs Desktop works in place of OBS for adding overlays and for commands.
 - Setup windows for alerts and every other kind of overlay, and Add to OBS.
 - New overlay cards with a picture, and a simpler Stream Alerts starter.
 - Tips from Streamlabs straight into the app.
