@@ -9,7 +9,7 @@ The Settings page has five tabs: **Connections**, **Audio**, **Appearance**, **A
 
 ## Connections
 
-Connections opens on a grid of cards, one per service: Twitch, LuckyBot Cloud, Streamer.bot, OBS Studio, Lumia Stream, Home Assistant, Spotify, TikTok LIVE, TreatStream, and StreamElements. Each card shows its status (for example Connected, Set up, Free account, or Not set up) and chips for what connecting it adds. Click a card to open that service's settings below the grid.
+Connections opens on a grid of cards, one per service: Twitch, LuckyBot Cloud, Streamer.bot, OBS Studio, Lumia Stream, Home Assistant, Spotify, TikTok LIVE, TreatStream, StreamElements, Streamlabs, Stream Bingo, and Stream Deck. Each card shows its status (for example Connected, Set up, Free account, or Not set up) and chips for what connecting it adds. Click a card to open that service's settings below the grid.
 
 Only Twitch is required. LuckyBot talks to Twitch on its own with your login. The connection strip above every page shows the same statuses for Twitch, OBS, Cloud, and Streamer.bot, plus Home Assistant once it is set up. Click a light on the strip to come to this page.
 
@@ -25,7 +25,7 @@ Click **Save & Reconnect** after making changes. The Streamer.bot light on the c
 
 ### OBS Studio
 
-Connect to OBS WebSocket (v5) for the OBS page (scenes, sources, audio mixer, stream and record controls) and for automatic recovery of LuckyBot browser sources.
+Connect to OBS WebSocket (v5) for the OBS page (scenes, sources, audio mixer, stream and record controls) and for automatic recovery of LuckyBot browser sources. The **Add to OBS** button on your overlays uses the same connection, and can set it up for you. See [Overlays](overlays.md#add-to-obs).
 
 The three boxes are named the way OBS names them, so you can copy straight across.
 
@@ -116,6 +116,26 @@ Get your JWT token at streamelements.com/dashboard/account/channels (click Show 
 
 Once connected, a **Live events** checkbox appears. It is free and off by default. Switched on, tips, merch, and store redemptions from StreamElements come straight into the app, with no LuckyBot Cloud needed. They reach your alerts, the activity feed, chatbot triggers, thons, and tip goals. A status line under the checkbox says whether events are coming in. If StreamElements refuses the token, click **Disconnect** and paste a new JWT token. If the connection drops, LuckyBot tries again on its own, and **Reconnect** tries right away.
 
+### Streamlabs
+
+Tips and merch from Streamlabs come straight into the app. It is free, and needs neither LuckyBot Cloud nor Streamer.bot. They reach your alerts, the activity feed, chatbot triggers, thons, and tip goals.
+
+1. Click **Open API Settings on Streamlabs** and sign in there.
+2. Open **API Tokens** and copy **Your Socket API Token**.
+3. Paste it into **Socket API token** and click **Save**.
+
+![Streamlabs connection](images/settings-streamlabs.png)
+<!-- shot: settings-streamlabs.png | /settings | Connections, the Streamlabs card clicked, nothing saved -->
+
+The status line reads "Connected. Tips are coming in." once it works. If Streamlabs refuses the token, copy it again and save it here. If the connection drops, LuckyBot tries again on its own, and **Reconnect** tries right away.
+
+- **Bring in tips from Streamlabs** switches it off without removing the token. **Remove the token** deletes it.
+- The token is kept encrypted on this computer and only sent to Streamlabs.
+- To try it, send a test donation from your Streamlabs dashboard. It plays your alert and shows in the feed. It is not counted toward goals or thons.
+- If Streamer.bot sends the same tip as well, your alert plays once.
+
+Follows, subs, and Bits are left out of this connection, because LuckyBot already gets those from Twitch.
+
 ### TikTok LIVE
 
 See TikTok LIVE chat alongside your Twitch chat (tagged TT in the combined chat) and fire alerts and command triggers on TikTok gifts, follows, subscribes, likes, and shares. Watch only: LuckyBot cannot send TikTok chat or moderate. Events only arrive while the account is live.
@@ -139,13 +159,13 @@ Once connected: **Send a test treat** fires a treat through the same path a real
 
 LuckyBot uses your Twitch login for events, chat, and channel actions. Tokens refresh automatically every 15 minutes.
 
-This section shows the refresh token status and expiry. **Refresh Auth Token** forces a refresh and logs each step, which helps when diagnosing a login problem. If no refresh token is stored, sign out and back in.
+This section shows the refresh token status and expiry. **Refresh Auth Token** forces a refresh and logs each step, which helps when diagnosing a login problem. If Twitch no longer accepts the login, this section and the Twitch light above the page say so. **Sign out and in again** takes you to the sign-in page. Nothing you made is lost.
 
 #### When Twitch needs you to sign in again
 
 What LuckyBot may do on Twitch is fixed at the moment you sign in. When a new version adds a feature that needs a permission your sign-in does not have, that feature waits until you sign in again. Most pages that need it say so: "Twitch needs you to sign in again before this works", with a button to Settings. A few features only stay empty or partial until you do; they are listed below.
 
-To sign in again, click **Sign out** at the bottom of the sidebar (next to your name), then **Sign in with Twitch**. Refresh Auth Token does not add a permission; only a new sign-in does. The new permissions take effect without restarting the app.
+To sign in again, click **Sign out and in again** here, or **Sign out** at the bottom of the sidebar, then **Sign in with Twitch**. Refresh Auth Token does not add a permission; only a new sign-in does. The new permissions take effect without restarting the app.
 
 Features that needed a new sign-in when they were added:
 
@@ -225,6 +245,10 @@ A black background with white text and borders that are easy to see. Pick **Yell
 
 ![High contrast yellow with the OpenDyslexic font](images/settings-accessibility-contrast.png)
 
+### Text size
+
+Choose **Small**, **Medium**, **Large**, or **Extra large** for the text in the whole app. Medium is the normal size. The text size in Chat's own settings goes on top of this.
+
 ### Font
 
 The font is used across the whole app, including Chat and the Activity feed.
@@ -281,20 +305,49 @@ Only one copy of LuckyBot runs at a time. Clicking the LuckyBot icon again, open
 
 Once a day LuckyBot sends your Twitch name and ID number, the app version, your operating system, how many overlays, commands, and timers you have, and which features and integrations are turned on. It never sends your real name, location, email, or files, your chat, your viewers, your keys, or what your commands and overlays say. **Let the developer know I use LuckyBot** turns this off.
 
+**Viewers who asked not to be kept**: a viewer can ask that their chat is not kept. Type their Twitch name and click **Forget and keep nothing** to delete the chat history, moderation records, and note LuckyBot has for them on this PC and to keep none from then on. **Delete only** deletes what is there now. Points, watch time, and anything else the chatbot keeps stay as they are.
+
 ### Diagnostics Logs
 
 Export a ZIP of WebSocket and server logs for troubleshooting. Choose **Include logs from** (last 24 hours, 3 days, 7 days, or all available) and click **Export Logs ZIP**. The same bundle is attached automatically when you send a bug report from the sidebar.
 
 ### Backups
 
-LuckyBot takes a database snapshot before each update and can take them on a schedule.
+LuckyBot takes a database snapshot before each update and can take them on a schedule. A snapshot holds the database (overlays, commands, settings, points), not your media files, and works on this PC only. To take everything to another PC, make a full backup: see [Move to another PC](#move-to-another-pc).
 
 - **Automatic scheduled backups**: on by default. Pick **How often** (Daily, Weekly, Monthly, or Custom weekdays) and the time of day.
 - **Skip while I'm live (back up after the stream)**: on by default.
 - **Keep the last N backups**: 2 to 50, default 10.
-- **Back up now**: takes a snapshot immediately. The local server restarts briefly to do it.
+- **Back up now**: takes a snapshot immediately. The local server restarts briefly to do it, so LuckyBot asks first when you are live. It says whether the backup worked.
 
-Each backup lists the app version and time it was taken. **Restore** rolls back to that snapshot and restarts the app. If that version's installer is not in the backup folder, you can still choose **Restore database only**.
+Each backup lists the app version and time it was taken. **Restore** rolls back to that snapshot and restarts the app. What you had until then is put aside in the data folder, not deleted. If that version's installer is not in the backup folder, you can still choose **Restore database only**.
+
+### Move to another PC
+
+A full backup is one file with everything: overlays, alerts, commands, points, settings, your logins, and your media files, including the ones LuckyBot uses from where they sit on your PC.
+
+![Making a full backup](images/settings-full-backup.png)
+<!-- shot: settings-full-backup.png | /settings | System tab with a stand-in for the desktop app, Make a full backup clicked; the section only -->
+
+On the old PC:
+
+1. Click **Make a full backup**. It says about how large the file will be, and how many media files it could not find.
+2. Type a password twice, then click **Choose where to save it**. LuckyBot's server restarts for a moment, so do this while you are not live.
+3. Copy the file to the new PC, for example on a USB drive.
+
+The file holds your logins, so it is locked with your password. Nobody can open it without the password, and there is no way to get the password back.
+
+On the new PC:
+
+1. Install LuckyBot and open it.
+2. On the sign-in page, click **Moving from another PC?** and choose the file. On a PC where you are already signed in, use **Restore a full backup** under **Settings > System > Backups**.
+3. Type the password and click **Restore**. LuckyBot restarts with everything in place.
+
+Whatever that PC had before is put aside in the data folder, not deleted.
+
+Not in the file: your OBS scenes, downloaded voices, and the sign-in to Twitch's own pages. Your overlays keep their addresses, so an OBS scene collection you bring over yourself still finds them.
+
+Afterwards, use LuckyBot on one PC at a time. The other one may ask you to sign in to Twitch again.
 
 ### How LuckyBot looks after your data
 

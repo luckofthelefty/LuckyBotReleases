@@ -17,7 +17,7 @@ The **Widget** tab of the New Overlay browser has ready-made, fully styled goals
 - **Goal Stack (Subs + Bits)**: three stacked goal lines in one overlay
 - **Twitch Goal**: the goal you set up on Twitch (see [Twitch's own goals](#twitchs-own-goals) below)
 
-Pick one, name it, copy its address into OBS as a browser source, and it works. Open it in the editor to restyle anything, or build your own goal from any metric and period with **Advanced widget setup**. Targets and current counts can be edited on the Stats page. See [Widgets](widgets.md) for the full picture.
+Pick one, name it, click **Add to OBS**, and it works. Open it in the editor to restyle anything, or build your own goal from any metric and period with **Advanced widget setup**. Targets and current counts can be edited on the Stats page. See [Widgets](widgets.md) for the full picture.
 
 For a goal that also adds time or points to a subathon, see [Thons](thons.md).
 

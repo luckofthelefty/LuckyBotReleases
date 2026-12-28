@@ -51,7 +51,7 @@ The line at the top reads "Key saved" with the number of squares known, and the 
 
 Do the same again for the next set of squares: press its Copy All on Stream Bingo, paste, give it a different name, and save. The lists are kept side by side.
 
-<!-- shot: the Stream Bingo section with two saved lists (from Nick) -->
+<!-- shot: the Stream Bingo section with two saved lists -->
 
 ### Changing a list
 

@@ -11,7 +11,7 @@ The activity feed shows stream events from every connected source in real time. 
 
 Events arrive from up to three places:
 
-- **Twitch**: native events from your Twitch login. Always active, and enough by itself: with no Streamer.bot and no LuckyBot Cloud, the feed shows follows, subs, cheers, raids, and the rest straight from LuckyBot's own Twitch connection. TikTok LIVE and TreatStream events arrive here too when those connections are on, and StreamElements tips, merch, and store redemptions do when **Live events** is switched on under **Settings > Connections > StreamElements**.
+- **Twitch**: native events from your Twitch login. Always active, and enough by itself: with no Streamer.bot and no LuckyBot Cloud, the feed shows follows, subs, cheers, raids, and the rest straight from LuckyBot's own Twitch connection. TikTok LIVE and TreatStream events arrive here too when those connections are on, StreamElements tips, merch, and store redemptions do when **Live events** is switched on under **Settings > Connections > StreamElements**, and Streamlabs tips and merch do once you save your token under **Settings > Connections > Streamlabs**.
 - **Streamer.bot**: optional, over a local WebSocket. Adds YouTube events (including Super Chats, memberships, and YouTube Gifts), Kick events, and anything else your Streamer.bot connects to.
 - **LuckyBot Cloud**: optional, via a cloud token and a subscription. Relays services such as Ko-fi, Streamlabs, StreamElements, Fourthwall, and custom WebSocket feeds.
 

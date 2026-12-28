@@ -9,13 +9,15 @@ An alert is a canvas animation that plays when a specific event fires. Each over
 ![Alert list for an overlay](images/alerts-list.png)
 <!-- shot: alerts-list.png | /overlays/<id> | the Stream Alerts starter; a sound and a chat message added to New Follow, a chat message to Bits, and the Bits row opened to show its variant -->
 
-Clicking an overlay card opens this page: a preview of every alert's layers on the left, and the alert list on the right. Static overlays list canvases here instead, and widget overlays list widget canvases. The header has **Copy Overlay URL** for OBS and a **Tour** button that walks through the page and ends on adding the overlay to OBS.
+Clicking an overlay card opens this page: a preview of every alert's layers on the left, and the alert list on the right. Static overlays list canvases here instead, and widget overlays list widget canvases. The header has **Add to OBS** (see [Overlays](overlays.md#add-to-obs)), **Copy Overlay URL**, and a **Tour** button that walks through the page and ends on adding the overlay to OBS.
 
 Each alert row reads like the rest of the app. **When** lists the events that set it off. **Do** says what it does: how long it shows (or "Show until the sound ends"), the sound it plays, "Read aloud" when text-to-speech is on, and the chat message it posts.
 
 ### Creating an alert
 
-Click **+ New**, type a name, and press Enter. The alert editor opens.
+Click **+ New**. The New alert window asks what sets the alert off, what it shows, its sound, and how it moves, with a preview beside the questions. [Overlays](overlays.md#an-alert) goes through each step. **Create and open the editor** takes you on to the alert editor.
+
+To build one from nothing, click **Start from blank instead** in that window, type a name, and press Enter. The alert editor opens.
 
 The strip across the top of the editor sums up the alert as **When**, **Only if**, and **Do**: its events, any event conditions (or, for a variant, its condition), and what it shows, plays, reads aloud, and posts, plus how it joins the queue and which alert it chains to. Click a chip to open the setting that changes it.
 
@@ -35,7 +37,7 @@ Then build the alert on the canvas. See [Visual Editor](visual-editor.md). The e
 
 ### Choosing events
 
-Click **Choose events** in the Events tab to open the event picker. It has three tabs: **Native** (events LuckyBot gets itself from your Twitch login, plus TikTok and TreatStream when connected), **Streamer.bot**, and **Cloud** (locked until LuckyBot Cloud is connected). An alert can respond to any number of event types.
+Click **Choose events** in the Events tab to open the event picker. It has three tabs: **Native** (events LuckyBot gets itself from your Twitch login, plus Streamlabs, StreamElements, TikTok, and TreatStream when connected), **Streamer.bot**, and **Cloud** (locked until LuckyBot Cloud is connected). An alert can respond to any number of event types.
 
 YouTube Gifts bought with Jewels arrive through Streamer.bot as **YouTube > JewelsGifted**, with the gift's name, image, and Jewel count as variables.
 

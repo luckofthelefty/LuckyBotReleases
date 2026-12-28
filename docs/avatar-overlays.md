@@ -11,7 +11,9 @@ An avatar is also a [reactive overlay](reactive-overlays.md), so it can have an 
 
 ## Creating one
 
-Click **+ New Overlay**, open the **Avatar** tab, pick **Avatar**, name it, and click **Create**. Like a reactive overlay, it has a single canvas named **Canvas**; click it to open the editor.
+The quick way: click **+ New Overlay**, open the **Avatar** tab, and click **Set up a talking avatar step by step**. It takes your pictures, sets up your voice while you talk, and shows the result as you go. See [Overlays](overlays.md#a-talking-avatar).
+
+To build it in the editor, click **+ New Overlay**, open the **Avatar** tab, pick **Avatar**, name it, and click **Create**. Like a reactive overlay, it has a single canvas named **Canvas**; click it to open the editor.
 
 ---
 
@@ -109,7 +111,7 @@ The ANIMATION bar, reactions, rules, sound per reaction, and **Test reaction** w
 
 ## In OBS
 
-Click **Copy URL** in the editor (or on the overlay page) and add it as a browser source, like any other overlay.
+Click **Add to OBS** in the editor, on the overlay's page, or on its card, like any other overlay. See [Overlays](overlays.md#add-to-obs).
 
 An overlay inside OBS cannot open a microphone itself, so LuckyBot measures your voice and sends the level to it. Keep LuckyBot running while you stream.
 

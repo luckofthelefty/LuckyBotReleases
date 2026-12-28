@@ -14,7 +14,7 @@ It is made from the **Stream Credits** template, under the Advanced tab of the N
 ## Setting it up
 
 1. On the **Overlays** page, start a new overlay, open the **Advanced** tab and pick **Stream Credits**. Name it and create it.
-2. Copy the overlay's address and add it to your ending scene in OBS as a browser source, 1920 by 1080.
+2. Click **Add to OBS** and pick your ending scene.
 3. Open the overlay in the editor and set its look in the **Settings** panel under the preview (see the settings below).
 
 While this stream has no names yet, the editor's preview shows sample names, so there is something to style. To see sample names in OBS as well, switch on **Show sample names**, and turn it off before your stream.

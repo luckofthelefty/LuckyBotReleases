@@ -17,7 +17,7 @@ New to the editor? Click **Tour** in the top bar for a one-minute walk through i
 - **Zoom**: minus and plus buttons, click the percentage to type a value, **Fit** to fit the canvas to the window.
 - **Show Others / Hide Others**: toggles faint outlines of the other alerts in this overlay, for aligning elements across alerts.
 - **Streamer.bot status**: a dot showing the Streamer.bot connection (when configured).
-- **Copy URL** and **Open preview**: the overlay URL for OBS and a new-tab preview.
+- **Copy URL**, **Add to OBS**, and **Open preview**: the overlay's address, a window that puts it into one of your OBS scenes (see [Overlays](overlays.md#add-to-obs)), and a new-tab preview.
 - **Tour**: a guided walk through the editor.
 - **Wiki**: opens this page in your browser.
 - **Variant Setup**: only when editing a variant; opens the condition builder.

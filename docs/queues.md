@@ -23,7 +23,7 @@ Go to **Alert Queues** in the sidebar and click **+ New Queue**. Give it a name 
 
 ## Assigning overlays to a queue
 
-Queues are assigned per overlay. On the Overlays page, each basic or advanced overlay card has a queue dropdown. Widget, static, reactive, and avatar overlays have no picker on their card. The Alert Queues page still lists them under the first queue.
+Queues are assigned per overlay. On the Overlays page, each basic or advanced overlay card has a queue button. Widget, static, reactive, and avatar overlays have no picker on their card. The Alert Queues page still lists them under the first queue.
 
 If an overlay has no queue assigned, it plays its own alerts one at a time on its page, without waiting for any other overlay. Choose **No queue** in the dropdown to take an overlay out of its queue.
 

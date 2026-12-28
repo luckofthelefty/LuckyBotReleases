@@ -9,7 +9,7 @@ A widget is an always-on overlay that shows live numbers: goals, counters, total
 
 ## Ready-made widgets
 
-The fastest start is the **Widget** tab in the New Overlay browser. It has prebuilt, fully styled widgets:
+The fastest start is the **Widget** tab in the New Overlay browser. **Set up a goal or a counter step by step** at the top asks what to count, the target, and how it should look. See [Overlays](overlays.md#a-goal-or-a-counter). Below it are prebuilt, fully styled widgets:
 
 - **Twitch Goal**: a bar that follows whichever follower, subscriber, or Bits goal you are running on Twitch. See [Twitch goals and charity](#twitch-goals-and-charity).
 - **Follower Goal**: total followers toward a target.
@@ -19,7 +19,7 @@ The fastest start is the **Widget** tab in the New Overlay browser. It has prebu
 - **Simple Tracker**: one number, one label.
 - **Goal Stack (Subs + Bits)**: three stacked goal lines in one overlay.
 
-Pick one, name it, copy the URL into OBS, and it works. Open it in the editor to restyle anything.
+Pick one, name it, click **Add to OBS**, and it works. Open it in the editor to restyle anything.
 
 ---
 

@@ -9,7 +9,9 @@ A reactive overlay is an always-on canvas that reacts to events. An idle animati
 
 ## Creating one
 
-Click **+ New Overlay**, open the **Reactive** tab, pick **Reactive Overlay**, name it, and click **Create**. The overlay has a single canvas named **Canvas**; click it to open the editor.
+The quick way: click **+ New Overlay**, open the **Reactive** tab, and click **Set up a character step by step**. Give it a picture, tick the events it reacts to, and choose a move and a line of text for each. See [Overlays](overlays.md#a-character-that-reacts).
+
+To build it yourself, click **+ New Overlay**, open the **Reactive** tab, pick **Reactive Overlay**, name it, and click **Create**. The overlay has a single canvas named **Canvas**; click it to open the editor.
 
 Build the character from layers exactly as in the [Visual Editor](visual-editor.md): images, shapes, text, groups, and attachments all work. Paths and Follow path are especially useful here for movement. A [Visualizer](visual-editor.md#visualizer) layer can sit beside the character and move with your sound. **Tour** in the top bar walks through the editor.
 
@@ -92,4 +94,4 @@ Events arrive from the app's own Twitch connection first, with Streamer.bot as a
 
 ## In OBS
 
-Add the overlay URL as a browser source like any other overlay. Reactive overlays are always on, so they do not use alert queues.
+Click **Add to OBS**, as for any other overlay. See [Overlays](overlays.md#add-to-obs). Reactive overlays are always on, so they do not use alert queues.

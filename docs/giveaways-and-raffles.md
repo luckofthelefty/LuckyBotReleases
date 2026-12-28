@@ -105,8 +105,9 @@ See [Chat Bot](chat-bot.md) for currencies and the shop.
 Giveaways and raffles share one overlay. It stays invisible until one starts, and shows whichever is running: the prize, how to enter, the time left, names as people enter, and a spin through the names that lands on the winner.
 
 1. On the page, under **The overlay**, press **Make the overlay**.
-2. Press **Copy** beside its address.
-3. In OBS, add a browser source with that address, 1920 by 1080.
+2. Press **Add to OBS** beside its address and pick a scene. See [Overlays](overlays.md#add-to-obs).
+
+To add it by hand, press **Copy** and make a browser source in OBS with that address, 1920 by 1080.
 
 The overlay follows the page's settings within a second. No refresh is needed in OBS.
 

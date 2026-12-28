@@ -238,7 +238,7 @@ The page has five tabs: **Live captions**, **Overlay**, **Filters**, **Guests**,
 To get started:
 
 1. On **Live captions**, pick your microphone and press **Start captions**.
-2. On **Overlay**, press **Make the captions overlay**, choose how it looks, and copy its address into an OBS Browser Source.
+2. On **Overlay**, press **Make the captions overlay**, choose how it looks, and press **Add to OBS**.
 3. Talk. Your captions show in OBS, and a transcript of the stream is saved.
 
 ### Live captions
@@ -299,7 +299,7 @@ The captions overlay is set up on this tab. It does not need the New Overlay pic
 <!-- shot: captions-overlay.png | /captions | Overlay tab: Make the captions overlay pressed, then Show a sample; the address is the throwaway server's with its token masked -->
 
 1. Press **Make the captions overlay**.
-2. Under **Add it to OBS**, press **Copy** and paste the address into an OBS Browser Source, set to the width and height the tab shows.
+2. Under **Add it to OBS**, press **Add to OBS** and pick a scene. To do it by hand, press **Copy** and paste the address into an OBS Browser Source, set to the width and height the tab shows.
 3. Set the look beside the **Preview**. The preview is the overlay itself, scaled down. While captions are stopped it shows a sample line; **Show a sample** and **Sample with a guest** put one there at any time.
 
 The **Look** settings, in groups:

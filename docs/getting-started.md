@@ -24,6 +24,8 @@ Open LuckyBot. A local server starts on port 58315 and an embedded database init
 
 Click **Sign in with Twitch**. The app shows a code and a link. Open the link in your browser, enter the code, and approve the login. The dashboard opens on the Home page.
 
+Coming from another PC that has LuckyBot on it? Click **Moving from another PC?** on the sign-in page to bring everything over. See [Settings](settings.md#move-to-another-pc).
+
 On a new install, a **Thanks for installing LuckyBot** window comes up once. It names who to ask on Discord (luckofthelefty) and links to this wiki, the Terms of Service, and the Privacy Policy. Click **Get started** to close it, or **Open the Wiki**.
 
 After it comes the **Usage data** notice. It lists what LuckyBot's once-a-day check-in sends and what it never sends. Pick **Sounds good** or **No thanks**. You can change it later under **Settings > System > Privacy**.
@@ -87,7 +89,7 @@ A tile added in a later version of LuckyBot does not appear on your board by its
 
 ### The connection strip
 
-A strip above every page has one light per connection: Twitch, OBS, Cloud, and Streamer.bot, plus Home Assistant once you have set it up. Each light says whether that connection is working, for example "Signed in", "Connected", "Not set up", or "Off (optional)". Click one to open Settings.
+A strip above every page has one light per connection: Twitch, OBS, Cloud, and Streamer.bot, plus Home Assistant once you have set it up. Each light says whether that connection is working, for example "Signed in", "Sign in again", "Connected", "Not set up", or "Off (optional)". Click one to open Settings.
 
 ### The sidebar
 
@@ -131,7 +133,7 @@ The sidebar folds two ways, and both are remembered on this PC:
 - **To an icon rail**: the double arrow next to the LuckyBot name folds the whole sidebar down to a narrow strip of icons. Hover an icon to see the page's name. Click the arrow again to bring the names back.
 - **By section**: click the **Create**, **Live**, or **Engage** heading to fold that section away, and click it again to open it. The page you are on is never folded away. The icon rail always shows every page.
 
-The dashboard's colors follow the theme you pick under **Settings > Appearance**, on every page. High contrast colors, easier to read fonts, and other reading options are under [Settings > Accessibility](settings.md#accessibility).
+The dashboard's colors follow the theme you pick under **Settings > Appearance**, on every page. High contrast colors, larger text, easier to read fonts, and other reading options are under [Settings > Accessibility](settings.md#accessibility).
 
 ### Guided tours
 
@@ -154,7 +156,7 @@ Click **Overlays** in the sidebar, then **+ New Overlay**.
 
 The template browser has eight tabs:
 
-- **Starter**: ready-made drop-ins. Stream Alerts gives you a full alert set (follow, sub, resub, gift sub, gift bomb, bits, raid) in one click.
+- **Starter**: ready-made drop-ins. Stream Alerts gives you a full alert set (follow, sub, resub, gift sub, gift bomb, bits, raid) in one click. All seven look alike, so you only add your own pictures and sounds.
 - **Basic**: event-driven alerts built in the drag-and-drop visual editor.
 - **Static**: always-on graphics.
 - **Widget**: goals and live counters, including ready-made follower, sub, and bits goals that need no setup.
@@ -163,7 +165,14 @@ The template browser has eight tabs:
 - **Avatar**: a character that talks when you talk (a PNGTuber), driven by your microphone or an OBS audio source. See [Avatar Overlays](avatar-overlays.md).
 - **Advanced**: an HTML/CSS/JS code sandbox, with templates like Spotify Now Playing, Twitch Polls, and a subathon timer.
 
-Pick a template, give it a name, and click **Create**. The fastest path for a new setup is the Starter tab's Stream Alerts. If this is your first overlay, the picker's guide walks you through it (see [Guided tours](#guided-tours)).
+There are two easy ways to begin:
+
+- **Answer a few questions.** Click **Set up an alert step by step** at the top of the Starter tab. A window asks what sets the alert off, what it shows, its sound, and how it moves, with a preview beside it. The Static, Widget, Reactive, and Avatar tabs have a setup like it.
+- **Start with a full set.** Pick **Stream Alerts**, give it a name, and click **Create**. Every other template works the same way.
+
+![Setting up an alert step by step](images/setup-alert-when.png)
+
+[Overlays](overlays.md#setting-one-up-step-by-step) goes through every step. If this is your first overlay, the picker's guide walks you through it (see [Guided tours](#guided-tours)).
 
 Someone can also send you an overlay as a share link. See [Overlays](overlays.md) for installing one.
 
@@ -171,11 +180,17 @@ Someone can also send you an overlay as a share link. See [Overlays](overlays.md
 
 ## Step 2: Add the overlay to OBS
 
-On the overlay card, click **Copy URL**. In OBS:
+With OBS open, click **Add to OBS** on the overlay's card, pick a scene, and click **Add to OBS** in the window. LuckyBot makes the browser source for you, at the right size.
 
-1. Add a new **Browser Source**.
-2. Paste the copied URL into the URL field.
-3. Set the width and height to match the canvas size shown on the overlay card (usually 1920 x 1080).
+![Picking the scene in the Add to OBS window](images/add-to-obs.png)
+
+The first time, OBS's WebSocket server has to be switched on. The window shows the steps, and [Overlays](overlays.md#add-to-obs) has them too.
+
+To do it yourself instead:
+
+1. On the overlay's card, click the first round button to copy its address.
+2. In OBS, add a new **Browser Source** and paste the address into the URL field.
+3. Set the width and height to the size shown on the card (usually 1920 x 1080).
 
 Leave "Shutdown source when not visible" off for alert overlays, so the page keeps its connection to LuckyBot between scenes.
 
@@ -207,11 +222,15 @@ Once real events have come in, you can replay any of them from the [Activity Fee
 
 ## Step 5: Optional connections
 
-LuckyBot works fully on its own. **Settings > Connections** shows a card for every service with its status and what connecting it adds. Two connections add more event sources:
+LuckyBot works fully on its own. **Settings > Connections** shows a card for every service with its status and what connecting it adds. These add more event sources:
 
 ### Streamer.bot
 
 Connecting a local [Streamer.bot](https://streamer.bot) instance adds YouTube and Kick events and anything else your Streamer.bot connects to. In Streamer.bot, enable the WebSocket server (Servers/Clients > WebSocket Server, default `127.0.0.1:8080`), then set the URL in **Settings > Connections > Streamer.bot** and click **Save & Reconnect**.
+
+### Streamlabs and StreamElements
+
+Tips from both can come straight into the app, free, with nothing else running. Paste your token under **Settings > Connections** in the card for the one you use. For StreamElements, tick **Live events** as well. See [Settings](settings.md#streamlabs).
 
 ### LuckyBot Cloud
 
@@ -219,11 +238,11 @@ Connecting a local [Streamer.bot](https://streamer.bot) instance adds YouTube an
 
 When more than one source delivers the same Twitch event, LuckyBot fires exactly one alert. Twitch's own feed wins, then Streamer.bot, then Cloud.
 
-Other connections (OBS Studio, Lumia Stream, Home Assistant, Spotify, StreamElements, TikTok LIVE, TreatStream) are described in [Settings](settings.md).
+Other connections (OBS Studio, Lumia Stream, Home Assistant, Spotify, TikTok LIVE, TreatStream, Stream Bingo, Stream Deck) are described in [Settings](settings.md).
 
 ### Signing in to Twitch again
 
-Some features added in later versions need a Twitch permission that an older sign-in does not have. The page then says Twitch needs you to sign in again. Click **Sign out** at the bottom of the sidebar and sign in with Twitch once more. See [Settings](settings.md#twitch).
+Some features added in later versions need a Twitch permission that an older sign-in does not have. The page then says Twitch needs you to sign in again. Click **Sign out and in again** under **Settings > Connections > Twitch** and sign in with Twitch once more. See [Settings](settings.md#twitch).
 
 ---
 

@@ -14,7 +14,7 @@ LuckyBot connects to Twitch directly with your login. No Streamer.bot required, 
 1. Launch the app. The local server and database start automatically.
 2. Log in with Twitch. Events, chat, and channel actions work natively from there.
 3. Create an overlay using the drag-and-drop editor, the HTML/CSS/JS code sandbox, a widget, a reactive character, a talking avatar, or a ready-made starter.
-4. Copy the overlay URL and paste it into OBS as a Browser Source.
+4. Click **Add to OBS** and pick a scene.
 5. When an event comes in, the matching alert plays.
 
 Optional: connect Streamer.bot over a local WebSocket, or add a LuckyBot Cloud token in Settings. When multiple sources deliver the same event, LuckyBot fires exactly one alert, preferring Twitch's own feed first, then Streamer.bot, then Cloud.
@@ -24,6 +24,8 @@ Optional: connect Streamer.bot over a local WebSocket, or add a LuckyBot Cloud t
 ## Features
 
 Overlays
+- Setup windows that ask a few questions and make the overlay for you: alerts, goals and counters, screens and logos, a character that reacts, a talking avatar
+- Add to OBS: puts an overlay into the scene you pick, at the right size
 - Drag-and-drop visual editor with layers, shapes, groups, motion paths, attachments, animations, keyframe timelines, and a properties panel
 - Reactive overlays: a character with a looping idle animation and a reaction per event
 - Avatar overlays (PNGTuber): a character whose mouth follows your voice, from a microphone or an OBS audio source, with a hop when you start talking and a blink of its own
@@ -105,8 +107,9 @@ Media library
 Other
 - Text-to-speech with free built-in voices made on your PC, or via ElevenLabs, Amazon Polly, or TTS.Monster
 - Spotify now-playing overlay and playback controls
-- Connections for Streamer.bot, OBS, Lumia Stream, Home Assistant, Spotify, LuckyBot Cloud, StreamElements, TikTok LIVE, and TreatStream
-- Six color themes that every page of the dashboard follows
+- Connections for Streamer.bot, OBS, Lumia Stream, Home Assistant, Spotify, LuckyBot Cloud, StreamElements, Streamlabs, TikTok LIVE, TreatStream, Stream Bingo, and the Elgato Stream Deck
+- Six color themes that every page of the dashboard follows, and accessibility options: text size, high contrast colors, easier fonts, less movement
+- A full backup in one file, locked with a password, for moving to another PC
 - Embedded database with scheduled backups, self-healing recovery, and a backup before every update
 - In-app feedback that goes straight to the developer
 
@@ -167,6 +170,12 @@ Download the latest installer from the [Releases](https://github.com/luckofthele
 
 Recent highlights from the 0.6.4xx releases:
 
+- Setup windows for alerts and every other kind of overlay, and Add to OBS.
+- New overlay cards with a picture, and a simpler Stream Alerts starter.
+- Tips from Streamlabs straight into the app.
+- A full backup for moving to another PC.
+- Accessibility options: text size, high contrast, and fonts that are easier to read.
+- A Stream Deck plugin, and Stream Bingo.
 - Giveaways and Raffles: a page with a tab for each, an overlay, and raffle tickets bought with a currency.
 - Moderation shows in your chat as it happens, with the reason for a ban or timeout.
 - Ad Manager: LuckyBot runs your ad breaks, with profiles per category and a calendar of the stream.
