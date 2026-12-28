@@ -89,7 +89,7 @@ A tile added in a later version of LuckyBot does not appear on your board by its
 
 ### The connection strip
 
-A strip above every page has one light per connection: Twitch, OBS, Cloud, and Streamer.bot, plus Home Assistant once you have set it up. Each light says whether that connection is working, for example "Signed in", "Sign in again", "Connected", "Not set up", or "Off (optional)". Click one to open Settings.
+A strip above every page has one light per connection: Twitch, OBS, Cloud, and Streamer.bot, plus Home Assistant once you have set it up. Each light says whether that connection is working, for example "Signed in", "Sign in again", "Connected", "Not set up", or "Off (optional)". If you use Streamlabs Desktop in place of OBS, its light shows where the OBS one was. Click one to open Settings.
 
 ### The sidebar
 

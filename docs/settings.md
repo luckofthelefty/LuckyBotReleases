@@ -3,15 +3,15 @@
 The Settings page has five tabs: **Connections**, **Audio**, **Appearance**, **Accessibility**, and **System**. System only appears in the desktop app. LuckyBot remembers the tab you were on.
 
 ![Settings, Connections tab](images/settings.png)
-<!-- shot: settings.png | /settings | Connections tab with the Streamer.bot card chosen; LuckyBot Cloud reads Connected because a stand-in answered for the cloud -->
+<!-- shot: settings.png | /settings | Connections tab with the Streamer.bot card chosen; Stream Deck and Streamlabs Desktop answered as not there -->
 
 ---
 
 ## Connections
 
-Connections opens on a grid of cards, one per service: Twitch, LuckyBot Cloud, Streamer.bot, OBS Studio, Lumia Stream, Home Assistant, Spotify, TikTok LIVE, TreatStream, StreamElements, Streamlabs, Stream Bingo, and Stream Deck. Each card shows its status (for example Connected, Set up, Free account, or Not set up) and chips for what connecting it adds. Click a card to open that service's settings below the grid.
+Connections opens on a grid of cards, one per service: Twitch, LuckyBot Cloud, Streamer.bot, OBS Studio, Streamlabs Desktop, Lumia Stream, Home Assistant, Spotify, TikTok LIVE, TreatStream, StreamElements, Streamlabs, Stream Bingo, and Stream Deck. Each card shows its status (for example Connected, Set up, Free account, or Not set up) and chips for what connecting it adds. Click a card to open that service's settings below the grid.
 
-Only Twitch is required. LuckyBot talks to Twitch on its own with your login. The connection strip above every page shows the same statuses for Twitch, OBS, Cloud, and Streamer.bot, plus Home Assistant once it is set up. Click a light on the strip to come to this page.
+Only Twitch is required. LuckyBot talks to Twitch on its own with your login. The connection strip above every page shows the same statuses for Twitch, OBS, Cloud, and Streamer.bot, plus Home Assistant once it is set up. While you use Streamlabs Desktop in place of OBS, its light takes the place of the OBS one. Click a light on the strip to come to this page.
 
 ### Streamer.bot
 
@@ -36,7 +36,7 @@ The three boxes are named the way OBS names them, so you can copy straight acros
 5. Click **Connect**. Once a connection is set up the button reads **Save & Reconnect**, and **Disconnect** turns the connection off.
 
 ![OBS Studio connection](images/settings-obs.png)
-<!-- shot: settings-obs.png | /settings | Connections, the OBS Studio card clicked, nothing connected: the three boxes and the status line -->
+<!-- shot: settings-obs.png | /settings | Connections, the OBS Studio card clicked, nothing connected; only the part below the cards -->
 
 A whole address pasted into Server IP is split into its two parts for you, and an empty box gets its default. A connection saved in an earlier version as a port number only works without touching it.
 
@@ -44,7 +44,21 @@ The status line shows Disconnected, Connecting, or Connected. If OBS cannot be r
 
 If OBS was open before LuckyBot, its overlay sources had nothing to load and stay blank. LuckyBot reloads them when it starts, in every scene. A source set to shut down when it is not visible loads by itself when you switch to its scene.
 
-**Streamlabs Desktop** needs no setup here. When OBS is not open and **Server IP** is this PC, LuckyBot uses Streamlabs Desktop for **Add to OBS**, for the OBS steps in commands, and for commands that only run on certain scenes. See [Overlays](overlays.md#streamlabs-desktop). The OBS page works with OBS only.
+### Streamlabs Desktop
+
+For streaming with Streamlabs Desktop in place of OBS. There is nothing to fill in: open it on the same PC as LuckyBot, with OBS closed, and LuckyBot finds it. The card says whether it did.
+
+![The Streamlabs Desktop card, connected](images/settings-streamlabs-desktop.png)
+<!-- shot: settings-streamlabs-desktop.png | /settings | Connections, the Streamlabs Desktop card clicked; a made-up answer for GET /api/obs/streamlabs: open, showing Gameplay -->
+
+- **Connected**: LuckyBot is using it. The line under the title names the scene it is showing.
+- **Not open**: Streamlabs Desktop is not running on this PC.
+- **Open, OBS in use**: LuckyBot goes to OBS first. Close OBS to use Streamlabs Desktop. If OBS is on another PC, clear **Server IP** on the OBS Studio card.
+- **Cannot reach it**: Streamlabs Desktop is running as administrator. Close it and start it the normal way.
+
+**Add to OBS**, command steps that switch scenes, show sources, or mute, and commands that only run on certain scenes all work with it. The OBS page, filters, and Dual Output do not work with it yet. See [Overlays](overlays.md#streamlabs-desktop).
+
+This card is about the streaming program. Tips from your Streamlabs account are set up on the **Streamlabs** card.
 
 ### Lumia Stream
 

@@ -31,7 +31,7 @@ A tile added in a later version of LuckyBot is not put on your board for you. Lo
 
 Above the tiles, the **Getting started** card lists four steps to your first alert on stream. A security banner appears here if an overlay page ever runs script outside LuckyBot's policy (see [Overlays](overlays.md#security-notice)).
 
-A **connection strip** sits above every page, not only Home: one light each for Twitch, OBS, Cloud, and Streamer.bot (plus Home Assistant once it is set up), saying whether each is connected.
+A **connection strip** sits above every page, not only Home: one light each for Twitch, OBS, Cloud, and Streamer.bot (plus Home Assistant once it is set up), saying whether each is connected. Streamlabs Desktop takes the place of OBS there while you use it.
 
 ---
 

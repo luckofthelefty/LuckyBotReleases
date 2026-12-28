@@ -146,7 +146,7 @@ If a plugin such as Aitum Vertical has added a vertical canvas to OBS, its scene
 
 ### Streamlabs Desktop
 
-**Add to OBS** works with Streamlabs Desktop as well, with nothing to set up. Open it on the same PC as LuckyBot, with OBS closed, and its scenes are listed. When both are open, LuckyBot uses OBS.
+**Add to OBS** works with Streamlabs Desktop as well, with nothing to set up. Open it on the same PC as LuckyBot, with OBS closed, and its scenes are listed. When both are open, LuckyBot uses OBS. To see whether LuckyBot has found it, look at its card under **Settings > Connections**. See [Settings](settings.md#streamlabs-desktop).
 
 LuckyBot cannot reach Streamlabs Desktop while it runs as administrator. Its Dual Output is not covered, so for a second canvas there, add the overlay by hand.
 
